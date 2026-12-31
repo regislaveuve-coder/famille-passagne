@@ -285,6 +285,39 @@ button:active{transform:scale(.985)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}
 @media(max-width:520px){.gen li{grid-template-columns:66px minmax(0,1fr);gap:34px}.gen::before{left:81px}.gen li::before{left:73px}.plq{font-size:24px;padding-top:14px}.nm{font-size:18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ordinateur : mise en page propre, le téléphone n'est pas concerné */
+@media screen and (min-width:1000px){
+html{scroll-padding-top:76px}body{padding:64px 0 48px}.in{max-width:1200px;padding-inline:28px}
+nav{inset:0 0 auto;padding:8px max(28px,calc(50% - 572px));background:var(--card);box-shadow:0 1px 0 var(--line),0 6px 20px #0b10350f;pointer-events:auto}
+nav div{max-width:740px;margin:0;padding:4px;border-radius:24px;box-shadow:none;background:var(--pale)}#ind{inset:4px auto 4px 4px;width:calc((100% - 8px)/5);border-radius:20px}
+nav button,.gt nav button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 8px;font-size:15px}nav svg{width:19px;height:19px;margin:0}
+body .top .in,body:is([data-view=lignee],[data-view=explorer]) .top .in{display:grid;grid-template-columns:minmax(0,1fr) 400px auto;column-gap:20px;align-items:center;padding-block:22px}
+.top .in h1{grid-area:1/1}.top #sub{grid-area:2/1;margin:2px 0 0}.top #q{grid-area:1/2/3/3}.top #gtx,.gt .top #gtx{grid-area:1/3/3/4;position:static}
+body:is([data-view=lignee],[data-view=explorer]) .top{min-height:300px}body:is([data-view=lignee],[data-view=explorer]) .top h1{font-size:38px}
+#sub4 .seg{max-width:640px}#haut{bottom:28px;right:28px}
+.az{top:64px;margin:0;padding-inline:0}.gt .az{top:54px}.let{scroll-margin-top:60px}
+/* voyage : carte à gauche, récit à droite */
+#voy{display:grid;grid-template-columns:minmax(0,1fr) 370px;grid-template-rows:auto 1fr;column-gap:36px}#voy .map{grid-area:1/1/3/2;position:sticky;top:84px;align-self:start}#voy .vm{grid-area:1/2;max-width:none;margin:0}#vb{grid-area:2/2}#vb .stb .lk{margin-left:0}#voy .map{aspect-ratio:auto;height:clamp(400px,calc(100vh - 388px),580px)}#vb .chips{flex-wrap:wrap;margin-inline:0;padding-inline:0}
+/* explorer */
+#explorer .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 16px}#explorer .in>:is(h2,.hint,.hub){grid-column:1/-1}#explorer article{margin:0}.hub{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:16px}.hub .big{grid-column:span 2;grid-row:span 2;min-height:330px}
+#his{display:grid;grid-template-columns:1fr 1fr;gap:12px 48px;align-items:start}
+:is(#chi,#rub) .bars,#rub.bars{grid-template-columns:1fr 1fr;column-gap:48px}
+#epo{display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:repeat(28,min-content) 1fr;column-gap:48px}#epo>*{grid-column:1}#epo #el{grid-area:1/2/30/3}
+#lien .in{display:grid;grid-template-columns:360px minmax(0,1fr);grid-template-rows:repeat(28,min-content) 1fr auto;column-gap:48px}#lien .in>:is(h2,.hint,.pied){grid-column:1/-1}#lien .in>:is(#slots,#rnd){grid-column:1}#lien #rnd{justify-self:start}#lien #res{grid-area:3/2/30/3}#lien .pied{grid-row:30}#lien #res>:first-child{margin-top:0}
+#qui{max-width:1000px}.ans4{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.lead,.hint{max-width:100ch}
+/* ligne : frise à gauche, sources à droite */
+#lignee .in{display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:repeat(28,min-content) 1fr;column-gap:56px}#lignee .in>*{grid-column:1/-1}#lignee #gen{grid-area:4/1/30/2}#lignee .end{grid-column:2;margin:0 0 16px}
+/* fiche à gauche, famille à droite */
+#focus{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);grid-template-rows:repeat(38,min-content) 1fr;column-gap:44px}#focus>*{grid-column:2}#focus>.me{grid-area:1/1/40/2;align-self:start}#focus>.stem,#focus .un>.stem{display:none}
+#focus .lab,.un>h3,.un>p{text-align:left}#focus .un{margin-top:26px}#focus .un .lab{margin-top:16px}#focus .two>:only-child{margin:0}#focus .kids{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}#focus .sib{margin-top:30px}
+/* branches : outils à gauche, arbre à droite */
+#branches .in{display:grid;grid-template-columns:300px minmax(0,1fr);grid-template-rows:repeat(3,min-content) 1fr;column-gap:56px}#branches .in>:is(h2,.hint){grid-column:1/-1}#bro{grid-area:3/1}#brk{grid-area:4/1;align-self:start;position:sticky;top:84px;flex-wrap:wrap;margin:24px 0;padding:0}#out{grid-area:3/2/5/3}#bro h3,#out>.grp:first-child{margin-top:0}
+/* personnes : colonnes par lettre */
+#noms .in{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center}#noms .in>:is(h2,.chips,#cnt,.az,#list){flex:0 0 100%}#noms .chips{flex-wrap:wrap;margin:16px 0 8px;padding:0}#noms .tri{flex:0 0 340px;margin:0}#noms .lsel{flex:0 0 340px;margin:0}#noms #cnt{margin:14px 0 6px;max-width:none}
+.gl{columns:3;column-gap:36px;padding:18px 0;border-bottom:1px solid var(--line)}.gl .row{break-inside:avoid}.gl .let{break-after:avoid;margin-top:0;padding-top:12px}
+.pied{margin-top:36px}
+}
+@media screen and (min-width:1000px) and (max-width:1180px){#voy{grid-template-columns:minmax(0,1fr) 330px;column-gap:28px}.gl{columns:2}#focus{grid-template-columns:minmax(0,440px) minmax(0,1fr);column-gap:28px}.top #q{min-width:0}body .top .in,body:is([data-view=lignee],[data-view=explorer]) .top .in{grid-template-columns:minmax(0,1fr) 340px auto}}
 </style>
 </head><body class="intro" data-view="voyage">
 <header class="top"><svg class="sea" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -397,8 +430,8 @@ $('chips').innerHTML=F.map(([t,f],i)=>`<button data-f="${i}" aria-pressed="${i==
 $('lsel').value=lf[0]=='§'?'':lf;$('lsel').classList.toggle('on',!!$('lsel').value);$('cnt').textContent=r.length?r.length+(r.length>1?' personnes':' personne')+(lf?', '+lab(lf):''):'Personne ne correspond. Essayez un seul prénom, ou une autre orthographe.';
 const dn=tri=='date',S=dn?[...r].sort(byB):r,gr=p=>dn?(yr(p.n)?Math.floor(yr(p.n)/10)*10+'':'Date inconnue'):p.f||'Sans nom de famille',ct={};S.forEach(p=>ct[gr(p)]=(ct[gr(p)]||0)+1);const az=[];
 document.querySelectorAll('.tri button').forEach(b=>b.dataset.tr==tri?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
-$('list').innerHTML=S.map(p=>{const n=gr(p);let h='';if(n!=L){const z=dn?n:n=='Sans nom de famille'?'?':nrm(n)[0].toUpperCase(),nw=!az.some(x=>x[0]==z);if(nw)az.push([z,az.length]);h=`<h3 class="let"${nw?` id="az${az.length-1}"`:''}>${dn&&+n?n+' – '+(+n+9):E(n)} <small>${ct[n]}</small></h3>`;L=n}
-const pa=(p.par||[]).filter(Boolean).map(i=>(P[i].g||P[i].f).split(' ').slice(0,2).join(' ')+(dn?'':P[i].f&&P[i].f!=p.f?' '+P[i].f:''));return h+`<button class="row" data-p="${E(p.id)}"><span class="nm">${E(dn?full(p):p.g||p.f)}</span><span class="sm">${E(life(p))}${p.j?' · '+E(p.j):''}</span>${pa.length?`<span class="sm">${p.s=='f'?'fille':'fils'} de ${E(pa.join(' et '))}</span>`:''}${fi==3?`<em>${E(p.q)}</em>`:''}</button>`}).join('')+cite(w,r);$('az').innerHTML=S.length>30?az.map(([z,i])=>`<button data-az="${i}">${z=='Date inconnue'?'?':z}</button>`).join(''):''}
+$('list').innerHTML=S.map(p=>{const n=gr(p);let h='';if(n!=L){const z=dn?n:n=='Sans nom de famille'?'?':nrm(n)[0].toUpperCase(),nw=!az.some(x=>x[0]==z);if(nw)az.push([z,az.length]);h=`${nw?(az.length>1?'</div>':'')+'<div class="gl">':''}<h3 class="let"${nw?` id="az${az.length-1}"`:''}>${dn&&+n?n+' – '+(+n+9):E(n)} <small>${ct[n]}</small></h3>`;L=n}
+const pa=(p.par||[]).filter(Boolean).map(i=>(P[i].g||P[i].f).split(' ').slice(0,2).join(' ')+(dn?'':P[i].f&&P[i].f!=p.f?' '+P[i].f:''));return h+`<button class="row" data-p="${E(p.id)}"><span class="nm">${E(dn?full(p):p.g||p.f)}</span><span class="sm">${E(life(p))}${p.j?' · '+E(p.j):''}</span>${pa.length?`<span class="sm">${p.s=='f'?'fille':'fils'} de ${E(pa.join(' et '))}</span>`:''}${fi==3?`<em>${E(p.q)}</em>`:''}</button>`}).join('')+(az.length?'</div>':'')+cite(w,r);$('az').innerHTML=S.length>30?az.map(([z,i])=>`<button data-az="${i}">${z=='Date inconnue'?'?':z}</button>`).join(''):''}
 /* noms, lieux ou détails cités seulement dans le texte d'une autre fiche */
 function cite(w,r){if(fi||lf||!w.some(x=>x.length>3))return'';const c=TX.map(([p,t,n])=>{if(r.includes(p))return;const k=n.findIndex(l=>w.every(x=>l.includes(x)));return k<0?0:[p,t[k]]}).filter(Boolean);if(!c.length)return'';if(!r.length)$('cnt').textContent=c.length>1?`Cité dans ${c.length} fiches`:'Cité dans une fiche';const cut=l=>{if(l.length<170)return l;const i=Math.max(0,nrm(l).indexOf(w.find(x=>x.length>3))-70);return(i?'… ':'')+l.slice(i,i+160)+' …'};return`<h3 class="let">Cité dans le texte du dossier</h3>`+c.slice(0,40).map(([p,l])=>`<button class="row" data-p="${E(p.id)}"><span class="nm">${E(full(p))}</span><q>${E(cut(l))}</q></button>`).join('')}
 /*LIEN*/
@@ -727,6 +760,8 @@ b.addEventListener('click',()=>{g=!g;m(g);try{g?localStorage.setItem('gt','1'):l
 /* lieux de naissance */
 {const t=tally(D.P.map(p=>lieu(p.n)).filter(Boolean));$('lsel').innerHTML='<option value="">Tous les lieux de naissance</option>'+t.map(([l,n])=>`<option value="${E(l)}">${E(l=='en mer'?'En mer':l)} (${n})</option>`).join('');
 $('lsel').addEventListener('change',e=>{lf=e.target.value;list()})}
+/* ordinateur : flèches du clavier pour suivre la ligne directe */
+addEventListener('keydown',e=>{if(view!='voyage'||vm!='lig'||e.ctrlKey||e.altKey||e.metaKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const i=ps+(e.key=='ArrowRight'?1:e.key=='ArrowLeft'?-1:0);if(i!=ps&&i>=0&&i<PAS.length){e.preventDefault();step(i)}});
 
 route();
 }
