@@ -28,11 +28,12 @@ button{font:inherit;color:inherit;background:none;border:0;text-align:start;curs
 .find::placeholder{color:#5b5f7c}
 .find:focus{outline:0;box-shadow:0 0 0 4px var(--sun)}
 .sea{position:absolute;inset:0;width:100%;height:100%;display:none}
-[data-view=lignee] .sea{display:block}
-[data-view=lignee] .top{min-height:clamp(440px,60vh,580px)}
-[data-view=lignee] .top .in{padding-top:36px}
-[data-view=lignee] .top h1{font-size:clamp(38px,7vw,56px)}
-[data-view=lignee] .top p{font-size:20px;margin:8px 0 20px}
+:is([data-view=lignee],[data-view=explorer]) .sea{display:block}
+:is([data-view=lignee],[data-view=explorer]) .top{min-height:clamp(440px,60vh,580px)}
+:is([data-view=lignee],[data-view=explorer]) .top .in{padding-top:36px}
+:is([data-view=lignee],[data-view=explorer]) .top h1{font-size:clamp(38px,7vw,56px)}
+:is([data-view=lignee],[data-view=explorer]) .top p{font-size:20px;margin:8px 0 20px}
+[data-view=explorer] .top{min-height:clamp(410px,54vh,520px)}
 .w1{animation:drift 15s linear infinite}.w2{animation:drift 10s linear infinite reverse}.w3{animation:drift 7s linear infinite}
 @keyframes drift{to{transform:translateX(-200px)}}
 .ship{animation:bob 5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
@@ -247,7 +248,7 @@ button:active{transform:scale(.985)}
 @media(max-width:520px){.gen li{grid-template-columns:66px minmax(0,1fr);gap:34px}.gen::before{left:81px}.gen li::before{left:73px}.plq{font-size:24px;padding-top:14px}.nm{font-size:18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-</head><body class="intro" data-view="lignee">
+</head><body class="intro" data-view="explorer">
 <header class="top"><svg class="sea" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#18215f"/><stop offset="1" stop-color="#3f5bb5"/></linearGradient><clipPath id="hz"><path d="M0 0h1200v402H0z"/></clipPath></defs>
 <path fill="url(#sky)" d="M0 0h1200v520H0z"/>
@@ -553,7 +554,7 @@ const hit=(p,k)=>k[0]=='§'?(k[1]=='p'?(p.g||'').split(' ')[0]==k.slice(2):!!p.j
 const lab=k=>k[0]=='§'?(k[1]=='p'?'premier prénom : '+k.slice(2):'métier : '+JOB[+k.slice(2)][0]):'lieu de naissance : '+k;
 const V=['lignee','arbre','branches','noms','explorer','histoires','voyage','epoque','lien','chiffres'],pos={};let view='';let depth=0;
 function show(v){if(view)pos[view]=scrollY;V.forEach(x=>$(x).hidden=x!=v);const n=V.indexOf(v);$('sub4').hidden=n<5;document.querySelectorAll('nav button,#sub4 button').forEach(b=>b.dataset.v==v||n>3&&b.dataset.v=='explorer'&&b.closest('nav')?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));view=v;document.body.dataset.view=v;$('ind').style.transform=`translateX(${(n>3?0:n+1)*100}%)`;const sg=$('sub4').firstChild,sb=sg.querySelector('[aria-current]');if(sb)sg.scrollLeft=sb.offsetLeft-sg.clientWidth/2+sb.offsetWidth/2}
-function route(){const h=location.hash.slice(1),p=bySlug[h],old=view;if(p){show('arbre');focus(p.id);scrollTo(0,0);if(old!='arbre'||1)$('arbre').scrollIntoView()}else{const v=V.includes(h)?h:'lignee';show(v);if(v=='arbre')focus(cur);if(v=='noms')list();if(v=='lien')lien();if(v=='voyage')voyage();if(v=='chiffres')chiffres();if(v=='explorer')explorer();if(v=='histoires')histoires();if(v=='epoque')epoque();scrollTo(0,v=='arbre'?0:pos[v]||0)}}
+function route(){const h=location.hash.slice(1),p=bySlug[h],old=view;if(p){show('arbre');focus(p.id);scrollTo(0,0);if(old!='arbre'||1)$('arbre').scrollIntoView()}else{const v=V.includes(h)?h:'explorer';show(v);if(v=='arbre')focus(cur);if(v=='noms')list();if(v=='lien')lien();if(v=='voyage')voyage();if(v=='chiffres')chiffres();if(v=='explorer')explorer();if(v=='histoires')histoires();if(v=='epoque')epoque();scrollTo(0,v=='arbre'?0:pos[v]||0)}}
 const go=h=>{if(location.hash=='#'+h)route();else{depth++;location.hash=h}};
 let from=null;
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
@@ -581,7 +582,7 @@ else if(d.v){if(d.v=='noms'){$('q').value='';lf=''}go(d.v=='arbre'?slug(cur):d.v
 else if(d.t){const li=b.closest('li'),ul=li.querySelector(':scope>ul');if(ul)ul.remove();else li.insertAdjacentHTML('beforeend',`<ul class="br">${[...P[d.t].ch].sort(byB).map(c=>node(c,0)).join('')}</ul>`);b.textContent=ul?'+':'−';b.setAttribute('aria-expanded',!ul)}
 else if(d.f){fi=+d.f;lf='';list()}
 else if(b.id=='shr'){const u=location.href.split('#')[0]+'#'+slug(cur),n=full(P[cur]),ok=t=>{b.textContent=t;setTimeout(()=>b.textContent='Partager cette fiche',2500)};if(navigator.share)navigator.share({title:n+' – famille Passagne',url:u}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>ok('Lien copié'),()=>prompt('Lien de la fiche',u));else prompt('Lien de la fiche',u)}
-else if(b.id=='back'){if(depth>0){depth--;history.back()}else go('lignee')}});
+else if(b.id=='back'){if(depth>0){depth--;history.back()}else go('explorer')}});
 $('q').addEventListener('input',()=>{fi=0;lf='';if(view!='noms'){show('noms');depth++;history.replaceState?.(null,'','#noms')}list()});
 $('voy').addEventListener('input',e=>{stop();at(+e.target.value)});$('epo').addEventListener('input',e=>eat(+e.target.value));
 $('q').addEventListener('keydown',e=>{if(e.key=='Enter')e.target.blur()});
