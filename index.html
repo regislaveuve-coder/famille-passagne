@@ -219,7 +219,7 @@ summary{cursor:pointer;padding:12px 0;min-height:44px}
 .here i{width:16px;height:16px;left:-8px;top:-8px;background:#ffb488;animation:none}
 .sea-t{position:absolute;left:14px;bottom:10px;margin:0;font:italic 15px/1.3 var(--serif);color:#dfe3ff;text-shadow:0 0 6px #18215f,0 0 6px #18215f;pointer-events:none}
 #zo{margin-block:12px 4px}
-#new{min-height:46px;margin:0 0 6px;font-size:15px;color:var(--soft)}#new b{color:var(--ink)}
+.ply{align-items:flex-start}#ply{margin-top:4px}.ply>div{flex:1}#yl{white-space:nowrap}#yl b{display:block;margin:0;line-height:1.15}#rl{margin-top:4px!important}#new{margin:0 0 6px;font-size:15px;color:var(--soft)}#new b{color:var(--ink)}
 #vil:empty{display:none}#vil{background:var(--pale);border-radius:20px;padding:18px 20px;margin:14px 0}#vil h3{font-size:20px;margin:0 0 4px}#vil .row:last-child{border:0}#vil .chips{margin-bottom:0}#vil .chips button{background:var(--card)}
 .step{padding:20px 0 4px;min-height:236px}.step .y{font-size:46px;font-weight:600;line-height:1;letter-spacing:-.04em;color:var(--link);margin:0}.step h3{font-size:23px;margin:10px 0 4px}.step p{margin:0 0 8px;max-width:60ch}
 .stb{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}.stb button{flex:none}.stb .act[disabled]{opacity:.35}.stb .gh{background:var(--pale);color:var(--ink)}
@@ -569,13 +569,13 @@ $('voy').innerHTML=`<div class="seg vm" role="group" aria-label="Voyage"><button
 function mode(m){vm=m;stop();document.querySelectorAll('.vm button').forEach(b=>b.dataset.m==m?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
 if(m=='lig'){$('vb').innerHTML='<div id="stp" class="step" aria-live="polite"></div><p class="note2">Chaque étape reprend une date et un lieu du dossier. Les traits relient les étapes ; ils ne montrent pas le trajet réel.</p>';step(0,cam?1100:0);return}
 const mh=Math.max(...H);$('dl').setAttribute('d','');
-$('vb').innerHTML=`<div class="chips" id="zo">${Object.keys(VUE).map(v=>`<button data-z="${v}">${v}</button>`).join('')}</div><div id="vil"></div>
+$('vb').innerHTML=`<div class="chips" id="zo">${Object.keys(VUE).map(v=>`<button data-z="${v}">${v}</button>`).join('')}</div>
 <div class="ply"><button id="ply" aria-label="Lire l'animation"></button><div><p id="yl" aria-live="off"></p><p id="rl"></p></div></div><p id="new"></p>
 <div class="hist" aria-hidden="true">${H.map((n,i)=>`<span title="${YMIN+i*10}–${YMIN+i*10+9} : ${n} naissance${n>1?'s':''}" style="--h:${n/mh*100}%;--i:${i}"></span>`).join('')}</div>
-<input type="range" id="yr" min="${YMIN}" max="${YMAX}" value="${yc}" aria-label="Année"><div class="ends"><span>${YMIN}</span><span>${YMAX}</span></div>
+<input type="range" id="yr" min="${YMIN}" max="${YMAX}" value="${yc}" aria-label="Année"><div class="ends"><span>${YMIN}</span><span>${YMAX}</span></div><div id="vil"></div>
 <p class="note2">Naissances dont l'année et le lieu sont connus : ${geo.length} sur ${D.P.length} personnes. Chaque barre couvre dix ans. Côtes simplifiées, trajets des bateaux indicatifs.${lost.length?` Lieux non placés de près, faute de position sûre : ${[...new Set(lost.map(o=>o.l))].map(E).join(', ')}.`:''}</p>
 <h3>Lieux de naissance</h3><p class="hint">Touchez un lieu pour voir qui y est né.</p>${places()}
-<h3>Repères historiques</h3><p class="hint">Histoire générale, extérieure au dossier. Touchez une date pour placer la carte à cette année.</p><ol class="rep">${REP.map(([y,t])=>`<li><button data-y="${y}"><b>${y}</b><span>${E(t)}</span></button></li>`).join('')}</ol>`;zoom('Monde',cam?1100:0)}
+<h3>Repères historiques</h3><p class="hint">Histoire générale, extérieure au dossier. Touchez une date pour placer la carte à cette année.</p><ol class="rep">${REP.map(([y,t])=>`<li><button data-y="${y}"><b>${y}</b><span>${E(t)}</span></button></li>`).join('')}</ol>`;reserve();zoom('Monde',cam?1100:0)}
 /* --- voyage de la ligne directe : lecture automatique, bateau entre deux étapes --- */
 let au=0,boite=null;
 const NGEN={I0:1,III:2,'III.D':3,'III.D.3':4,'III.D.3.i':5,'III.D.3.i.1':6,'III.D.3.i.1.a':7},FR=['Nice','Mantes-la-Jolie'],gen=i=>NGEN[PAS[i][1]]||8;
@@ -622,15 +622,21 @@ function at(y){if(vm!='fam'||!$('yr'))return;yc=y;$('yr').value=y;const s=geo.fi
 SP.forEach((p,i)=>{const n=p.o.filter(o=>o.y<=y).length;p.e.style.setProperty('--r',rad(n,p.mx)+'px');p.e.classList.toggle('off',!n);p.e.classList.toggle('sel',vsel===i);p.e.querySelector('b').textContent=n+' ';p.e.setAttribute('aria-label',`${p.n} : ${n} naissance${n>1?'s':''}`);if(play&&!calm.matches&&p.o.some(o=>o.y==y)){p.e.querySelector('em')?.remove();p.e.insertAdjacentHTML('beforeend','<em></em>')}});
 document.querySelectorAll('.map [data-w]').forEach(e=>e.classList.toggle('no',{cap:y>=1869,suez:y<1869,indo:y<1859}[e.dataset.w]));$('sea').textContent=vue!='Monde'?'':y<1869?'Avant Suez : la route passe par le Cap':'Depuis 1869 : la route passe par Suez';
 $('yl').innerHTML=`<b>${y}</b> ${s.length} naissance${s.length>1?'s':''} connue${s.length>1?'s':''} jusque-là`;
-$('new').innerHTML=nw.length?`<b>Cette année-là :</b> ${nw.slice(0,3).map(o=>E((o.p.g||'').split(' ').slice(0,2).join(' ')+' '+o.p.f)+', '+E(o.l)).join(' ; ')}${nw.length>3?` et ${nw.length-3} autre${nw.length>4?'s':''}`:''}.`:'';
+if(!play||nw.length&&performance.now()>tn||yc==YMIN){$('new').innerHTML=nes(y,nw);tn=performance.now()+2000}
 const r=REP.filter(x=>x[0]<=y).pop();$('rl').textContent=r?r[0]+' : '+r[1]:'';
 document.querySelectorAll('.hist span').forEach((e,i)=>e.classList.toggle('on',YMIN+i*10<=y));document.querySelectorAll('.rep li').forEach((e,i)=>e.classList.toggle('on',REP[i][0]<=y));
 const v=vsel===''?null:SP[vsel];if(v&&!play){const o=v.o.filter(o=>o.y<=y).sort((a,b)=>b.y-a.y);$('vil').innerHTML=`<h3>${E(v.m.join(', '))}</h3><p class="sm">${o.length} naissance${o.length>1?'s':''} jusqu'en ${y}${o.length>4?', les 4 plus récentes :':''}</p>${o.slice(0,4).map(o=>`<button class="row" data-p="${E(o.p.id)}"><span class="nm">${E(full(o.p))}</span><span class="sm">${E(life(o.p))}${v.m.length>1?' · '+E(o.l):''}</span></button>`).join('')}${o.length>4?`<p class="sm">Voir toutes les personnes nées à :</p><div class="chips wrap">${v.m.map(l=>`<button data-l="${E(l)}">${E(l)}</button>`).join('')}</div>`:''}`}else $('vil').innerHTML='';
-$('ply').innerHTML=`<svg viewBox="0 0 24 24"><path d="${play?'M7 5h4v14H7zM14 5h4v14h-4z':'M8 5l11 7-11 7z'}"/></svg>`;$('ply').setAttribute('aria-label',play?'Mettre en pause':'Lire l\'animation')}
+if($('ply').dataset.o!=!!play){$('ply').dataset.o=!!play;$('ply').innerHTML=`<svg viewBox="0 0 24 24"><path d="${play?'M7 5h4v14H7zM14 5h4v14h-4z':'M8 5l11 7-11 7z'}"/></svg>`;$('ply').setAttribute('aria-label',play?'Mettre en pause':'Lire l\'animation')}}
 function stop(){clearInterval(play);play=0;finAuto()}
-function toggle(){if(play){stop();at(yc);return}if(yc>=YMAX)yc=YMIN;play=setInterval(()=>{if(yc>=YMAX||view!='voyage'){stop();if(view=='voyage')at(yc);return}at(Math.min(YMAX,yc+1))},75);at(yc)}
-document.fonts?.ready.then(()=>{if(view=='voyage'&&cam)labels()});
-let rz=0,rw='';addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(view!='voyage'||!$('map')||!cam)return;const n=$('map').clientWidth+'x'+$('map').clientHeight;if(n==rw)return;rw=n;if(vm=='fam'){spots();at(yc);fly(VUE[vue],0)}else{navire();spots();fly(boite,0)}},150)});
+/* lecture : une pause sur chaque date historique, le temps de la lire */
+function toggle(){if(play){stop();at(yc);return}reserve();if(yc>=YMAX)yc=YMIN;tn=0;const pas=()=>{if(view!='voyage'||vm!='fam'){stop();return}if(document.hidden){play=setTimeout(pas,500);return}if(yc>=YMAX){stop();at(yc);return}at(yc+1);play=setTimeout(pas,REP.some(r=>r[0]==yc)?2200:90)};play=setTimeout(pas,500);at(yc);
+const m=$('map').getBoundingClientRect(),b=$('ply').getBoundingClientRect();if(m.top<0||b.bottom>innerHeight-(innerWidth<1000?90:8))$('map').scrollIntoView({block:'start',behavior:calm.matches?'auto':'smooth'})}
+const nes=(y,a)=>a.length?`<b>En ${y} :</b> ${a.slice(0,2).map(o=>E((o.p.g||'').split(' ').slice(0,2).join(' ')+' '+o.p.f)+', '+E(o.l)).join(' ; ')}${a.length>2?` et ${a.length-2} autre${a.length>3?'s':''}`:''}.`:'';
+/* place réservée au texte le plus long : rien ne bouge dessous, à la lecture comme au curseur */
+function reserve(){if(!$('rl'))return;const mx=(e,L)=>{const h=e.innerHTML;e.style.minHeight='0';let m=0;L.forEach(t=>{e.innerHTML=t;m=Math.max(m,e.offsetHeight)});e.innerHTML=h;e.style.minHeight=m+'px'};mx($('rl'),REP.map(r=>E(r[0]+' : '+r[1])));mx($('new'),[...new Set(geo.map(o=>o.y))].map(y=>nes(y,geo.filter(o=>o.y==y))))}
+let tn=0;
+document.fonts?.ready.then(()=>{if(view=='voyage'&&cam){labels();reserve()}});
+let rz=0,rw='';addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(view!='voyage'||!$('map')||!cam)return;const n=$('map').clientWidth+'x'+$('map').clientHeight;if(n==rw)return;rw=n;if(vm=='fam'){reserve();spots();at(yc);fly(VUE[vue],0)}else{navire();spots();fly(boite,0)}},150)});
 const JOB=[['Écrivains et commis','ecrivain|commis|comptable|teneur de livres|garde-meubles'],['Tissage et filatures','tisserand|filature'],['Armée et police','caporal|sergent|soldat|canonnier|capitaine|marechal|police|brigadier'],['Armurerie et métal','armurier|forgeron|ferblantier|mecanicien'],['Bois','charpentier|tourneur'],['Église','chantre|sacristain'],['Imprimerie','imprimerie|typographe'],['Enseignement','instituteur|professeur']];
 function chiffres(){const jobs=D.P.filter(p=>p.j),J=JOB.map(([t,r],i)=>[t,jobs.filter(p=>new RegExp(r).test(nrm(p.j))).length,'§j'+i]).sort((a,b)=>b[1]-a[1]),re=/^(\d\d)\.(\d\d)\.(\d{4})$/;
 const ag=D.P.map(p=>{const a=p.n&&p.n[0].match(re),b=p.d&&p.d[0].match(re);return a&&b?(Date.UTC(b[3],b[2]-1,b[1])-Date.UTC(a[3],a[2]-1,a[1]))/31557600000:-1}).filter(x=>x>=0),ad=ag.filter(x=>x>=18),mean=a=>Math.round(a.reduce((x,y)=>x+y,0)/a.length);
