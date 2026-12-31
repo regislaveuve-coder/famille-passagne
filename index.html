@@ -469,7 +469,7 @@ if(vue=='Monde')SP=SPOT.map(([n,x,y])=>({n,x,y,go:n,o:geo.filter(o=>o.r==n)}));
 else{const k=$('map').clientWidth/fit(VUE[vue]).w;tally(geo.filter(o=>o.r==vue&&CO[o.l]).map(o=>o.l)).forEach(([l])=>{const[x,y]=CO[l],o=geo.filter(g=>g.l==l),c=SP.find(s=>Math.hypot(s.x-x,MY(s.y)-MY(y))*k<20);if(c){c.o=c.o.concat(o);c.m.push(l)}else SP.push({n:l,x,y,o,m:[l]})})}
 const mx=Math.max(...(vue=='Monde'?SP:[{o:geo.filter(o=>o.l=='Pondichéry')}]).map(s=>s.o.length));
 SP.forEach((s,i)=>{s.mx=vue=='Monde'||vue=='Inde'?mx:Math.max(40,s.o.length);s.R=rad(s.o.length,s.mx);box.insertAdjacentHTML('beforeend',`<button class="spot" data-sp="${i}"><i></i><span><b></b>${E(s.n)}${s.m&&s.m.length>1?' +'+(s.m.length-1):''}</span></button>`);s.e=box.lastChild})}
-function zoom(v,ms=1100){vue=v;vsel='';$('vil').innerHTML='';spots();fly(VUE[v],ms);at(yc);document.querySelectorAll('#zo button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z==v))}
+function zoom(v,ms=1100){vue=v;vsel='';$('vil').innerHTML='';spots();at(yc);fly(VUE[v],ms);document.querySelectorAll('#zo button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z==v))}
 function village(i){const s=SP[i];if(!s)return;if(s.go){zoom(s.go);return}vsel=vsel==i&&vsel!==''?'':i;at(yc);if(vsel!=='')$('vil').scrollIntoView({block:'nearest',behavior:calm.matches?'auto':'smooth'})}
 function voyage(){stop();cancelAnimationFrame(raf);yc=YMAX;cam=null;vsel='';vue='Monde';const mh=Math.max(...H);
 const boat=k=>calm.matches?'':`<g class="boat" data-w="${k}"><g class="bs"><path fill="#fff" d="M-15 0h30l-5 9h-20zM-8-1v-6H7v6zM-2-8v-8h5v8z"/></g><animateMotion dur="${k=='cap'?26:16}s" repeatCount="indefinite" path="${WAY[k]}"/></g>`;
@@ -503,7 +503,8 @@ const v=vsel===''?null:SP[vsel];if(v&&!play){const o=v.o.filter(o=>o.y<=y).sort(
 $('ply').innerHTML=`<svg viewBox="0 0 24 24"><path d="${play?'M7 5h4v14H7zM14 5h4v14h-4z':'M8 5l11 7-11 7z'}"/></svg>`;$('ply').setAttribute('aria-label',play?'Mettre en pause':'Lire l\'animation')}
 function stop(){clearInterval(play);play=0}
 function toggle(){if(play){stop();at(yc);return}if(yc>=YMAX)yc=YMIN;play=setInterval(()=>{if(yc>=YMAX||view!='voyage'){stop();if(view=='voyage')at(yc);return}at(Math.min(YMAX,yc+1))},75);at(yc)}
-let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(view!='voyage'||!$('map')||!cam)return;if(vm=='fam'){spots();fly(VUE[vue],0);at(yc)}else step(ps,0)},150)});
+document.fonts?.ready.then(()=>{if(view=='voyage'&&cam)labels()});
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(view!='voyage'||!$('map')||!cam)return;if(vm=='fam'){spots();at(yc);fly(VUE[vue],0)}else step(ps,0)},150)});
 const JOB=[['Écrivains et commis','ecrivain|commis|comptable|teneur de livres|garde-meubles'],['Tissage et filatures','tisserand|filature'],['Armée et police','caporal|sergent|soldat|canonnier|capitaine|marechal|police|brigadier'],['Armurerie et métal','armurier|forgeron|ferblantier|mecanicien'],['Bois','charpentier|tourneur'],['Église','chantre|sacristain'],['Imprimerie','imprimerie|typographe'],['Enseignement','instituteur|professeur']];
 function chiffres(){const jobs=D.P.filter(p=>p.j),J=JOB.map(([t,r],i)=>[t,jobs.filter(p=>new RegExp(r).test(nrm(p.j))).length,'§j'+i]).sort((a,b)=>b[1]-a[1]),re=/^(\d\d)\.(\d\d)\.(\d{4})$/;
 const ag=D.P.map(p=>{const a=p.n&&p.n[0].match(re),b=p.d&&p.d[0].match(re);return a&&b?(Date.UTC(b[3],b[2]-1,b[1])-Date.UTC(a[3],a[2]-1,a[1]))/31557600000:-1}).filter(x=>x>=0),ad=ag.filter(x=>x>=18),mean=a=>Math.round(a.reduce((x,y)=>x+y,0)/a.length);
