@@ -56,7 +56,7 @@ nav [aria-current=page]{color:#fff;font-weight:600}
 .gen::before{content:"";position:absolute;left:103px;top:34px;bottom:44px;width:2px;background:linear-gradient(var(--blue),var(--pink));transform-origin:top}
 .gen li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:40px;position:relative}
 .gen li::before{content:"";position:absolute;left:95px;top:27px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--blue);transition:transform .3s var(--ease),background .3s}
-.gen li:last-child::before{background:var(--pink);border-color:var(--pink)}
+.gen li.fin::before,.gen li:last-child::before{background:var(--pink);border-color:var(--pink)}
 .gen li:hover::before{transform:scale(1.35);background:var(--sun)}
 .plq{text-align:right;padding-top:12px;font-weight:600;font-size:29px;line-height:1;letter-spacing:-.03em;color:var(--link);font-variant-numeric:tabular-nums}
 .plq small{display:block;font:italic 15px/1.1 var(--serif);letter-spacing:0;color:var(--soft);margin-bottom:2px}
@@ -222,6 +222,7 @@ summary{cursor:pointer;padding:12px 0;min-height:44px}
 .key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--soft);margin:12px 0 0}.key i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px;background:var(--link)}.key .p{background:var(--pink)}.key .g{background:var(--line)}
 #rnd{margin:16px 0 0}
 @media(hover:hover){.hub button:hover svg{background:var(--blue);stroke:#fff}.spot:hover i{background:#fff}}
+.fr{min-height:30px;padding:0;color:var(--link);text-decoration:underline;text-underline-offset:3px}
 .one.l{margin:0}
 .ex{border-top:1px solid var(--line);padding:26px 0}.ex h3{font-size:23px}.ex p{max-width:62ch}.ex .warn{margin:0 0 18px}
 .act{background:var(--blue);color:#fff;font-weight:600;border-radius:25px;padding:0 24px;min-height:50px;transition:transform .3s var(--ease),background .25s}
@@ -265,7 +266,7 @@ button:active{transform:scale(.985)}
 <input class="find" id="q" type="search" placeholder="Chercher un nom, un prénom, une année" aria-label="Chercher une personne" autocomplete="off"></div></header>
 <main>
 <div id="sub4" class="in" hidden><div class="seg" role="group" aria-label="Explorer"><button data-v="histoires">Histoires</button><button data-v="voyage">Voyage</button><button data-v="epoque">Époques</button><button data-v="lien">Lien</button><button data-v="chiffres">Chiffres</button></div></div>
-<section id="lignee"><div class="in"><h2>De Simon Passagne à Regis Laveuve</h2>
+<section id="lignee"><div class="in"><h2>De Simon Passagne à Marilyne et Regis Laveuve</h2>
 <p class="lead">La ligne directe, de parent à enfant. Touchez une personne pour ouvrir sa fiche.</p><ol class="gen" id="gen"></ol>
 <div class="end"><h3>Le dossier en PDF</h3><p>Tout le texte du dossier, avec sommaire. Comme sur cette page, seule l'année est donnée pour les dates récentes.</p><p><a class="act" href="Genealogie-Passagne.pdf" download>Télécharger le PDF</a></p></div>
 <div class="end"><h3>D'où viennent ces informations</h3><p>D'un dossier de 51 pages daté du 24 juin 2003 et signé I. Varette, complété par une page tapée à la machine. Chaque fiche indique la page d'origine et reproduit le texte du dossier. Quelques fiches récentes sont complétées par des renseignements d'état civil fournis par la famille. Pour les personnes sans doute vivantes, seule l'année de naissance est affichée.</p>
@@ -294,7 +295,7 @@ const D=JSON.parse(document.getElementById('data').textContent),$=i=>document.ge
 D.P.forEach(p=>{p.un=[];p.ch=[];P[p.id]=p});
 D.U.forEach(u=>{P[u.a].un.push(u);P[u.b].un.push(u);u.ch=[]});
 D.P.forEach(p=>{if(!p.par)return;const[x,y]=p.par;P[x].ch.push(p);if(y){P[y].ch.push(p);D.U.find(u=>(u.a==x&&u.b==y)||(u.a==y&&u.b==x)).ch.push(p)}});
-const LINE=['I0','III','III.D','III.D.3','III.D.3.i','III.D.3.i.1','III.D.3.i.1.a','III.D.3.i.1.a.2'],isL=p=>LINE.includes(p.id);
+const LINE=['I0','III','III.D','III.D.3','III.D.3.i','III.D.3.i.1','III.D.3.i.1.a','III.D.3.i.1.a.2'],MA='III.D.3.i.1.a.1',isL=p=>LINE.includes(p.id)||p.id==MA;
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const M='janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split(' ');
 const dt=s=>s=='?'?'date inconnue':s.replace(/\b(\d\d)\.(\d\d)\.(\d{4})\b/g,(_,d,m,y)=>(+d==1?'1er':+d)+' '+M[m-1]+' '+y).replace(/^(\d\d)\.(\d{4})$/,(_,m,y)=>M[m-1]+' '+y);
@@ -311,6 +312,7 @@ const kin=p=>`<button class="kin${isL(p)?' dl':''}" data-p="${E(p.id)}"><span cl
 $('sub').textContent=`${D.P.length} personnes, de Pondichéry à la France`;
 $('gen').innerHTML=LINE.map((id,i)=>{const p=P[id],last=LINE[i+1],u=last?p.un.find(u=>u.ch.includes(P[last])):p.un[0],s=u&&P[u.a==id?u.b:u.a],y=yr(p.n);
 return`<li style="--i:${i}"><div class="plq"><small>${i==0?'avant':p.n&&/^vers/.test(p.n[0])?'vers':y?'né'+(p.s=='f'?'e':'')+' en':'génér.'}</small>${y||i+1}</div><button data-p="${id}"><span class="nm">${E(full(p))}</span>${s||last?`<span class="sm">${s?'avec '+E(full(s)):'conjointe inconnue'}</span>`:''}${p.n&&p.n[1]||p.j?`<span class="sm it">${E(p.j||p.n[1].split(',')[0])}</span>`:''}</button></li>`}).join('');
+{const g=$('gen').lastElementChild,li=(id,t)=>`<div class="plq"><small>${P[id].s=='f'?'née':'né'} en</small>${yr(P[id].n)}</div><button data-p="${id}"><span class="nm">${E(full(P[id]))}</span><span class="sm">${t}</span><span class="sm it">${E(P[id].n[1].split(' (')[0])}</span></button>`;g.innerHTML=li(LINE[7],'frère de Marilyne');g.insertAdjacentHTML('beforebegin',`<li class="fin" style="--i:7">${li(MA,'sœur de Regis')}</li>`)}
 /* texte du dossier : le passage de la personne, sinon celui où elle est citée (conjoint) */
 const srcId=p=>{const t=D.T[p.id];if(typeof t=='string')return[t];return t?[p.id]:p.un.map(u=>u.a==p.id?u.b:u.a).filter(i=>Array.isArray(D.T[i]))};
 const dos=p=>srcId(p).map(i=>`<details class="dos"><summary>Texte du dossier${i==p.id?'':' (fiche de '+E(full(P[i]))+')'}</summary>${D.T[i].map((l,k)=>/^- /.test(l)?`<p class="li">– ${E(l.slice(2))}</p>`:`<p>${k?E(l):'<b>'+E(l)+'</b>'}</p>`).join('')}<p class="de">Recopié tel quel, avec l'orthographe et les dates de l'original. Pour les dates récentes, seule l'année est affichée.</p></details>`).join('');
@@ -324,6 +326,8 @@ if(p.d&&(p.d[0]!='?'))add(f?'Décédée':'Décédé',E(when(p.d[0]))+pl(p.d)+E(a
 add('Métier',E(p.j));add('Adresse',E(p.a));
 if(p.p){const q=p.p.split('|').map(x=>x[0]=='='?`<button data-p="${E(x.slice(1))}" style="color:var(--link);min-height:0">${E(full(P[x.slice(1)]))}</button>`:E(x)).filter(Boolean);add('Parents',q.join(' et '))}
 if(p.w)add('Devenir','inconnu');
+const sb=p.par?[...new Set(p.par.filter(Boolean).flatMap(x=>P[x].ch))].filter(x=>x!=p):D.P.filter(x=>x!=p&&(x.sib==(p.sib||p.id)||x.id==p.sib));
+if(sb.length){sb.sort(byB);const n=x=>x.us||(x.g||x.f).split(' ').slice(0,2).join(' ');add(!p.par?'Fratrie probable':sb.length>1?'Fratrie':sb[0].s=='f'?'Sœur':'Frère',sb.slice(0,4).map(x=>`<button class="fr" data-p="${E(x.id)}">${E(n(x))}</button>`).join(', ')+(sb.length>4?` et ${sb.length-4} autre${sb.length>5?'s':''}`:''))}
 let h='';
 if(par.length)h+=`<p class="lab">${par.length>1?'Ses parents':'Son '+(par[0].s=='f'?'parent connu : sa mère':'parent connu : son père')}</p><div class="two">${par.map(kin).join('')}</div><div class="stem"></div>`;
 h+=`<article class="me"><header><h2>${E(full(p))}</h2><p>${E(life(p))}${isL(p)?' · ligne directe':''}</p></header><dl>${ln.join('')||'<dt>Dates</dt><dd>non indiquées dans le dossier</dd>'}</dl>${p.t?`<p class="note">${E(p.t)}</p>`:''}${p.q?`<div class="warn"><b>À vérifier</b>${E(p.q)}</div>`:''}<p class="src">${E([p.pg&&'Dossier, page '+p.pg,p.src].filter(Boolean).join(' · '))}</p>${dos(p)}<button class="lk" data-lk="${E(id)}">Lien avec une autre personne</button><button class="lk" id="shr">Partager cette fiche</button></article>`;
@@ -334,7 +338,6 @@ if(u.ch.length)h+=`<div class="stem"></div><p class="lab">${u.ch.length>1?u.ch.l
 if(r>0)h+=`<p style="margin-top:12px">${u.ch.length?`${r} autre${r>1?'s':''} enfant${r>1?'s':''} annoncé${r>1?'s':''}, non détaillé${r>1?'s':''} dans ces pages.`:`${r} enfant${r>1?'s':''} annoncé${r>1?'s':''}, non détaillé${r>1?'s':''} dans ces pages.`}</p>`;
 h+='</div>'});
 const solo=p.ch.filter(c=>!c.par[1]);if(solo.length)h+=`<div class="stem"></div><p class="lab">${solo.length>1?solo.length+' enfants':'1 enfant'}, autre parent non indiqué</p><div class="kids">${[...solo].sort(byB).map(kin).join('')}</div>`;
-const sb=p.par?[...new Set(p.par.filter(Boolean).flatMap(x=>P[x].ch))].filter(x=>x!=p):D.P.filter(x=>x!=p&&(x.sib==(p.sib||p.id)||x.id==p.sib));
 if(sb.length)h+=`<div class="sib"><h3>Frères et sœurs</h3><div class="kids">${sb.sort(byB).map(kin).join('')}</div></div>`;
 $('focus').innerHTML=h;const q=$('path');q.scrollLeft=q.scrollWidth}
 const node=(p,open)=>{const k=[...p.ch].sort(byB),o=open&&isL(p)&&k.length,s=p.un.map(u=>full(P[u.a==p.id?u.b:u.a])).join(', puis ');
@@ -447,8 +450,8 @@ const VUE={Monde:[-23,125,-37,60],Europe:[-6,11,41.6,50.4],Inde:[75.4,83.6,9.6,1
 const SPOT=[['Europe',2.35,48.86],['Afrique',-17.4,14.7],['Inde',79.83,11.93],['Indochine',106.7,10.8]];
 const lost=geo.filter(o=>!CO[o.l]);
 /* parcours de la ligne directe, dans l'ordre du temps */
-const PAS=[['avant 1756','I0','Pondichéry','Le plus ancien ancêtre connu. Son lieu de naissance est inconnu ; la carte montre Pondichéry, où vit ensuite sa famille.'],['1824','III.D','Pondichéry','Naissance à Pondichéry. Il sera écrivain dans une maison de commerce.'],['1859','III.D.3','Pondichéry','Naissance à Pondichéry, rue de Bellecombe.'],['1887','III.D.3','Saïgon','Il est agent des Vivres à Saïgon quand il se marie à Pondichéry.'],['1901','III.D.3.i','Pondichéry','Naissance à Pondichéry.'],['1925','III.D.3.i.1','Saïgon','Naissance à Saïgon, un an après le mariage de ses parents à Pondichéry.'],['1951','III.D.3.i.1.a','Phnom Penh','Naissance à Phnom Penh, au Cambodge.'],['1992','III.D.3.i','Nice','Né à Pondichéry en 1901, il meurt à Nice.'],['1993','III.D.3.i.1.a.2','Mantes-la-Jolie','Naissance à Mantes-la-Jolie, dans les Yvelines.']];
-PAS.splice(1,0,['1849','III','Pondichéry','Instituteur et maître chantre, il meurt à Pondichéry. Son lieu de naissance est inconnu.']);
+const PAS=[['avant 1756','I0','Pondichéry','Le plus ancien ancêtre connu. Son lieu de naissance est inconnu ; la carte montre Pondichéry, où vit ensuite sa famille.'],['1824','III.D','Pondichéry','Naissance à Pondichéry. Il sera écrivain dans une maison de commerce.'],['1859','III.D.3','Pondichéry','Naissance à Pondichéry, rue de Bellecombe.'],['1887','III.D.3','Saïgon','Il est agent des Vivres à Saïgon quand il se marie à Pondichéry.'],['1901','III.D.3.i','Pondichéry','Naissance à Pondichéry.'],['1925','III.D.3.i.1','Saïgon','Naissance à Saïgon, un an après le mariage de ses parents à Pondichéry.'],['1951','III.D.3.i.1.a','Phnom Penh','Naissance à Phnom Penh, au Cambodge.'],['1989',MA,'Mantes-la-Jolie','Naissance à Mantes-la-Jolie, dans les Yvelines. Elle est la sœur de Regis.'],['1992','III.D.3.i','Nice','Né à Pondichéry en 1901, il meurt à Nice.'],['1993','III.D.3.i.1.a.2','Mantes-la-Jolie','Naissance à Mantes-la-Jolie, comme sa sœur Marilyne.']];
+PAS.splice(2,0,['1849','III','Pondichéry','Instituteur et maître chantre, il meurt à Pondichéry. Son lieu de naissance est inconnu.']);
 let yc=YMAX,play=0,vm='fam',vue='Monde',cam=null,SP=[],raf=0,ps=0,vsel='';
 const fit=b=>{const m=$('map'),k=m.clientHeight/m.clientWidth,t=MY(b[3]),u=MY(b[2]),w=Math.max(b[1]-b[0],(u-t)/k);return{x:(b[0]+b[1])/2,y:(t+u)/2,w}};
 function place(){const m=$('map'),W=m.clientWidth,H=m.clientHeight,k=W/cam.w;$('mv').setAttribute('viewBox',`${cam.x-cam.w/2} ${cam.y-H/k/2} ${cam.w} ${H/k}`);
