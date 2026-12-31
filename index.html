@@ -255,6 +255,15 @@ nav [data-v=explorer]:not([aria-current]){color:var(--ink);font-weight:600}nav [
 .tri{max-width:340px;margin:14px 0 0}
 @media(hover:hover){.az button:hover{background:var(--pale)}.me .acts button:not(:first-child):hover{background:#e6e8f6}}
 @media print{.acts,.az,.tri,.vie+.dos{display:none!important}}
+#sub4 .seg.pd{-webkit-mask:linear-gradient(90deg,#000 calc(100% - 84px),#0000 calc(100% - 46px));mask:linear-gradient(90deg,#000 calc(100% - 84px),#0000 calc(100% - 46px))}#sub4 .seg.pg{-webkit-mask:linear-gradient(270deg,#000 calc(100% - 84px),#0000 calc(100% - 46px));mask:linear-gradient(270deg,#000 calc(100% - 84px),#0000 calc(100% - 46px))}
+#sub4{position:relative}#sbn{position:absolute;right:20px;bottom:4px;width:44px;min-height:44px;padding:0;text-align:center;border-radius:22px;background:var(--blue);color:#fff;font-size:24px;line-height:1}#sbn[hidden]{display:none}#sbn.g{right:auto;left:20px}
+#haut{position:fixed;right:max(16px,calc(50% - 400px));bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:4;min-height:46px;padding:0 18px;border-radius:23px;background:var(--card);color:var(--link);font-weight:600;font-size:15px;box-shadow:0 0 0 1px var(--line),0 8px 24px #0b103533;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .35s var(--ease),visibility .25s}#haut.on{opacity:1;visibility:visible;transform:none}
+#gtx{position:absolute;right:20px;top:22px;min-height:44px;padding:0 14px;border-radius:22px;background:#ffffff1f;color:#fff;font-weight:600;font-size:15px}#gtx[aria-pressed=true]{background:#fff;color:#18215f}
+.gt main,.gt .top .in{zoom:1.2}.gt #gtx{zoom:.8333;right:16px}.gt nav button{font-size:14px}
+.lsel{display:block;width:100%;max-width:340px;min-height:48px;margin:12px 0 0;padding:0 14px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:16px "Hanken Grotesk",system-ui,sans-serif}.lsel.on{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);font-weight:600}
+.hub .sm{text-wrap:pretty}
+@media(max-width:560px){.gt nav button{font-size:12.5px}.gt .top h1{font-size:25px}}
+@media print{#haut,#gtx,.lsel{display:none!important}.gt main,.gt .top .in{zoom:1}}
 .one.l{margin:0}
 .ex{border-top:1px solid var(--line);padding:26px 0}.ex h3{font-size:23px}.ex p{max-width:62ch}.ex .warn{margin:0 0 18px}
 .act{background:var(--blue);color:#fff;font-weight:600;border-radius:25px;padding:0 24px;min-height:50px;transition:transform .3s var(--ease),background .25s}
@@ -294,10 +303,10 @@ button:active{transform:scale(.985)}
 <path fill="#1f2c7a" d="M612 372h7v5h-7zM626 372h7v5h-7zM678 372h7v5h-7zM692 372h7v5h-7z"/>
 <path fill="#151a3d" d="M536 392h252q-14 14-20 34H562q-20-10-26-34z"/><path fill="#c01c60" d="M553 415h219l-4 11H562q-5-4-9-11z"/><path fill="#fff" d="M537 395h249l3-3H536z"/>
 <g fill="#ffd9c0"><circle cx="590" cy="404" r="2.4"/><circle cx="614" cy="404" r="2.4"/><circle cx="638" cy="404" r="2.4"/><circle cx="662" cy="404" r="2.4"/><circle cx="686" cy="404" r="2.4"/><circle cx="710" cy="404" r="2.4"/><circle cx="734" cy="404" r="2.4"/></g></g>
-<path class="w2" fill="#22357f" d="M0 424q50 -12 100 0t100 0q50 -12 100 0t100 0q50 -12 100 0t100 0q50 -12 100 0t100 0q50 -12 100 0t100 0q50 -12 100 0t100 0q50 -12 100 0t100 0q50 -12 100 0t100 0V540H0Z"/><path class="w3" fill="#18215f" d="M0 462q50 -16 100 0t100 0q50 -16 100 0t100 0q50 -16 100 0t100 0q50 -16 100 0t100 0q50 -16 100 0t100 0q50 -16 100 0t100 0q50 -16 100 0t100 0q50 -16 100 0t100 0V540H0Z"/></svg><div class="in"><h1>Famille Passagne</h1><p id="sub">De Pondichéry à la France</p>
+<path class="w2" fill="#22357f" d="M0 424q50 -12 100 0t100 0q50 -12 100 0t100 0q50 -12 100 0t100 0q50 -12 100 0t100 0q50 -12 100 0t100 0q50 -12 100 0t100 0q50 -12 100 0t100 0q50 -12 100 0t100 0V540H0Z"/><path class="w3" fill="#18215f" d="M0 462q50 -16 100 0t100 0q50 -16 100 0t100 0q50 -16 100 0t100 0q50 -16 100 0t100 0q50 -16 100 0t100 0q50 -16 100 0t100 0q50 -16 100 0t100 0q50 -16 100 0t100 0V540H0Z"/></svg><div class="in"><button id="gtx">Texte +</button><h1>Famille Passagne</h1><p id="sub">De Pondichéry à la France</p>
 <input class="find" id="q" type="search" placeholder="Chercher un nom, un prénom, une année" aria-label="Chercher une personne" autocomplete="off"></div></header>
 <main>
-<div id="sub4" class="in" hidden><div class="seg" role="group" aria-label="Explorer"><button data-v="histoires">Histoires</button><button data-v="voyage">Voyage</button><button data-v="rues">Rues</button><button data-v="epoque">Époques</button><button data-v="lien">Lien</button><button data-v="quiz">Quiz</button><button data-v="chiffres">Chiffres</button></div></div>
+<div id="sub4" class="in" hidden><div class="seg" role="group" aria-label="Explorer"><button data-v="histoires">Histoires</button><button data-v="voyage">Voyage</button><button data-v="rues">Rues</button><button data-v="epoque">Époques</button><button data-v="lien">Lien</button><button data-v="quiz">Quiz</button><button data-v="chiffres">Chiffres</button></div><button id="sbn" hidden>›</button></div>
 <section id="lignee"><div class="in"><h2>De Simon Passagne à Marilyne et Regis Laveuve</h2>
 <p class="lead">Huit générations, de parent à enfant, du XVIIIe siècle à aujourd’hui. Touchez une personne pour ouvrir sa fiche.</p><div class="acts"><button data-go="voyage/ligne">Suivre sur la carte</button><button data-go="lien">Trouver un lien</button></div><ol class="gen" id="gen"></ol>
 <div class="end"><h3>Le dossier en PDF</h3><p>Tout le texte du dossier, avec sommaire. Comme sur cette page, seule l'année est donnée pour les dates récentes.</p><p><a class="act" href="Genealogie-Passagne.pdf" download>Télécharger le PDF</a></p></div>
@@ -305,7 +314,7 @@ button:active{transform:scale(.985)}
 <p>« Q.O. », « Q.N. » et « Q.S. » dans les adresses de Pondichéry sont les abréviations du dossier, sans doute pour quartier ouest, nord et sud.</p></div></div></section>
 <section id="arbre" hidden><div class="in"><div class="bar"><button id="back">‹ Retour</button></div><div class="path" id="path"></div><div id="focus"></div></div></section>
 <section id="branches" hidden><div class="in"><h2>Toutes les branches</h2><p class="hint">Touchez + pour déplier les enfants, ou un nom pour ouvrir sa fiche. La ligne directe est en rose.</p><div id="bro"></div><div class="chips" id="brk"><button data-op="1">Ligne directe</button><button data-op="2">Tout déplier</button><button data-op="0">Tout replier</button></div><div id="out"></div></div></section>
-<section id="noms" hidden><div class="in"><h2>Toutes les personnes</h2><div class="chips" id="chips"></div><div class="seg tri" role="group" aria-label="Classement"><button data-tr="nom">Par nom</button><button data-tr="date">Par naissance</button></div><p class="hint" id="cnt"></p><div class="az" id="az"></div><div id="list"></div></div></section>
+<section id="noms" hidden><div class="in"><h2>Toutes les personnes</h2><div class="chips" id="chips"></div><div class="seg tri" role="group" aria-label="Classement"><button data-tr="nom">Par nom</button><button data-tr="date">Par naissance</button></div><select id="lsel" class="lsel" aria-label="Lieu de naissance"></select><p class="hint" id="cnt"></p><div class="az" id="az"></div><div id="list"></div></div></section>
 <section id="explorer" hidden><div class="in"><h2>Explorer</h2><p class="hint">Des histoires, une carte et des outils pour parcourir la famille autrement.</p><div id="hub" class="hub"></div><article id="jour" class="jour"></article><article id="moi" class="moi"></article><article id="luck" class="luck"></article></div></section>
 <section id="histoires" hidden><div class="in"><h2>Histoires de famille</h2><p class="hint">Des récits courts, tirés du texte du dossier. Touchez un nom pour ouvrir sa fiche.</p><div id="his"></div></div></section>
 <section id="rues" hidden><div class="in"><h2>Les rues de Pondichéry</h2><p class="hint">Où la famille naît, habite et meurt. Touchez une rue pour voir qui y a vécu.</p><div id="rue"></div></div></section>
@@ -315,6 +324,7 @@ button:active{transform:scale(.985)}
 <section id="voyage" hidden><div class="in"><h2>Le voyage d'une famille</h2><p class="hint">De l'Inde à l'Indochine, puis à la France.</p><div id="voy"></div></div></section>
 <section id="chiffres" hidden><div class="in"><h2>La famille en chiffres</h2><p class="hint">Calculés à partir des fiches de l'arbre. Touchez une barre pour voir les personnes.</p><div id="chi"></div></div></section>
 </main>
+<button id="haut">↑ Haut</button>
 <nav aria-label="Vues"><div><span id="ind"></span>
 <button data-v="explorer"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Explorer</button>
 <button data-v="lignee" aria-label="Ligne directe"><svg viewBox="0 0 24 24"><path d="M12 3v18M12 3l-3 3M12 3l3 3"/><circle cx="12" cy="12" r="2.5"/></svg>Ligne</button>
@@ -384,8 +394,8 @@ const F=[['Tous',()=>1],['Ligne directe',isL],['Passagne',p=>/PASSA/.test(p.f)],
 const TX=Object.entries(D.T).filter(([,t])=>Array.isArray(t)).map(([i,t])=>[P[i],t,t.map(nrm)]);
 const srt=[...D.P].sort((a,b)=>(a.f||'zzz').localeCompare(b.f||'zzz','fr')||a.g.localeCompare(b.g,'fr'));
 function list(){const w=nrm($('q').value).split(/\s+/).filter(Boolean),r=srt.filter(p=>F[fi][1](p)&&(!lf||hit(p,lf))&&w.every(x=>p.k.includes(x)));let L='';
-$('chips').innerHTML=F.map(([t,f],i)=>`<button data-f="${i}" aria-pressed="${i==fi&&!lf}">${t} ${D.P.filter(f).length}</button>`).join('');
-$('cnt').textContent=r.length?r.length+(r.length>1?' personnes':' personne')+(lf?', '+lab(lf):''):'Personne ne correspond. Essayez un seul prénom, ou une autre orthographe.';
+$('chips').innerHTML=F.map(([t,f],i)=>`<button data-f="${i}" aria-pressed="${i==fi&&lf[0]!='§'}">${t} ${D.P.filter(f).length}</button>`).join('');
+$('lsel').value=lf[0]=='§'?'':lf;$('lsel').classList.toggle('on',!!$('lsel').value);$('cnt').textContent=r.length?r.length+(r.length>1?' personnes':' personne')+(lf?', '+lab(lf):''):'Personne ne correspond. Essayez un seul prénom, ou une autre orthographe.';
 const dn=tri=='date',S=dn?[...r].sort(byB):r,gr=p=>dn?(yr(p.n)?Math.floor(yr(p.n)/10)*10+'':'Date inconnue'):p.f||'Sans nom de famille',ct={};S.forEach(p=>ct[gr(p)]=(ct[gr(p)]||0)+1);const az=[];
 document.querySelectorAll('.tri button').forEach(b=>b.dataset.tr==tri?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
 $('list').innerHTML=S.map(p=>{const n=gr(p);let h='';if(n!=L){const z=dn?n:n=='Sans nom de famille'?'?':nrm(n)[0].toUpperCase(),nw=!az.some(x=>x[0]==z);if(nw)az.push([z,az.length]);h=`<h3 class="let"${nw?` id="az${az.length-1}"`:''}>${dn&&+n?n+' – '+(+n+9):E(n)} <small>${ct[n]}</small></h3>`;L=n}
@@ -578,7 +588,7 @@ const sur=a=>yr(a)&&!/^(avant|au plus|après|à partir)/.test(a[0])?yr(a):0;
 const VIE=D.P.map(p=>({p,a:sur(p.n),b:sur(p.d)})).filter(o=>o.a&&o.b).sort((x,y)=>x.a-y.a||x.b-y.b),E0=1720,E1=2000;
 const TIR=D.P.filter(p=>p.t&&p.t.length>40&&yr(p.n)&&yr(p.n)<1900);let hz=-1;
 function hasard(){let n;do n=Math.floor(Math.random()*TIR.length);while(n==hz&&TIR.length>1);hz=n;const p=TIR[n];$('luck').innerHTML=`<p class="y">Une vie au hasard</p><h3>${E(full(p))}</h3><p>${E(life(p))}${p.j?'. '+E(p.j):''}</p><p>${E(p.t)}</p><div><button data-p="${E(p.id)}">Voir la fiche</button><button id="aut">Une autre</button></div>`}
-function explorer(){const C=[['histoires','Histoires',HIS.length+' récits du dossier','M5 4h10a4 4 0 014 4v12H8a3 3 0 01-3-3zM9 9h6M9 13h6'],['rues','Rues','Qui vivait rue de Chartres ?','M4 20V9l5-4 5 4v11M14 20v-8h6v8M3 20h18M8 12h2M8 16h2'],['epoque','Époques','Qui vivait en même temps ?','M12 7v5l3 2M12 3a9 9 0 100 18 9 9 0 000-18'],['lien','Lien','Qui est qui pour qui ?','M10 14a4 4 0 006 0l3-3a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-3 3a4 4 0 006 6l1-1'],['quiz','Quiz',QN+' questions sur la famille','M9 9a3 3 0 116 1c-1 1.500-3 2-3 4M12 17.500v.1M12 3a9 9 0 100 18 9 9 0 000-18'],['chiffres','Chiffres','Prénoms, métiers, âges','M5 20v-8M12 20V4M19 20v-6']];if($('export'))C.push(['export','Exporter','Fichier et impression','M12 4v11M8 11l4 4 4-4M5 20h14']);
+function explorer(){const C=[['histoires','Histoires',HIS.length+' récits du dossier','M5 4h10a4 4 0 014 4v12H8a3 3 0 01-3-3zM9 9h6M9 13h6'],['rues','Rues','Qui vivait rue de Chartres ?','M4 20V9l5-4 5 4v11M14 20v-8h6v8M3 20h18M8 12h2M8 16h2'],['epoque','Époques','Qui vivait en même temps ?','M12 7v5l3 2M12 3a9 9 0 100 18 9 9 0 000-18'],['lien','Lien','Qui est qui pour qui ?','M10 14a4 4 0 006 0l3-3a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-3 3a4 4 0 006 6l1-1'],['quiz','Quiz',QN+' questions sur la famille','M9 9a3 3 0 116 1c-1 1.500-3 2-3 4M12 17.500v.1M12 3a9 9 0 100 18 9 9 0 000-18'],['chiffres','Chiffres','Prénoms, métiers, âges','M5 20v-8M12 20V4M19 20v-6']];if($('export'))C.push(['export','Exporter','Fichier et impression','M12 4v11M8 11l4 4 4-4M5 20h14']);
 $('hub').innerHTML=`<button data-v="voyage" class="big"><svg viewBox="-40 -62 190 90" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path class="land" d="${LAND}"/><path class="lake" d="${LAKE}"/><path class="way" d="${WAY.suez}"/><path class="way" d="${WAY.indo}"/>${SPOT.map(([n,x,y])=>`<circle cx="${x}" cy="${MY(y)}" r="${n=='Inde'?5:2.4}"/>`).join('')}</svg><span class="nm">Le voyage</span><span class="sm">La carte, les bateaux, et la ligne directe pas à pas</span></button>`+C.map(([v,t,s,d],i)=>`<button data-v="${v}" style="--i:${i+1}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg><span class="nm">${t}</span><span class="sm">${s}</span></button>`).join('');jour();carte();hasard()}
 function histoires(){$('his').innerHTML=HIS.map(([y,t,s,l])=>`<article class="sto"><p class="y">${y}</p><h3>${t}</h3><p>${s}</p><div class="chips wrap">${l.map(i=>`<button data-p="${i}">${E(full(P[i]))}</button>`).join('')}</div></article>`).join('')}
 let ye=1859;
@@ -701,12 +711,25 @@ else if(b.id=='swap'){[la,lb]=[lb,la];ed='';lien()}
 else if(d.lk){la=d.lk;lb='';ed='b';go('lien')}
 else if(d.v){if(d.v=='noms'){$('q').value='';lf=''}go(d.v=='arbre'?slug(cur):d.v)}
 else if(d.t){const li=b.closest('li'),ul=li.querySelector(':scope>ul');if(ul)ul.remove();else li.insertAdjacentHTML('beforeend',`<ul class="br">${[...P[d.t].ch].sort(byB).map(c=>node(c,0)).join('')}</ul>`);b.textContent=ul?'+':'−';b.setAttribute('aria-expanded',!ul)}
-else if(d.f){fi=+d.f;lf='';list()}
+else if(d.f){fi=+d.f;if(lf[0]=='§')lf='';list()}
 else if(b.id=='shr'){const u=location.href.split('#')[0]+'#'+slug(cur),n=full(P[cur]),ok=t=>{b.textContent=t;setTimeout(()=>b.textContent='Partager cette fiche',2500)};if(navigator.share)navigator.share({title:n+' – famille Passagne',url:u}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>ok('Lien copié'),()=>prompt('Lien de la fiche',u));else prompt('Lien de la fiche',u)}
 else if(b.id=='back'){if(depth>0){depth--;history.back()}else go('explorer')}});
 $('q').addEventListener('input',()=>{fi=0;lf='';if(view!='noms'){show('noms');depth++;history.replaceState?.(null,'','#noms')}list()});
 $('voy').addEventListener('input',e=>{stop();at(+e.target.value)});$('moi').addEventListener('input',cherche);$('epo').addEventListener('input',e=>eat(+e.target.value));
 $('q').addEventListener('keydown',e=>{if(e.key=='Enter')e.target.blur()});
+/* onglets d'Explorer : flèche tant qu'il en reste à voir */
+{const s=$('sub4').firstChild,b=$('sbn'),m=()=>{const x=s.scrollWidth-s.clientWidth,plus=x-s.scrollLeft>6,o=x>6;s.classList.toggle('pd',o&&plus);s.classList.toggle('pg',o&&!plus);b.hidden=!o;b.classList.toggle('g',!plus);b.textContent=plus?'›':'‹';b.setAttribute('aria-label',plus?'Voir les onglets suivants':'Voir les premiers onglets')};
+s.addEventListener('scroll',m,{passive:true});new ResizeObserver(m).observe(s);
+b.addEventListener('click',()=>s.scrollTo({left:b.classList.contains('g')?0:s.scrollWidth,behavior:calm.matches?'auto':'smooth'}))}
+/* retour en haut */
+{const b=$('haut'),m=()=>b.classList.toggle('on',scrollY>1500);addEventListener('scroll',m,{passive:true});b.addEventListener('click',()=>scrollTo({top:0,behavior:calm.matches||scrollY>6000?'auto':'smooth'}))}
+/* grand texte, gardé sur l'appareil */
+{const b=$('gtx'),m=g=>{document.documentElement.classList.toggle('gt',g);b.textContent=g?'Texte −':'Texte +';b.setAttribute('aria-pressed',g);b.setAttribute('aria-label',g?'Revenir au texte normal':'Agrandir le texte')};let g=false;try{g=localStorage.getItem('gt')=='1'}catch(e){}m(g);
+b.addEventListener('click',()=>{g=!g;m(g);try{g?localStorage.setItem('gt','1'):localStorage.removeItem('gt')}catch(e){}if(view=='voyage')voyage()})}
+/* lieux de naissance */
+{const t=tally(D.P.map(p=>lieu(p.n)).filter(Boolean));$('lsel').innerHTML='<option value="">Tous les lieux de naissance</option>'+t.map(([l,n])=>`<option value="${E(l)}">${E(l=='en mer'?'En mer':l)} (${n})</option>`).join('');
+$('lsel').addEventListener('change',e=>{lf=e.target.value;list()})}
+
 route();
 }
 </script></body></html>
