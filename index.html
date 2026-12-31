@@ -225,6 +225,10 @@ summary{cursor:pointer;padding:12px 0;min-height:44px}
 .stb{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}.stb button{flex:none}.stb .act[disabled]{opacity:.35}.stb .gh{background:var(--pale);color:var(--ink)}
 .stb .lk{margin:0 0 0 6px;width:auto}
 @media(max-width:560px){#sub4 .seg button{font-size:14px;padding:0 7px}}
+.step .stb{margin:0 0 18px}.step .stb .act{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:132px}.stb svg{width:20px;height:20px;fill:currentColor;flex:none}.rd2{width:50px;min-height:50px;padding:0;border-radius:50%;background:var(--pale);color:var(--ink);display:grid;place-items:center}.rd2 svg{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.rd2[disabled]{opacity:.35}
+.step>.y~.stb{margin-top:16px}.stx{min-height:226px}.stx>*{animation:rise .5s var(--ease) both}.spot.was i{width:9px;height:9px;margin:0;opacity:.75}.spot.was span{font-size:13px;opacity:.8}
+.step .dots{gap:0;margin:-8px -2px 0}.step .dots button{flex:1;min-height:44px;padding:0 2px;border-radius:6px;background:none}.dots button i{display:block;position:relative;overflow:hidden;transition:none}.dots button.on i{background:var(--pink)}.lit .dots [aria-current] i{background:var(--line)}.lit .dots [aria-current] i::after{content:"";position:absolute;inset:0;background:var(--pink);transform-origin:left;animation:rempli var(--t) linear both}@keyframes rempli{from{transform:scaleX(0)}}
+@media(hover:hover){.dots button:hover i{box-shadow:0 0 0 2px var(--link)}.rd2:hover:not([disabled]){background:#e6e8f6}}
 .dots{display:flex;gap:5px;margin:0 0 6px}.dots i{flex:1;height:4px;border-radius:2px;background:var(--line);transition:background .3s}.dots .on{background:var(--pink)}
 .lives{position:relative;margin:18px 0 0}.lives svg{display:block;width:100%;height:clamp(260px,42vh,380px)}
 .lives path{fill:none;stroke-width:2;vector-effect:non-scaling-stroke;stroke:var(--line);transition:stroke .2s}.lives .on{stroke:var(--link)}.lives .dl{stroke-width:4}.lives .dl.on{stroke:var(--pink)}
@@ -237,6 +241,8 @@ summary{cursor:pointer;padding:12px 0;min-height:44px}
 @media(hover:hover){.spot:hover i{background:#fff}}
 .fr{min-height:30px;padding:0;color:var(--link);text-decoration:underline;text-underline-offset:3px}
 nav [data-v=explorer]:not([aria-current]){color:var(--ink);font-weight:600}nav [data-v=explorer]:not([aria-current]) svg{stroke:var(--pink)}
+
+@media(max-width:560px){#map:has(~#vb .stx){aspect-ratio:5/4}.stx{min-height:0}.step:has(.stx) .stb{gap:8px}.step:has(.stx) .stb .act{min-width:116px;padding:0 14px}.step:has(.stx) .stb .lk{margin:0;padding-inline:2px}}
 .moi{background:var(--warn);border-radius:22px;padding:22px 24px;margin-bottom:16px}.moi h3{font-size:24px}.moi p{margin:6px 0 0;max-width:60ch}.moi .y{font:italic 20px/1.3 var(--serif);margin:0}.moi .find{margin-top:14px;box-shadow:0 0 0 1px var(--line)}.moi .row{border-color:#0001}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.acts button{min-height:44px;padding:0 18px;border-radius:22px;background:var(--blue);color:#fff;font-weight:600;font-size:15px}.acts button+button{background:#fff;color:var(--ink)}
 .me .acts{padding:4px 24px 24px;margin:0}.me .acts button{background:var(--pale);color:var(--ink);text-decoration:none;margin:0;width:auto}.me .acts button:first-child{background:var(--blue);color:#fff}
@@ -537,19 +543,19 @@ let yc=YMAX,play=0,vm='lig',vue='Monde',cam=null,SP=[],raf=0,ps=0,vsel='';
 const fit=b=>{const m=$('map'),k=m.clientHeight/m.clientWidth,t=MY(b[3]),u=MY(b[2]),w=Math.max(b[1]-b[0],(u-t)/k);return{x:(b[0]+b[1])/2,y:(t+u)/2,w}};
 function place(){const m=$('map'),W=m.clientWidth,H=m.clientHeight,k=W/cam.w;$('mv').setAttribute('viewBox',`${cam.x-cam.w/2} ${cam.y-H/k/2} ${cam.w} ${H/k}`);
 SP.forEach(s=>{s.e.style.left=(s.x-cam.x)*k+W/2+'px';s.e.style.top=(MY(s.y)-cam.y)*k+H/2+'px'});m.querySelectorAll('.bs').forEach(b=>b.setAttribute('transform',`scale(${(W<560?.85:1.1)/k})`))}
-function fly(b,ms){const a=cam,z=fit(b),end=()=>{$('map').classList.remove('mv');labels()};cancelAnimationFrame(raf);if(!a||calm.matches||!ms){cam=z;place();end();return}
+function fly(b,ms,fin){const a=cam,z=fit(b),end=()=>{$('map').classList.remove('mv');labels();fin&&fin()};cancelAnimationFrame(raf);if(!a||calm.matches||!ms){cam=z;place();end();return}
 $('map').classList.add('mv');const la=Math.log(a.w),lz=Math.log(z.w),d=Math.hypot(a.x-z.x,a.y-z.y),up=Math.max(0,Math.log(Math.min(150,d*1.7+1))-Math.max(la,lz)),t0=performance.now();
 const f=t=>{if(view!='voyage'||!$('map'))return;const q=Math.min(1,Math.max(0,(t-t0)/ms)),e=q<.5?4*q**3:1-(2-2*q)**3/2;cam={x:a.x+(z.x-a.x)*e,y:a.y+(z.y-a.y)*e,w:Math.exp(la+(lz-la)*e+up*Math.sin(Math.PI*e))};place();q<1?raf=requestAnimationFrame(f):end()};raf=requestAnimationFrame(f)}
 const rad=(n,m)=>n?Math.max(12,(innerWidth<560?50:92)*Math.sqrt(n/m)):0;
 /* étiquettes : la plus grande d'abord ; celles qui se chevauchent sont masquées */
 function labels(){const m=$('map');if(!m)return;const W=m.clientWidth,H=m.clientHeight,k=W/cam.w,box=[];const L=SP.map(s=>({s,x:(s.x-cam.x)*k+W/2,y:(MY(s.y)-cam.y)*k+H/2,r:s.R/2}));
-L.sort((a,b)=>b.s.R-a.s.R).forEach(o=>{const t=o.s.e.querySelector('span');if(!t)return;const w=t.offsetWidth,h=t.offsetHeight,r=o.r+4;let ok=0;
+L.sort((a,b)=>b.s.R-a.s.R).forEach(o=>{const t=o.s.e.querySelector('span');if(!t)return;const w=t.offsetWidth,h=t.offsetHeight,r=o.r+4;let ok=0;if(o.x<-o.r||o.y<-o.r||o.x>W+o.r||o.y>H+o.r){o.s.e.classList.add('nol');return}
 for(const[dx,dy]of[[-w/2,r],[-w/2,-r-h],[r,-h/2],[-r-w,-h/2],[-w*.8,r],[-w*.2,-r-h],[-w*.8,-r-h],[-w*.2,r],...[0,7,14,21].flatMap(g=>{const cx=Math.min(W-5-w-o.x,Math.max(5-o.x,-w/2));return[[cx,r+g],[cx,-r-h-g]]})]){const b=[o.x+dx,o.y+dy,o.x+dx+w,o.y+dy+h];
 if(b[0]<4||b[1]<4||b[2]>W-4||b[3]>H-4||box.some(c=>b[0]<c[2]+3&&b[2]+3>c[0]&&b[1]<c[3]&&b[3]>c[1])||L.some(c=>c!=o&&Math.hypot(c.x-Math.min(b[2],Math.max(b[0],c.x)),c.y-Math.min(b[3],Math.max(b[1],c.y)))<c.r+1))continue;
 box.push(b);t.style.setProperty('--lx',dx+'px');t.style.setProperty('--ly',dy+'px');ok=1;break}o.s.e.classList.toggle('nol',!ok)})}
 /* points : une région entière vue de loin, des villes groupées vues de près */
 function spots(){const box=$('pts');box.innerHTML='';SP=[];if(vm=='lig'&&!ps){SP=[...new Set(PAS.slice(1).map(p=>p[2]))].map(n=>({x:CO[n][0],y:CO[n][1],R:14,o:[]}));const N=[...new Set(PAS.slice(1).map(p=>p[2]))];box.innerHTML=N.map(n=>`<div class="spot here"><i></i><span>${E(n)}</span></div>`).join('');SP.forEach((s,i)=>s.e=box.children[i]);return}
-if(vm=='lig'){const p=PAS[ps],c=CO[p[2]];SP=[{x:c[0],y:c[1],R:16,o:[]}];box.innerHTML=`<div class="spot here"><i></i><em></em><span>${E(p[2])}</span></div>`;SP[0].e=box.firstChild;return}
+if(vm=='lig'){const l=PAS[ps][2],N=[l,...new Set(PAS.slice(1,ps).map(p=>p[2]).filter(n=>n!=l))];SP=N.map((n,i)=>({x:CO[n][0],y:CO[n][1],R:i?9:16,o:[]}));box.innerHTML=N.map((n,i)=>`<div class="spot here${i?' was':''}"><i></i>${i?'':'<em></em>'}<span>${E(n)}</span></div>`).join('');SP.forEach((s,i)=>s.e=box.children[i]);return}
 if(vue=='Monde')SP=SPOT.map(([n,x,y])=>({n,x,y,go:n,o:geo.filter(o=>o.r==n)}));
 else{const k=$('map').clientWidth/fit(VUE[vue]).w;tally(geo.filter(o=>o.r==vue&&CO[o.l]).map(o=>o.l)).forEach(([l])=>{const[x,y]=CO[l],o=geo.filter(g=>g.l==l),c=SP.find(s=>Math.hypot(s.x-x,MY(s.y)-MY(y))*k<20);if(c){c.o=c.o.concat(o);c.m.push(l)}else SP.push({n:l,x,y,o,m:[l]})})}
 const mx=Math.max(...(vue=='Monde'?SP:[{o:geo.filter(o=>o.l=='Pondichéry')}]).map(s=>s.o.length));
@@ -559,7 +565,7 @@ function village(i){const s=SP[i];if(!s)return;if(s.go){zoom(s.go);return}vsel=v
 function voyage(){stop();cancelAnimationFrame(raf);yc=YMAX;cam=null;vsel='';vue='Monde';const mh=Math.max(...H);
 const boat=k=>calm.matches?'':`<g class="boat" data-w="${k}"><g class="bs"><path fill="#fff" d="M-15 0h30l-5 9h-20zM-8-1v-6H7v6zM-2-8v-8h5v8z"/></g><animateMotion dur="${k=='cap'?26:16}s" repeatCount="indefinite" path="${WAY[k]}"/></g>`;
 $('voy').innerHTML=`<div class="seg vm" role="group" aria-label="Voyage"><button data-m="lig">Ligne directe</button><button data-m="fam">Toute la famille</button></div>
-<figure class="map" id="map"><svg id="mv" preserveAspectRatio="none" aria-hidden="true"><path class="land" d="${LAND}"/><path class="lake" d="${LAKE}"/>${Object.keys(WAY).map(k=>`<path class="way" data-w="${k}" d="${WAY[k]}"/>`).join('')}<path class="way dl" id="dl"/>${Object.keys(WAY).map(boat).join('')}</svg><div id="pts"></div><p class="sea-t" id="sea"></p></figure><div id="vb"></div>`;mode(vm)}
+<figure class="map" id="map"><svg id="mv" preserveAspectRatio="none" aria-hidden="true"><path class="land" d="${LAND}"/><path class="lake" d="${LAKE}"/>${Object.keys(WAY).map(k=>`<path class="way" data-w="${k}" d="${WAY[k]}"/>`).join('')}<path class="way dl" id="dl"/>${Object.keys(WAY).map(boat).join('')}<g id="tv"></g></svg><div id="pts"></div><p class="sea-t" id="sea"></p></figure><div id="vb"></div>`;mode(vm)}
 function mode(m){vm=m;stop();document.querySelectorAll('.vm button').forEach(b=>b.dataset.m==m?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
 if(m=='lig'){$('vb').innerHTML='<div id="stp" class="step" aria-live="polite"></div><p class="note2">Chaque étape reprend une date et un lieu du dossier. Les traits relient les étapes ; ils ne montrent pas le trajet réel.</p>';step(0,cam?1100:0);return}
 const mh=Math.max(...H);$('dl').setAttribute('d','');
@@ -570,11 +576,45 @@ $('vb').innerHTML=`<div class="chips" id="zo">${Object.keys(VUE).map(v=>`<button
 <p class="note2">Naissances dont l'année et le lieu sont connus : ${geo.length} sur ${D.P.length} personnes. Chaque barre couvre dix ans. Côtes simplifiées, trajets des bateaux indicatifs.${lost.length?` Lieux non placés de près, faute de position sûre : ${[...new Set(lost.map(o=>o.l))].map(E).join(', ')}.`:''}</p>
 <h3>Lieux de naissance</h3><p class="hint">Touchez un lieu pour voir qui y est né.</p>${places()}
 <h3>Repères historiques</h3><p class="hint">Histoire générale, extérieure au dossier. Touchez une date pour placer la carte à cette année.</p><ol class="rep">${REP.map(([y,t])=>`<li><button data-y="${y}"><b>${y}</b><span>${E(t)}</span></button></li>`).join('')}</ol>`;zoom('Monde',cam?1100:0)}
-function step(i,ms=1500){ps=i;const p=PAS[i],o=P[p[1]],c=CO[p[2]];const vu=new Set(PAS.slice(1,i?i+1:undefined).map(q=>q[2])),fr=vu.has('Mantes-la-Jolie')||vu.has('Nice');document.querySelectorAll('.map [data-w]').forEach(e=>e.classList.toggle('no',!(e.dataset.w=='indo'&&vu.has('Saïgon')||e.dataset.w=='suez'&&fr)));$('sea').textContent='';
+/* --- voyage de la ligne directe : lecture automatique, bateau entre deux étapes --- */
+let au=0,boite=null;
+const NGEN={I0:1,III:2,'III.D':3,'III.D.3':4,'III.D.3.i':5,'III.D.3.i.1':6,'III.D.3.i.1.a':7},FR=['Nice','Mantes-la-Jolie'],gen=i=>NGEN[PAS[i][1]]||8;
+const lat=y=>360/Math.PI*(Math.atan(Math.exp(-y*Math.PI/180))-Math.PI/4);
+const pts=k=>{const e=document.createElementNS('http://www.w3.org/2000/svg','path');e.setAttribute('d',WAY[k]);const n=e.getTotalLength();return Array.from({length:81},(_,i)=>{const q=e.getPointAtLength(n*i/80);return[q.x,q.y]})};
+/* route entre deux lieux : par la mer d'une région à l'autre, en ligne droite à l'intérieur d'une région */
+function chemin(a,b){const z=n=>n=='Pondichéry'?0:FR.includes(n)?2:1,A=[CO[a][0],MY(CO[a][1])],B=[CO[b][0],MY(CO[b][1])],s=z(a),t=z(b);if(s==t)return[A,B];
+const o=pts('indo'),z2=pts('suez');let r=s==1?o.slice().reverse():[];if(s==2)r=z2.slice().reverse();if(t==1)r=r.concat(o);if(t==2)r=r.concat(z2);return[A,...r,B]}
+const long=r=>r.reduce((s,p,i)=>i?s+Math.hypot(p[0]-r[i-1][0],p[1]-r[i-1][1]):0,0);
+const passe=i=>i>1&&PAS[i][2]!=PAS[i-1][2];
+const mer=i=>passe(i)?Math.min(3200,Math.max(1300,long(chemin(PAS[i-1][2],PAS[i][2]))*38)):0;
+const duree=i=>(passe(i)?mer(i)+1900:0)+Math.max(5200,2600+(PAS[i][3]+full(P[PAS[i][1]])).length*42);
+function finAuto(){clearTimeout(au);au=0}
+function suite(i){clearTimeout(au);au=setTimeout(function f(){if(view!='voyage'||vm!='lig'){finAuto();return}if(document.hidden){au=setTimeout(f,800);return}if(i+1<PAS.length)step(i+1);else{finAuto();boutons(i)}},duree(i))}
+function lire(){if(au){finAuto();boutons(ps);return}au=1;if(!ps||ps==PAS.length-1)step(1);else{suite(ps);boutons(ps)}cadre()}
+function aller(i){finAuto();step(i);if(i)cadre()}
+/* téléphone : garder la carte et les boutons ensemble à l'écran */
+function cadre(){const b=$('stp').querySelector('.stb');if(b&&(b.getBoundingClientRect().bottom>innerHeight-(innerWidth<1000?96:8)||$('map').getBoundingClientRect().top<0))$('map').scrollIntoView({block:'start',behavior:calm.matches?'auto':'smooth'})}
+const ico=p=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`,PLAY='M8 5l11 7-11 7z',PAUSE='M7 5h4v14H7zM14 5h4v14h-4z',PREV='M15 5l-7 7 7 7',NEXT='M9 5l7 7-7 7';
+function boutons(i){const e=$('stp').querySelector('.stb'),f=e.contains(document.activeElement)&&document.activeElement.dataset.k,fin=i+1==PAS.length;$('stp').classList.toggle('lit',!!au);
+e.innerHTML=`<button class="rd2" data-k="p" data-st="${i-1}" aria-label="${i>1?'Étape précédente':'Revenir au début'}">${ico(PREV)}</button><button class="act" data-k="a" data-au="1">${ico(au?PAUSE:PLAY)}${au?'Pause':fin?'Revoir':'Lecture'}</button><button class="rd2" data-k="n" data-st="${i+1}" aria-label="Étape suivante"${fin?' disabled':''}>${ico(NEXT)}</button><button class="lk" data-k="f" data-p="${E(PAS[i][1])}">Voir la fiche</button>`;
+if(f)(e.querySelector(`[data-k="${f}"]:not([disabled])`)||e.querySelector('[data-k=a]')).focus({preventScroll:true})}
+function navire(q,k){const g=$('tv');if(!q){g.innerHTML='';return}if(!g.firstChild)g.innerHTML=`<g class="bs">${k?'<path fill="#fff" stroke="#18215f" stroke-width="1.5" paint-order="stroke" d="M-19 0h38l-6 11h-26zM-10-1v-8H9v8zM-2-10v-10h6v10z"/>':'<circle r="8" fill="#fff" stroke="#18215f" stroke-width="2"/>'}</g>`;g.setAttribute('transform',`translate(${q[0].toFixed(3)} ${q[1].toFixed(3)})`)}
+function vogue(r,ms,fin){const n=[0];r.forEach((p,i)=>{if(i)n.push(n[i-1]+Math.hypot(p[0]-r[i-1][0],p[1]-r[i-1][1]))});const T=n[n.length-1],t0=performance.now();let j=1;
+const f=t=>{if(view!='voyage'||!$('tv'))return;const q=Math.min(1,Math.max(0,(t-t0)/ms)),d=T*(q<.5?2*q*q:1-(2-2*q)**2/2);while(j<n.length-1&&n[j]<d)j++;const u=(d-n[j-1])/((n[j]-n[j-1])||1),a=r[j-1],b=r[j];navire([a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u]);q<1?raf=requestAnimationFrame(f):fin()};raf=requestAnimationFrame(f)}
+function step(i,ms=1500){const av=ps;ps=i;const p=PAS[i],o=P[p[1]],c=CO[p[2]];cancelAnimationFrame(raf);navire();const vu=new Set(PAS.slice(1,i?i+1:undefined).map(q=>q[2])),fr=FR.some(l=>vu.has(l));
+document.querySelectorAll('.map [data-w]').forEach(e=>e.classList.toggle('no',i>0&&e.classList.contains('boat')||!(e.dataset.w=='indo'&&vu.has('Saïgon')||e.dataset.w=='suez'&&fr)));$('sea').textContent='';
 const M=[5.4,43.3],seg=(u,v)=>`M${u[0]} ${MY(u[1])}L${v[0]} ${MY(v[1])}`;$('dl').setAttribute('d',[vu.has('Phnom Penh')&&seg(CO['Saïgon'],CO['Phnom Penh']),vu.has('Mantes-la-Jolie')&&seg(M,CO['Mantes-la-Jolie']),vu.has('Nice')&&seg(M,CO['Nice'])].filter(Boolean).join(''));
-if(!i){$('stp').innerHTML=`<p class="y">${p[0]}</p><h3>Huit générations, de Pondichéry à Mantes-la-Jolie</h3><p>La lignée passe par l'Inde, l'Indochine et la France. Avancez pour suivre chaque génération, date après date.</p><div class="stb"><button class="act" data-st="1">Commencer le voyage</button></div>`;spots();fly([-9,116,-4,53],ms);return}
-$('stp').innerHTML=`<div class="dots">${PAS.slice(1).map((_,j)=>`<i class="${j<i?'on':''}"></i>`).join('')}</div><p class="sm">Étape ${i} sur ${PAS.length-1}</p><p class="y">${E(p[0])}</p><h3>${E(full(o))}</h3><p>${E(p[3])}</p><div class="stb"><button class="act gh" data-st="${i-1}">Précédent</button><button class="act" data-st="${i+1<PAS.length?i+1:0}">${i+1<PAS.length?'Suivant':'Recommencer'}</button><button class="lk" data-p="${E(p[1])}">Voir la fiche</button></div>`;
-spots();const w=p[2]=='Nice'||p[2]=='Mantes-la-Jolie'?8:11;fly([c[0]-w,c[0]+w,c[1]-w*.8,c[1]+w*.8],ms)}
+if(!i){boite=[-9,116,-4,53];const T=PAS.slice(1).reduce((s,_,j)=>s+duree(j+1),0),c2=calm.matches;$('stp').classList.remove('lit');
+$('stp').innerHTML=`<p class="y">${p[0]}</p><h3>Huit générations, de Pondichéry à Mantes-la-Jolie</h3><p>La lignée passe par l'Inde, l'Indochine et la France. ${c2?'Avancez étape par étape.':`Le voyage avance seul, en ${Math.round(T/60000*2)/2>1.5?Math.round(T/60000)+' minutes':'une minute et demie'} environ. Vous pouvez le mettre en pause à tout moment.`}</p><div class="stb">${c2?'<button class="act" data-st="1">Commencer le voyage</button>':`<button class="act" data-au="1">${ico(PLAY)}Commencer le voyage</button><button class="act gh" data-st="1">Étape par étape</button>`}</div>`;spots();fly(boite,ms);return}
+const w=FR.includes(p[2])?8:17;boite=[c[0]-w,c[0]+w,c[1]-w*.75,c[1]+w*.75];
+let e=$('stp').querySelector('.stx');if(!e){$('stp').innerHTML=`<div class="dots">${PAS.slice(1).map((q,j)=>`<button data-st="${j+1}" aria-label="${E('Étape '+(j+1)+', '+q[0]+', '+full(P[q[1]]))}" title="${E(q[0]+' · '+full(P[q[1]]))}"><i></i></button>`).join('')}</div><div class="stb"></div><div class="stx"></div>`;e=$('stp').querySelector('.stx')}
+$('stp').querySelectorAll('.dots button').forEach((b,j)=>{b.classList.toggle('on',j<i);b.toggleAttribute('aria-current',j==i-1);b.firstChild.style.setProperty('--t',duree(i)+'ms');if(j==i-1)b.replaceChild(b.firstChild.cloneNode(),b.firstChild)});
+if(au)suite(i);boutons(i);
+e.innerHTML=`<p class="sm">Étape ${i} sur ${PAS.length-1} · génération ${gen(i)} sur 8 · ${E(p[2])}</p><p class="y">${E(p[0])}</p><h3>${E(full(o))}</h3><p>${E(p[3])}</p>`;
+spots();if(!(ms&&av==i-1&&passe(i))||calm.matches){fly(boite,ms);return}
+/* départ, traversée, arrivée ; un bateau avant 1950, un simple point ensuite */
+const r=chemin(PAS[i-1][2],p[2]),X=r.map(q=>q[0]),Y=r.map(q=>q[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y),mx=Math.max(3,(x1-x0)*.16),my=Math.max(2,(y1-y0)*.2);
+navire(r[0],+p[0]<1950);place();fly([x0-mx,x1+mx,lat(y1+my),lat(y0-my)],800,()=>vogue(r,mer(i),()=>fly(boite,1100,()=>navire())))}
 const bars=(a,attr)=>{const m=Math.max(...a.map(x=>x[1]));return`<div class="bars">${a.map(([t,n,k],i)=>`<${k!=null?'button '+attr+'="'+E(k)+'"':'div'} class="bar1" style="--w:${n/m*100}%;--i:${i}"><span>${E(t)}</span><b>${n}</b><i></i></${k!=null?'button':'div'}>`).join('')}</div>`};
 const tally=a=>{const m={};a.forEach(x=>{if(x)m[x]=(m[x]||0)+1});return Object.entries(m).sort((x,y)=>y[1]-x[1]||x[0].localeCompare(y[0],'fr'))};
 const places=()=>{const t=tally(born.map(o=>o.l)),row=([l,n])=>[l=='en mer'?'En mer':l,n,l];return bars(t.slice(0,6).map(row),'data-l')+`<details><summary>${t.length-6} autres lieux</summary><div class="chips wrap">${t.slice(6).map(([l,n])=>`<button data-l="${E(l)}">${E(l=='en mer'?'En mer':l)} <b>${n}</b></button>`).join('')}</div></details>`};
@@ -587,10 +627,10 @@ const r=REP.filter(x=>x[0]<=y).pop();$('rl').textContent=r?r[0]+' : '+r[1]:'';
 document.querySelectorAll('.hist span').forEach((e,i)=>e.classList.toggle('on',YMIN+i*10<=y));document.querySelectorAll('.rep li').forEach((e,i)=>e.classList.toggle('on',REP[i][0]<=y));
 const v=vsel===''?null:SP[vsel];if(v&&!play){const o=v.o.filter(o=>o.y<=y).sort((a,b)=>b.y-a.y);$('vil').innerHTML=`<h3>${E(v.m.join(', '))}</h3><p class="sm">${o.length} naissance${o.length>1?'s':''} jusqu'en ${y}${o.length>4?', les 4 plus récentes :':''}</p>${o.slice(0,4).map(o=>`<button class="row" data-p="${E(o.p.id)}"><span class="nm">${E(full(o.p))}</span><span class="sm">${E(life(o.p))}${v.m.length>1?' · '+E(o.l):''}</span></button>`).join('')}${o.length>4?`<p class="sm">Voir toutes les personnes nées à :</p><div class="chips wrap">${v.m.map(l=>`<button data-l="${E(l)}">${E(l)}</button>`).join('')}</div>`:''}`}else $('vil').innerHTML='';
 $('ply').innerHTML=`<svg viewBox="0 0 24 24"><path d="${play?'M7 5h4v14H7zM14 5h4v14h-4z':'M8 5l11 7-11 7z'}"/></svg>`;$('ply').setAttribute('aria-label',play?'Mettre en pause':'Lire l\'animation')}
-function stop(){clearInterval(play);play=0}
+function stop(){clearInterval(play);play=0;finAuto()}
 function toggle(){if(play){stop();at(yc);return}if(yc>=YMAX)yc=YMIN;play=setInterval(()=>{if(yc>=YMAX||view!='voyage'){stop();if(view=='voyage')at(yc);return}at(Math.min(YMAX,yc+1))},75);at(yc)}
 document.fonts?.ready.then(()=>{if(view=='voyage'&&cam)labels()});
-let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(view!='voyage'||!$('map')||!cam)return;if(vm=='fam'){spots();at(yc);fly(VUE[vue],0)}else step(ps,0)},150)});
+let rz=0,rw='';addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(view!='voyage'||!$('map')||!cam)return;const n=$('map').clientWidth+'x'+$('map').clientHeight;if(n==rw)return;rw=n;if(vm=='fam'){spots();at(yc);fly(VUE[vue],0)}else{navire();spots();fly(boite,0)}},150)});
 const JOB=[['Écrivains et commis','ecrivain|commis|comptable|teneur de livres|garde-meubles'],['Tissage et filatures','tisserand|filature'],['Armée et police','caporal|sergent|soldat|canonnier|capitaine|marechal|police|brigadier'],['Armurerie et métal','armurier|forgeron|ferblantier|mecanicien'],['Bois','charpentier|tourneur'],['Église','chantre|sacristain'],['Imprimerie','imprimerie|typographe'],['Enseignement','instituteur|professeur']];
 function chiffres(){const jobs=D.P.filter(p=>p.j),J=JOB.map(([t,r],i)=>[t,jobs.filter(p=>new RegExp(r).test(nrm(p.j))).length,'§j'+i]).sort((a,b)=>b[1]-a[1]),re=/^(\d\d)\.(\d\d)\.(\d{4})$/;
 const ag=D.P.map(p=>{const a=p.n&&p.n[0].match(re),b=p.d&&p.d[0].match(re);return a&&b?(Date.UTC(b[3],b[2]-1,b[1])-Date.UTC(a[3],a[2]-1,a[1]))/31557600000:-1}).filter(x=>x>=0),ad=ag.filter(x=>x>=18),mean=a=>Math.round(a.reduce((x,y)=>x+y,0)/a.length);
@@ -716,7 +756,8 @@ else if(b.id=='ply')toggle();
 else if(d.z)zoom(d.z);
 else if(d.m)mode(d.m);
 else if(d.sp)village(+d.sp);
-else if(d.st)step(+d.st);
+else if(d.st)aller(+d.st);
+else if(d.au)lire();
 else if(d.e)eat(+d.e);
 else if(b.id=='aut')hasard();
 else if(d.go)go(d.go);
@@ -761,7 +802,7 @@ b.addEventListener('click',()=>{g=!g;m(g);try{g?localStorage.setItem('gt','1'):l
 {const t=tally(D.P.map(p=>lieu(p.n)).filter(Boolean));$('lsel').innerHTML='<option value="">Tous les lieux de naissance</option>'+t.map(([l,n])=>`<option value="${E(l)}">${E(l=='en mer'?'En mer':l)} (${n})</option>`).join('');
 $('lsel').addEventListener('change',e=>{lf=e.target.value;list()})}
 /* ordinateur : flèches du clavier pour suivre la ligne directe */
-addEventListener('keydown',e=>{if(view!='voyage'||vm!='lig'||e.ctrlKey||e.altKey||e.metaKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const i=ps+(e.key=='ArrowRight'?1:e.key=='ArrowLeft'?-1:0);if(i!=ps&&i>=0&&i<PAS.length){e.preventDefault();step(i)}});
+addEventListener('keydown',e=>{if(view!='voyage'||vm!='lig'||e.ctrlKey||e.altKey||e.metaKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const i=ps+(e.key=='ArrowRight'?1:e.key=='ArrowLeft'?-1:0);if(i!=ps&&i>=0&&i<PAS.length){e.preventDefault();aller(i)}});
 
 route();
 }
