@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Famille Passagne</title>
+<meta name="claude:search" content="Arbre généalogique interactif de la famille Passagne, de Pondichéry. On suit la ligne directe génération par génération, on touche une personne pour voir ses parents, conjoints et enfants, on déplie les branches, on cherche par nom, on calcule le lien de parenté entre deux personnes, on suit les naissances sur une carte animée et on lit des statistiques. Style sobre indigo et bougainvillier, avec un paquebot animé devant Pondichéry. Autres noms : généalogie, family tree.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1433);--ink:light-dark(#151a3d,#eeeffa);--soft:light-dark(#5b5f7c,#aeb3d6);--card:light-dark(#fff,#191f49);--line:light-dark(#e2e2ea,#303873);--blue:light-dark(#1f2c7a,#3547b4);--link:light-dark(#1f2c7a,#b3bfff);--pink:light-dark(#c01c60,#ff86b0);--pale:light-dark(#f5f4f7,#1c2350);--warn:light-dark(#fff0e4,#43302f);--sun:#ffb488;--ease:cubic-bezier(.2,.75,.2,1);--serif:Newsreader,Georgia,"Times New Roman",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*,*::before{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:104px}
+h1,h2,h3{line-height:1.1;margin:0;font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+button{font:inherit;color:inherit;background:none;border:0;text-align:start;cursor:pointer;min-height:44px;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.in{max-width:860px;margin:auto;padding-inline:20px}
+[hidden]{display:none!important}
+.it,.lead,.hint,.note,.pl,.lab{font-family:var(--serif);font-style:italic}
+
+/* en-tête */
+.top{position:relative;overflow:hidden;background:#18215f;color:#fff}
+.top .in{position:relative;padding-block:26px 22px}
+.top h1{font-size:30px}
+.top p{margin:4px 0 16px;font:italic 18px/1.4 var(--serif);color:#dfe3ff}
+.find{display:block;width:100%;max-width:460px;height:50px;border:0;border-radius:25px;padding:0 20px;font:16px "Hanken Grotesk",system-ui,sans-serif;background:#fff;color:#151a3d;color-scheme:light;transition:box-shadow .25s}
+.find::placeholder{color:#5b5f7c}
+.find:focus{outline:0;box-shadow:0 0 0 4px var(--sun)}
+.sea{position:absolute;inset:0;width:100%;height:100%;display:none}
+[data-view=lignee] .sea{display:block}
+[data-view=lignee] .top{min-height:clamp(440px,60vh,580px)}
+[data-view=lignee] .top .in{padding-top:36px}
+[data-view=lignee] .top h1{font-size:clamp(38px,7vw,56px)}
+[data-view=lignee] .top p{font-size:20px;margin:8px 0 20px}
+.w1{animation:drift 15s linear infinite}.w2{animation:drift 10s linear infinite reverse}.w3{animation:drift 7s linear infinite}
+@keyframes drift{to{transform:translateX(-200px)}}
+.ship{animation:bob 5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes bob{from{transform:translateY(-2px) rotate(-.8deg)}to{transform:translateY(4px) rotate(.8deg)}}
+.puff{animation:puff 6s ease-out infinite;transform-box:fill-box;transform-origin:center;opacity:0}
+@keyframes puff{0%{opacity:0;transform:scale(.4)}20%{opacity:.55}100%{opacity:0;transform:translate(-90px,-34px) scale(2)}}
+
+/* navigation */
+nav{position:fixed;inset:auto 0 0;z-index:5;padding:0 12px calc(12px + env(safe-area-inset-bottom,0px));pointer-events:none;view-transition-name:nav}
+nav div{position:relative;display:flex;max-width:520px;margin:auto;padding:5px;background:var(--card);border-radius:24px;box-shadow:0 0 0 1px var(--line),0 10px 30px #0b103540;pointer-events:auto}
+nav button{flex:1;position:relative;text-align:center;font-size:13px;line-height:1.2;padding:8px 2px 7px;color:var(--soft);min-height:56px;transition:color .25s}
+nav svg{display:block;margin:0 auto 3px;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav [aria-current=page]{color:#fff;font-weight:600}
+#ind{position:absolute;inset:5px auto 5px 5px;width:calc((100% - 10px)/5);border-radius:19px;background:var(--blue);transition:transform .45s var(--ease)}
+
+/* ligne directe */
+#lignee{padding-block:40px 28px}
+#lignee h2,#branches h2,#noms h2,#lien .in>h2,#voyage h2,#chiffres h2,#export h2{font-size:clamp(28px,5vw,38px)}
+.lead,.hint{color:var(--soft);font-size:18px;margin:8px 0 22px;max-width:60ch}
+.gen{list-style:none;margin:0;padding:0;position:relative}
+.gen::before{content:"";position:absolute;left:103px;top:34px;bottom:44px;width:2px;background:linear-gradient(var(--blue),var(--pink));transform-origin:top}
+.gen li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:40px;position:relative}
+.gen li::before{content:"";position:absolute;left:95px;top:27px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--blue);transition:transform .3s var(--ease),background .3s}
+.gen li:last-child::before{background:var(--pink);border-color:var(--pink)}
+.gen li:hover::before{transform:scale(1.35);background:var(--sun)}
+.plq{text-align:right;padding-top:12px;font-weight:600;font-size:29px;line-height:1;letter-spacing:-.03em;color:var(--link);font-variant-numeric:tabular-nums}
+.plq small{display:block;font:italic 15px/1.1 var(--serif);letter-spacing:0;color:var(--soft);margin-bottom:2px}
+.gen button{width:100%;padding:14px 16px 18px;margin-left:-16px;border-radius:16px;transition:background .25s,transform .35s var(--ease)}
+.nm{display:block;font-weight:600;font-size:19px;line-height:1.25;letter-spacing:-.01em;overflow-wrap:anywhere}
+.sm{display:block;font-size:15px;line-height:1.4;color:var(--soft)}
+.sm.it{font-size:16px}
+.end{background:var(--pale);border-radius:20px;padding:24px;margin-top:28px}
+.end h3{font-size:20px}.end p{margin:10px 0 0;max-width:68ch}
+
+/* fiche */
+#arbre,#branches,#noms,#lien,#voyage,#chiffres,#export{padding-top:24px}
+.path{display:flex;gap:2px;overflow-x:auto;margin:0 -20px 10px;padding:0 20px 6px;align-items:center;scrollbar-width:none}
+.path button{flex:none;font-size:15px;color:var(--link);padding:0 6px}
+.path i{flex:none;color:var(--soft);font-family:var(--serif);font-size:17px}
+.lab{font-size:17px;color:var(--soft);margin:0 0 8px;text-align:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two>:only-child{grid-column:1/-1;width:100%;max-width:360px;margin:auto}
+.kin{background:var(--pale);border-radius:16px;padding:13px 16px;width:100%;transition:transform .35s var(--ease),box-shadow .35s}
+.kin .nm{font-size:16px}
+.kin.dl,.row.dl{box-shadow:inset 0 0 0 2px var(--pink)}
+.stem{width:2px;height:28px;background:var(--blue);margin:auto;transform-origin:top;animation:grow .5s var(--ease) both}
+.me{background:var(--card);border-radius:22px;box-shadow:0 0 0 1px var(--line),0 16px 40px #1a22661a;overflow:hidden;view-transition-name:me}
+.me header{background:#1f2c7a;color:#fff;padding:26px 24px 22px}
+.me h2{font-size:clamp(26px,5vw,36px);overflow-wrap:anywhere}
+.me header p{margin:6px 0 0;font:italic 18px/1.3 var(--serif);color:var(--sun)}
+dl{margin:0;padding:20px 24px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px 20px}
+dt{color:var(--soft)}dd{margin:0}
+.pl{font-size:17.5px}
+.note{margin:0 24px 16px;font-size:18px;line-height:1.45}
+.warn{background:var(--warn);border-radius:14px;padding:12px 16px;margin:0 16px 16px}
+.warn b{display:block}
+.src{font-size:14px;color:var(--soft);margin:0 24px 20px}
+.un>h3,.sib h3{font-size:20px;margin-bottom:10px}
+.un>h3,.un>p{text-align:center}
+.un>p{margin:0 0 10px;color:var(--soft)}
+.kids{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:8px}
+.sib{margin-top:36px;border-top:1px solid var(--line);padding-top:22px}
+.bar button{color:var(--link);font-weight:600;padding:0}
+
+/* branches */
+.br{list-style:none;margin:0;padding:0}
+.br .br{margin-left:12px;padding-left:9px;border-left:1px solid var(--line);animation:drop .4s var(--ease)}
+.bl{display:flex;align-items:stretch;gap:6px;margin:4px 0}
+.tg{flex:none;width:44px;text-align:center;font-size:21px;line-height:1;color:var(--link);background:var(--pale);border-radius:14px;transition:background .25s,color .25s}
+.tg[aria-expanded=true]{background:var(--blue);color:#fff}
+.tg.no{background:none;color:var(--soft);display:grid;place-items:center}
+.bn{flex:1;padding:6px 10px;border-radius:14px;transition:background .25s}
+.bn .nm{font-size:16px}
+.bn.dl .nm{color:var(--pink)}
+.grp{font-size:21px;margin:30px 0 8px}
+
+/* personnes */
+.chips{display:flex;gap:8px;overflow-x:auto;margin:16px -20px;padding:2px 20px;scrollbar-width:none}
+.chips button{flex:none;padding:0 17px;border-radius:22px;background:var(--pale);font-size:15px;transition:background .25s,color .25s}
+.chips [aria-pressed=true]{background:var(--blue);color:#fff}
+.row{display:block;width:100%;border-bottom:1px solid var(--line);padding:11px 8px;transition:background .25s,padding .35s var(--ease)}
+.row .nm{font-size:17px}
+.row em{display:block;font:italic 17px/1.4 var(--serif);background:var(--warn);border-radius:12px;padding:10px 14px;margin-top:8px}
+.let{font-size:22px;color:var(--link);margin:26px 0 4px}
+
+/* lien */
+#slots{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);gap:10px;align-items:start}
+#slots .lab{text-align:start}
+#swap{width:48px;height:48px;margin-top:42px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;transition:transform .4s var(--ease)}
+#swap svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.slot .find{box-shadow:0 0 0 2px var(--blue)}.slot .find:focus{box-shadow:0 0 0 3px var(--pink)}#pr{margin-top:8px}
+.ans{background:#1f2c7a;color:#fff;border-radius:22px;padding:26px 24px;margin:22px 0 26px;animation:rise .5s var(--ease)}
+.ans h2{font-size:clamp(28px,5.5vw,40px);overflow-wrap:anywhere}
+.ans p{margin:0 0 6px;font:italic 18px/1.35 var(--serif);color:var(--sun)}
+.ans .s{font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;color:#dfe3ff;margin:12px 0 0;max-width:62ch}
+.one{max-width:400px;margin:auto}.legs{align-items:start}
+.fork{width:calc(50% + 5px);height:26px;margin:auto;border:2px solid var(--blue);border-bottom:0;border-radius:12px 12px 0 0;margin-top:14px}
+.rl{display:block;font:italic 16px/1.3 var(--serif);color:var(--link)}
+.me2{background:var(--blue);color:#fff}.me2 .sm,.me2 .rl{color:#dfe3ff}
+.vp{border:1px dashed var(--soft);background:none}
+.lk{color:var(--link);font-weight:600;margin:0 24px 16px;text-decoration:underline;text-underline-offset:4px}
+summary{cursor:pointer;padding:12px 0;min-height:44px}
+@media(max-width:600px){#slots{grid-template-columns:minmax(0,1fr)}#swap{margin:0 auto;transform:rotate(90deg)}.legs .kin{padding:11px 12px}}
+
+/* explorer */
+#sub4{padding-top:20px}
+.seg{display:flex;background:var(--pale);border-radius:24px;padding:4px;max-width:520px}
+.seg button{flex:1;text-align:center;border-radius:20px;font-size:15px;color:var(--soft);transition:background .3s,color .3s}
+.seg [aria-current=page]{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 2px 8px #0b103526}
+#voy>h3,#chi>h3{font-size:23px;margin:44px 0 12px}#voy>h3+.hint,#chi>h3+.hint{margin:-6px 0 14px}
+.map{position:relative;margin:0;background:#18215f;border-radius:22px;overflow:hidden;color:#fff}
+.map svg{display:block;width:100%}
+.grid path{stroke:#fff;stroke-opacity:.1;fill:none}
+.rt{fill:none;stroke:#aebcff;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;animation:draw 2.6s var(--ease) both}
+.boat path{fill:#fff}
+.spot{position:absolute}
+.spot i{position:absolute;width:var(--r);height:var(--r);left:calc(var(--r)/-2);top:calc(var(--r)/-2);border-radius:50%;background:#ffb488cc;box-shadow:0 0 0 2px #18215f;transition:width .35s var(--ease),height .35s var(--ease),left .35s var(--ease),top .35s var(--ease)}
+.spot span{position:absolute;top:calc(var(--r)/2 + 5px);transform:translateX(-50%);white-space:nowrap;font-size:14px;line-height:1.2;text-shadow:0 0 5px #18215f,0 0 5px #18215f;transition:top .35s var(--ease),opacity .3s}
+.spot[data-r=Indochine] span{transform:translateX(-62%)}
+.spot[data-r=Afrique] span{transform:translateX(-25%)}.spot b{font-size:17px}.spot.off span{opacity:0}
+.ply{display:flex;gap:16px;align-items:center;margin:18px 0 10px;min-height:76px}
+.ply p{margin:0}#yl b{font-size:30px;letter-spacing:-.03em;margin-right:6px;font-variant-numeric:tabular-nums}#rl{font:italic 17px/1.3 var(--serif);color:var(--soft);min-height:22px}
+#ply{flex:none;width:56px;height:56px;border-radius:50%;background:var(--pink);color:var(--bg);display:grid;place-items:center;transition:transform .3s var(--ease)}#ply svg{width:26px;height:26px;fill:currentColor}
+.hist{display:flex;gap:2px;align-items:flex-end;height:84px;border-bottom:1px solid var(--line)}
+.hist span{flex:1;height:var(--h);background:var(--line);border-radius:4px 4px 0 0;transform-origin:bottom;transition:background .3s;animation:grow .7s calc(var(--i)*22ms) var(--ease) both}.hist .on{background:var(--link)}
+#yr{width:100%;height:44px;margin:0;accent-color:var(--pink);cursor:pointer}
+.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);margin-top:-8px}
+.note2{font-size:14px;color:var(--soft);max-width:70ch}
+.bars{display:grid;gap:4px}
+.bar1{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%;padding:7px 0}
+.bar1 i{grid-column:1/-1;height:8px;width:var(--w);background:var(--link);border-radius:0 4px 4px 0;transform-origin:left;animation:wide .9s calc(var(--i)*60ms) var(--ease) both;transition:background .25s}
+.bar1 b{font-variant-numeric:tabular-nums}
+.wrap{flex-wrap:wrap;margin-inline:0;padding-inline:0}
+.rep{list-style:none;margin:0;padding:0}.rep button{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;width:100%;padding:10px 0;border-bottom:1px solid var(--line)}.rep b{font-size:20px;color:var(--soft);transition:color .3s}.rep .on b{color:var(--pink)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px 24px;margin-top:8px}
+.tiles div{border-top:2px solid var(--blue);padding-top:12px;animation:rise .6s calc(var(--i)*70ms) var(--ease) both}
+.tiles b{display:block;font-size:50px;line-height:1;letter-spacing:-.04em;color:var(--link)}.tiles span{display:block;margin-top:6px;color:var(--soft);font-size:15px}
+.one.l{margin:0}
+.ex{border-top:1px solid var(--line);padding:26px 0}.ex h3{font-size:23px}.ex p{max-width:62ch}.ex .warn{margin:0 0 18px}
+.act{background:var(--blue);color:#fff;font-weight:600;border-radius:25px;padding:0 24px;min-height:50px;transition:transform .3s var(--ease),background .25s}
+.stp{animation:rise .5s calc(var(--i)*70ms) var(--ease) both}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes wide{from{transform:scaleX(0)}}
+@media(max-width:560px){.tiles{grid-template-columns:1fr 1fr}.tiles b{font-size:42px}.map svg{height:270px}.spot span{font-size:13px}nav button{font-size:12.5px}}
+@media print{:root{color-scheme:light!important}nav,#sub4,.sea,.find,.lk,.bar,.path,.lead,.end p+p{display:none!important}*,*::before{animation:none!important;transition:none!important;box-shadow:none!important}body{padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}.top,[data-view=lignee] .top{min-height:0;background:none;color:#151a3d}.top p{color:#5b5f7c}.gen li,.kin,.me{break-inside:avoid}.me{border:1px solid #ccc}#lignee{padding:0}[data-view=lignee] .top .in{padding-block:0 12px}[data-view=lignee] .top h1{font-size:34px}.gen button{padding-block:9px 6px}.gen{margin-top:12px}.end{margin-top:14px;padding:16px 20px;break-inside:avoid}}
+
+/* mouvement */
+@keyframes grow{from{transform:scaleY(0)}}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.intro .gen::before{animation:grow 1.3s .1s var(--ease) both}
+.intro .gen li{animation:rise .6s calc(var(--i)*80ms) var(--ease) both}
+.intro .top .in>*{animation:rise .7s var(--ease) both}
+button:active{transform:scale(.985)}
+@media(hover:hover){.act:hover,#ply:hover{transform:scale(1.05)}button.bar1:hover i{background:var(--pink)}.gen button:hover,.bn:hover,.row:hover{background:var(--pale)}.gen button:hover{transform:translateX(5px)}.row:hover{padding-left:16px}.kin:hover{transform:translateY(-3px);box-shadow:0 10px 24px #1a226626}.kin.dl:hover{box-shadow:inset 0 0 0 2px var(--pink),0 10px 24px #1a226626}}
+::view-transition-group(*){animation-duration:.42s;animation-timing-function:cubic-bezier(.2,.75,.2,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}
+@media(max-width:520px){.gen li{grid-template-columns:66px minmax(0,1fr);gap:34px}.gen::before{left:81px}.gen li::before{left:73px}.plq{font-size:24px;padding-top:14px}.nm{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head><body class="intro" data-view="lignee">
+<header class="top"><svg class="sea" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#18215f"/><stop offset="1" stop-color="#3f5bb5"/></linearGradient><clipPath id="hz"><path d="M0 0h1200v402H0z"/></clipPath></defs>
+<path fill="url(#sky)" d="M0 0h1200v520H0z"/>
+<g clip-path="url(#hz)"><circle cx="790" cy="388" r="104" fill="#5a70c2"/><circle cx="790" cy="388" r="72" fill="#ffb488"/></g>
+<g fill="#6f86d2"><path d="M0 402v-16q120-16 240-8t170-4 190 14l40 14z"/><path d="M372 380v-26h34v-8h30v8h26v26zM494 384v-20h44v20z"/><path d="M468 382l5-72h14l5 72z"/><path d="M471 310v-13h18v13zM469 297l11-11 11 11z"/></g>
+<path fill="#ffe3cf" d="M474 299h12v8h-12z"/>
+<g fill="#3f5bb5"><path d="M379 380v-13a5 5 0 0110 0v13zM393 380v-13a5 5 0 0110 0v13zM411 380v-18a6 6 0 0112 0v18zM430 380v-13a5 5 0 0110 0v13zM444 380v-13a5 5 0 0110 0v13zM501 384v-9a5 5 0 0110 0v9zM519 384v-9a5 5 0 0110 0v9z"/></g>
+<g transform="translate(-200)"><path class="w1" fill="#2f489f" d="M0 404q50 -8 100 0t100 0q50 -8 100 0t100 0q50 -8 100 0t100 0q50 -8 100 0t100 0q50 -8 100 0t100 0q50 -8 100 0t100 0q50 -8 100 0t100 0q50 -8 100 0t100 0V540H0Z" transform-origin="0 0"/></g>
+<g class="ship"><g fill="#dfe3ff"><circle class="puff" cx="655" cy="318" r="13"/><circle class="puff" cx="655" cy="318" r="13" style="animation-delay:-2s"/><circle class="puff" cx="655" cy="318" r="13" style="animation-delay:-4s"/></g>
+<path d="M596 392v-86M728 392v-80M596 308L548 394M596 308L655 372M728 314L780 390M728 314L668 372" stroke="#dfe3ff" stroke-width="1.6" fill="none"/>
+<path fill="#c01c60" d="M645 372l3-44h18l3 44z"/><path fill="#151a3d" d="M648 328l-.7 10h19.4l-.7-10z"/><path fill="#8f1248" d="M660 338h7l2 34h-9z"/>
+<path fill="#fff" d="M588 394v-14h16v-12h108v12h26v14z"/><path fill="#cdd3f5" d="M588 389h150v5H588z"/>
+<path fill="#1f2c7a" d="M612 372h7v5h-7zM626 372h7v5h-7zM678 372h7v5h-7zM692 372h7v5h-7z"/>
+<path fill="#151a3d" d="M536 392h252q-14 14-20 34H562q-20-10-26-34z"/><path fill="#c01c60" d="M553 415h219l-4 11H562q-5-4-9-11z"/><path fill="#fff" d="M537 395h249l3-3H536z"/>
+<g fill="#ffd9c0"><circle cx="590" cy="404" r="2.4"/><circle cx="614" cy="404" r="2.4"/><circle cx="638" cy="404" r="2.4"/><circle cx="662" cy="404" r="2.4"/><circle cx="686" cy="404" r="2.4"/><circle cx="710" cy="404" r="2.4"/><circle cx="734" cy="404" r="2.4"/></g></g>
+<path class="w2" fill="#22357f" d="M0 424q50 -12 100 0t100 0q50 -12 100 0t100 0q50 -12 100 0t100 0q50 -12 100 0t100 0q50 -12 100 0t100 0q50 -12 100 0t100 0q50 -12 100 0t100 0q50 -12 100 0t100 0V540H0Z"/><path class="w3" fill="#18215f" d="M0 462q50 -16 100 0t100 0q50 -16 100 0t100 0q50 -16 100 0t100 0q50 -16 100 0t100 0q50 -16 100 0t100 0q50 -16 100 0t100 0q50 -16 100 0t100 0q50 -16 100 0t100 0V540H0Z"/></svg><div class="in"><h1>Famille Passagne</h1><p id="sub">De Pondichéry à la France</p>
+<input class="find" id="q" type="search" placeholder="Chercher un nom, un prénom, une année" aria-label="Chercher une personne" autocomplete="off"></div></header>
+<main>
+<div id="sub4" class="in" hidden><div class="seg" role="group" aria-label="Explorer"><button data-v="lien">Lien</button><button data-v="voyage">Voyage</button><button data-v="chiffres">Chiffres</button></div></div>
+<section id="lignee"><div class="in"><h2>De Simon Passagne à Regis Laveuve</h2>
+<p class="lead">La ligne directe, de parent à enfant. Touchez une personne pour ouvrir sa fiche.</p><ol class="gen" id="gen"></ol>
+<div class="end"><h3>D'où viennent ces informations</h3><p>D'un dossier de 51 pages daté du 24 juin 2003 et signé I. Varette, complété par une page tapée à la machine. Chaque fiche indique la page d'origine. Quelques fiches récentes sont complétées par des renseignements d'état civil fournis par la famille. Pour les personnes sans doute vivantes, seule l'année de naissance est affichée.</p>
+<p>« Q.O. », « Q.N. » et « Q.S. » dans les adresses de Pondichéry sont les abréviations du dossier, sans doute pour quartier ouest, nord et sud.</p></div></div></section>
+<section id="arbre" hidden><div class="in"><div class="bar"><button id="back">‹ Retour</button></div><div class="path" id="path"></div><div id="focus"></div></div></section>
+<section id="branches" hidden><div class="in"><h2>Toutes les branches</h2><p class="hint">Touchez + pour déplier les enfants, ou un nom pour ouvrir sa fiche. La ligne directe est en rose.</p><div id="out"></div></div></section>
+<section id="noms" hidden><div class="in"><h2>Toutes les personnes</h2><div class="chips" id="chips"></div><p class="hint" id="cnt"></p><div id="list"></div></div></section>
+<section id="lien" hidden><div class="in"><h2>Lien de parenté</h2><p class="hint">Choisissez deux personnes : la page dit ce que la deuxième est pour la première.</p><div id="slots"></div><div id="res"></div></div></section>
+<section id="voyage" hidden><div class="in"><h2>Le voyage d'une famille</h2><p class="hint">De l'Inde à l'Indochine, puis à l'Europe. Lancez la lecture pour voir les naissances année par année.</p><div id="voy"></div></div></section>
+<section id="chiffres" hidden><div class="in"><h2>La famille en chiffres</h2><p class="hint">Calculés à partir des fiches de l'arbre.</p><div id="chi"></div></div></section>
+</main>
+<nav aria-label="Vues"><div><span id="ind"></span>
+<button data-v="lignee" aria-label="Ligne directe"><svg viewBox="0 0 24 24"><path d="M12 3v18M12 3l-3 3M12 3l3 3"/><circle cx="12" cy="12" r="2.5"/></svg>Ligne</button>
+<button data-v="arbre"><svg viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="5" rx="1"/><rect x="2" y="16" width="8" height="5" rx="1"/><rect x="14" y="16" width="8" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></svg>Arbre</button>
+<button data-v="branches"><svg viewBox="0 0 24 24"><path d="M4 5h16M9 12h11M14 19h6M4 5v14h6M4 12h2"/></svg>Branches</button>
+<button data-v="noms"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>Personnes</button>
+<button data-v="lien"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Explorer</button>
+</div></nav>
+<script id="data" type="application/json">{"P":[{"id":"I0","s":"m","n":["avant 1756",""],"t":"Le plus ancien ancêtre connu. On ignore son mariage, le nom de la mère de ses 3 enfants, ainsi que la date et le lieu de son décès. Au moins 21 ans à la naissance de son premier enfant.","pg":1,"g":"Simon","f":"PASSAGNE"},
+{"id":"I","s":"m","n":["vers 1777-78",""],"d":["22.02.1850","Pondichéry"],"j":"Maître armurier","t":"Décès déclaré par ses fils Pierre (28 ans, sergent) et Thomas (23 ans).","pg":1,"par":["I0",null],"g":"Gabriel (I)","f":"PASSAGNE"},
+{"id":"c1","s":"f","n":["vers 1781-82",""],"d":["12.05.1853","Pondichéry"],"pg":1,"g":"Louise","f":"LARIVE"},
+{"id":"I.A","s":"f","n":["23.06.1805","Pondichéry"],"d":["21.04.1891","Pondichéry, Q.O., rue St. Ange"],"t":"Décédée à 85 ans, veuve. Date de naissance donnée par son acte de décès.","pg":1,"par":["I","c1"],"g":"Jeannette","f":"PASSAGNE"},
+{"id":"c2","s":"m","n":["vers 1793-94",""],"d":["03.05.1846","Pondichéry"],"t":"Décédé à 52 ans.","pg":1,"g":"Dominique Bernard","f":"RIBEIRO"},
+{"id":"I.A.1","s":"f","n":["11.02.1827","Pondichéry"],"d":["18.06.1879","Pondichéry"],"q":"Née le 11 ou le 12.02.1827 selon les actes. Décès : 18.06.1879 en page 1, 18.06.1876 en page 5.","pg":1,"par":["I.A","c2"],"g":"Antoinette","f":"RIBEIRO"},
+{"id":"c3","s":"m","n":["04.01.1818","Pondichéry"],"j":"Peignier","p":"Dominique DECOSTA|Marie DE SOUZA","t":"Frère de François De Costa et de Manuel Decosta, alliés à la branche de Charles Simon.","pg":1,"g":"Benoît","f":"DECOSTA"},
+{"id":"I.A.2","s":"m","n":["13.11.1828","Pondichéry"],"d":["05.10.1853","Pondichéry, Q.O., rue des Missionnaires"],"t":"Célibataire, décédé à 24 ans.","pg":1,"par":["I.A","c2"],"g":"Antoine","f":"RIBEIRO"},
+{"id":"I.A.3","s":"m","n":["11.10.1830","Pondichéry"],"d":["20.06.1887","Pondichéry"],"j":"Caporal d'infanterie de marine","a":"Q.O., rue des Bons Enfants","t":"Tombe 207.","pg":2,"par":["I.A","c2"],"g":"François Dominique Bernard","f":"RIBEIRO"},
+{"id":"c4","s":"f","n":["20.09.1839","Pondichéry, Q.O., rue Montorsier"],"d":["03.11.1908","Pondichéry, Q.S., rue de Bussy"],"p":"Charles JASON|Anna Emilia DAVIES","t":"Tombe 208. Sa mère est décédée le 12.01.1849.","pg":2,"g":"Douminga Charlotte","f":"JASON"},
+{"id":"I.A.4","s":"f","n":["27.11.1832","Pondichéry, Q.O., rue des Missionnaires"],"d":["?",""],"q":"Dite fille de « Anne née LAVERY » lors de son mariage.","pg":2,"par":["I.A","c2"],"g":"Séraphine","f":"RIBEIRO"},
+{"id":"c5","s":"m","n":["25.09.1824","Pondichéry"],"d":["15.05.1889","Pondichéry"],"j":"Employé à la filature Blin et Cie","p":"Etienne RENAUX|Camille PAVY","pg":2,"g":"Charles Michel","f":"RENAUX"},
+{"id":"I.A.5","s":"m","n":["06.03.1835","Pondichéry"],"d":["?",""],"j":"Écrivain puis comptable au Service des Contributions","a":"Q.O., rue de la Cantine","pg":2,"par":["I.A","c2"],"g":"Bernard (II)","f":"RIBEIRO"},
+{"id":"I.A.6","s":"f","n":["09.06.1837","Pondichéry, Q.O., rue des Missionnaires"],"d":["27.07.1855","Pondichéry"],"t":"Célibataire, décédée à 18 ans.","pg":2,"par":["I.A","c2"],"g":"Pétronille","f":"RIBEIRO"},
+{"id":"I.A.7","s":"f","n":["04.04.1839","Pondichéry"],"d":["03.10.1853","Pondichéry"],"t":"Décédée à 14 ans.","pg":3,"par":["I.A","c2"],"g":"Joséphine","f":"RIBEIRO"},
+{"id":"I.A.8","s":"f","n":["19.09.1840","Pondichéry, Q.O., rue des Missionnaires"],"d":["28.09.1840","Pondichéry"],"pg":3,"par":["I.A","c2"],"g":"Lazarda","f":"RIBEIRO"},
+{"id":"I.A.9","s":"f","n":["11.08.1841","Pondichéry, Q.O., rue des Missionnaires"],"d":["15.08.1841","Pondichéry"],"pg":3,"par":["I.A","c2"],"g":"Marie","f":"RIBEIRO"},
+{"id":"I.A.10","s":"m","n":["28.07.1842","Pondichéry"],"d":["?",""],"j":"Écrivain du Domaine, puis contrôleur des Contributions","a":"Q.O., rue St. Ange","t":"Décoré de la Médaille en or de 2e classe.","pg":3,"par":["I.A","c2"],"g":"Emmanuel (II)","f":"RIBEIRO"},
+{"id":"c6","s":"f","n":["03.10.1860","Madras"],"d":["?",""],"p":"Lazarus JOHNSTONE|Marie LARIVE","t":"Veuve de Charles Alexandre Johnstone (décédé le 04.10.1884 à Madras). Son père est décédé le 08.11.1878 et sa mère le 20.07.1880, à Madras.","pg":3,"g":"Antoinette Philomène","f":"JOHNSTONE"},
+{"id":"I.B","s":"f","n":["1809",""],"d":["24.06.1851","Pondichéry"],"t":"Célibataire.","q":"Son acte de décès la dit « fille de feue Louise née AFFONCO », et non LARIVE.","pg":3,"par":["I","c1"],"g":"Marie Thérèse","f":"PASSAGNE"},
+{"id":"I.C","s":"m","n":["08.02.1810","Pondichéry"],"d":["29.01.1857","Pondichéry"],"j":"Armurier","t":"Célibataire. Il reconnaît 6 enfants naturels. Décès déclaré par ses frères Pierre et Thomas.","q":"Le dossier écrit « né le 08.02.1910 » : c'est une faute de frappe, il avait 46 ans en 1857.","pg":3,"par":["I","c1"],"g":"François Philippe","f":"PASSAGNE"},
+{"id":"c7","s":"f","n":["vers 1822-23",""],"d":["?",""],"pg":3,"g":"Marie","f":"DACHILLE"},
+{"id":"I.C.1","s":"f","n":["31.07.1841","Pondichéry, Q.O., rue Montorsier"],"w":1,"pg":4,"par":["I.C","c7"],"g":"Lazara","f":"PASSAGNE"},
+{"id":"I.C.2","s":"f","n":["vers 1842","Pondichéry"],"d":["19.07.1868","Pondichéry"],"t":"Célibataire, décédée à 26 ans.","pg":4,"par":["I.C","c7"],"g":"Marie","f":"PASSAGNE"},
+{"id":"I.C.3","s":"f","n":["11.03.1844","Pondichéry, Q.O., Nouvelle rue de Villenour"],"d":["15.03.1844","Pondichéry"],"pg":4,"par":["I.C","c7"],"g":"Francisca (II)","f":"PASSAGNE"},
+{"id":"I.C.4","s":"f","n":["05.12.1846","Pondichéry"],"w":1,"pg":4,"par":["I.C","c7"],"g":"Thérèse (III)","f":"PASSAGNE"},
+{"id":"I.C.5","s":"f","n":["03.06.1847","Pondichéry"],"d":["?",""],"a":"« La Visitation », Q.S., rue des Capucins","t":"Décédée après son époux.","q":"Date de naissance tirée de son acte de mariage, mais impossible : sa sœur Thérèse est née 6 mois plus tôt.","pg":4,"par":["I.C","c7"],"g":"Caroline (II)","f":"PASSAGNE"},
+{"id":"c8","s":"m","n":["29.12.1844","Pondichéry"],"d":["26.10.1895","Pondichéry, Bd du Sud"],"j":"Écrivain, chef allumeur (1874), surveillant de l'éclairage (1879), gardien de la fourrière (dès 1888)","p":"Benjamin FRANZ|Andrée MASSY","t":"Frère de Lazare Franz, concierge de la Cour d'Appel.","pg":4,"g":"Manuel","f":"FRANZ"},
+{"id":"I.C.5.a","s":"m","n":["01.07.1869","Pondichéry, Bd du Sud"],"d":["?",""],"j":"Écrivain du greffe de la Justice de Paix","a":"Bd du Sud","pg":4,"par":["I.C.5","c8"],"g":"Ernest","f":"FRANZ"},
+{"id":"c9","s":"f","n":["15.02.1870","Pondichéry"],"d":["?",""],"a":"Q.S., rue des Français","p":"Ernest GUILLAUME|Silloné SAVARIAMOUTTOU","pg":4,"g":"Louise Léonide","f":"GUILLAUME"},
+{"id":"I.C.5.a.1","s":"f","n":["23.07.1892","Pondichéry, Q.O., rue Montorsier"],"w":1,"pg":4,"par":["I.C.5.a","c9"],"g":"Madeleine Rachel Marie","f":"FRANZ"},
+{"id":"I.C.5.a.2","s":"f","n":["28.04.1894","Pondichéry"],"w":1,"pg":4,"par":["I.C.5.a","c9"],"g":"Eugène Thérèse","f":"FRANZ"},
+{"id":"I.C.5.b","s":"m","n":["04.05.1872","Pondichéry, Bd du Sud"],"d":["?",""],"j":"Commis du Trésor Colonial","a":"Q.O., rue de la Cantine","pg":5,"par":["I.C.5","c8"],"g":"Jules Léopold","f":"FRANZ"},
+{"id":"I.C.5.b.1","s":"f","n":["09.07.1892","Pondichéry, Hôpital Colonial"],"d":["?",""],"pg":5,"par":["I.C.5.b","I.A.1.x1"],"g":"Marie Elisabeth","f":"FRANZ"},
+{"id":"I.C.5.b.2","s":"m","n":["13.04.1895","Pondichéry"],"d":["15.09.1896","Pondichéry"],"pg":5,"par":["I.C.5.b","I.A.1.x1"],"g":"Maximilien Jules","f":"FRANZ"},
+{"id":"I.A.1.x1","s":"f","n":["16.03.1853","Pondichéry, Q.O., rue des Missionnaires"],"d":["?",""],"t":"Charles Jason est témoin de sa déclaration de naissance.","pg":5,"par":["I.A.1","c3"],"g":"Philomène","f":"DECOSTA"},
+{"id":"I.C.5.c","s":"f","n":["10.03.1874","Pondichéry, Bd du Sud"],"d":["?",""],"pg":5,"par":["I.C.5","c8"],"g":"Ernestine Marie Eulalie","f":"FRANZ"},
+{"id":"I.A.1.x3","s":"m","n":["29.01.1865","Pondichéry"],"d":["?",""],"j":"Mécanicien","pg":5,"par":["I.A.1","c3"],"g":"Jean Marie Dominique","f":"DECOSTA"},
+{"id":"I.C.5.c.1","s":"m","n":["08.08.1890","Pondichéry, Q.N., rue de Chartres"],"d":["08.08.1890","Pondichéry"],"t":"Décédé le jour même.","pg":5,"par":["I.C.5.c","I.A.1.x3"],"g":"Marius","f":"DECOSTA"},
+{"id":"I.C.5.c.2","s":"m","n":["07.07.1891","Pondichéry, Q.O., rue de la Cantine"],"w":1,"pg":5,"par":["I.C.5.c","I.A.1.x3"],"g":"Marie Joseph François","f":"DECOSTA"},
+{"id":"I.C.5.c.3","s":"f","n":["10.09.1893","Pondichéry"],"w":1,"pg":5,"par":["I.C.5.c","I.A.1.x3"],"g":"Antoinette Berthe Coralie","f":"DECOSTA"},
+{"id":"I.C.5.c.4","s":"f","n":["26.08.1895","Pondichéry, Q.O., rue de la Cantine"],"w":1,"pg":6,"par":["I.C.5.c","I.A.1.x3"],"g":"Marie Antoinette Cléomir","f":"DECOSTA"},
+{"id":"I.C.5.c.5","s":"f","n":["18.06.1897","Pondichéry, Q.O., rue de la Cantine"],"w":1,"pg":6,"par":["I.C.5.c","I.A.1.x3"],"g":"Louise Anastasie Joséphine","f":"DECOSTA"},
+{"id":"I.C.5.d","s":"m","n":["06.01.1876","Pondichéry"],"w":1,"pg":6,"par":["I.C.5","c8"],"g":"Emmanuel Fortuné","f":"FRANZ"},
+{"id":"I.C.5.e","s":"f","n":["07.09.1877","Pondichéry, Bd du Sud"],"d":["?",""],"pg":6,"par":["I.C.5","c8"],"g":"Rose Marie Angeline","f":"FRANZ"},
+{"id":"I.C.5.f","s":"f","n":["11.12.1879","Pondichéry"],"d":["?",""],"pg":6,"par":["I.C.5","c8"],"g":"Léocadie Thérèse Françoise","f":"FRANZ"},
+{"id":"c10","s":"m","d":["?",""],"pg":6,"g":"Eugène Edmond","f":"CORREA"},
+{"id":"I.C.5.g","s":"f","n":["13.12.1881","Pondichéry, Bd du Sud"],"w":1,"pg":6,"par":["I.C.5","c8"],"g":"Reine Claire","f":"FRANZ"},
+{"id":"I.C.5.h","s":"f","n":["26.12.1883","Pondichéry, Bd du Sud"],"d":["?",""],"pg":6,"par":["I.C.5","c8"],"g":"Clémence Marie Rosalie","f":"FRANZ"},
+{"id":"I.A.1.x4","s":"f","t":"Sœur de Philomène et de Jean Marie Dominique Decosta.","pg":6,"par":["I.A.1","c3"],"g":"Marie","f":"DECOSTA"},
+{"id":"c11","s":"m","d":["09.03.1897","Pondichéry"],"t":"Frère d'Eugène Benserad.","pg":6,"g":"Arthur","f":"BENSERAD"},
+{"id":"I.A.1.x4.1","s":"m","n":["22.01.1885","Pondichéry"],"d":["?",""],"pg":6,"par":["I.A.1.x4","c11"],"g":"Edouard Marcel Vincent","f":"BENSERAD"},
+{"id":"I.C.5.i","s":"f","n":["04.02.1886","Pondichéry, Bd du Sud"],"w":1,"pg":6,"par":["I.C.5","c8"],"g":"Jeanne Marie Laure","f":"FRANZ"},
+{"id":"I.C.5.j","s":"m","n":["07.07.1888","Pondichéry, Bd du Sud"],"d":["?",""],"pg":7,"par":["I.C.5","c8"],"g":"Antoine Adam Joseph Benjamin","f":"FRANZ"},
+{"id":"I.C.5.k","s":"m","n":["01.07.1890","Pondichéry, Bd du Sud"],"w":1,"pg":7,"par":["I.C.5","c8"],"g":"Eléonore Louis","f":"FRANZ"},
+{"id":"I.C.6","s":"m","n":["03.11.1850","Pondichéry"],"d":["23.01.1851","Pondichéry"],"pg":7,"par":["I.C","c7"],"g":"François","f":"PASSAGNE"},
+{"id":"I.D","s":"m","n":["vers 1811","Pondichéry"],"d":["28.12.1863","Pondichéry, Q.O., rue St. Ange"],"j":"Maître armurier","a":"Q.O., rue des Brâmes","t":"Décès déclaré par ses frères Pierre (soubedar) et Thomas (horloger).","pg":7,"par":["I","c1"],"g":"Emmanuel (I)","f":"PASSAGNE"},
+{"id":"c12","s":"f","n":["vers 1818-19","Pondichéry"],"d":["27.11.1877","Pondichéry"],"a":"Q.O., rue de Villenour","p":"Antoine (ou Ambroise) LAVERY|Thérèse","t":"Témoins du mariage : Thomas Mary et Emmanuel Ribeiro.","pg":7,"g":"Delphine","f":"LAVERY"},
+{"id":"I.D.1","s":"f","n":["21.05.1840","Pondichéry, Q.O., rue des Missionnaires"],"d":["avant le 29.02.1876","Madras"],"t":"Donne naissance à 3 enfants hors mariage.","pg":7,"par":["I.D","c12"],"g":"Francisca (I)","f":"PASSAGNE"},
+{"id":"I.D.1.a","s":"f","n":["09.10.1858","Pondichéry, Q.O., rue des Bouchers"],"d":["?",""],"a":"Q.O., rue Candapamadely","pg":7,"par":["I.D.1",null],"g":"Françoise Philo Marie","f":"PASSAGNE"},
+{"id":"c13","s":"m","n":["06.06.1843","Negapatam"],"d":["?",""],"j":"Charpentier des Ateliers du Génie","p":"Hilaire RIBEIRA|Thilasia REBEIRA","pg":7,"g":"Lazard","f":"RIBEIRA"},
+{"id":"I.D.1.a.1","s":"f","n":["23.07.1877","Pondichéry"],"t":"Née avant le mariage, reconnue par son père.","w":1,"pg":7,"par":["I.D.1.a","c13"],"g":"Anne Thérèse Claire","f":"RIBEIRA"},
+{"id":"I.D.1.b","s":"f","n":["12.12.1860","Pondichéry, Q.O., rue d'Ellamencowill"],"d":["29.02.1876","Pondichéry"],"t":"Célibataire, décédée à 15 ans.","pg":8,"par":["I.D.1",null],"g":"Antoinette Ezilda","f":"PASSAGNE"},
+{"id":"I.D.1.c","s":"f","n":["18.03.1863","Pondichéry, Q.O., n° 9, rue d'Ellamencowill"],"d":["26.08.1863","Pondichéry"],"t":"Prénommée « Anastasie » sur l'acte de décès.","pg":8,"par":["I.D.1",null],"g":"Julie Antonia","f":"PASSAGNE"},
+{"id":"I.E","s":"f","n":["18.08.1814","Pondichéry"],"d":["09.09.1883","Pondichéry"],"pg":8,"par":["I","c1"],"g":"Charlotte","f":"PASSAGNE"},
+{"id":"c14","s":"m","n":["1792","Pondichéry"],"d":["19.02.1859","Pondichéry"],"j":"Charpentier","a":"Q.O., rue de l'Ancien Hôpital","p":"Isidore DE COSTA|Brigitte DE SOUZA","t":"Témoins du mariage : Jean Baptiste Théodore, Félix Philippe Ignous, Pierre Jason, Thomas Mary.","q":"Décès noté par erreur le 19.02.1866 sur l'acte de mariage de son fils Lazare.","pg":8,"g":"André","f":"DE COSTA"},
+{"id":"I.E.1","s":"m","n":["25.12.1838","Pondichéry, Q.O., rue des Brâmes"],"d":["23.07.1897","Pondichéry"],"j":"Écrivain auxiliaire de la Marine","a":"Q.O., rue Montorsier","t":"Décès déclaré par ses neveux Georges Camille et Jean Guillaume.","pg":8,"par":["I.E","c14"],"g":"Lazare","f":"DE COSTA"},
+{"id":"I.E.1.a","s":"m","n":["17.08.1872","Pondichéry, Q.O., rue St. Ange"],"d":["?",""],"j":"Commis aux Messageries Maritimes","a":"Q.O., Nouvelle rue de Villenour","pg":8,"par":["I.E.1","I.H.6"],"g":"André Lazare François","f":"DE COSTA"},
+{"id":"c15","s":"f","n":["07.12.1875","Pondichéry"],"d":["?",""],"a":"Q.S., rue du Bazard St. Laurent","p":"Joseph BISCH|Suzanne PHARAMOND dit D'COSTA","t":"Cousine au 4e degré de Louise Françoise Bisch.","pg":9,"g":"Marie (II)","f":"BISCH"},
+{"id":"I.E.1.a.1","s":"f","n":["29.10.1896","Pondichéry, Q.O., Nouvelle rue de Villenour"],"w":1,"pg":9,"par":["I.E.1.a","c15"],"g":"Frederica Ursule","f":"DECOSTA"},
+{"id":"I.E.1.b","s":"m","n":["03.04.1875","Pondichéry, Q.O., rue Montorsier"],"w":1,"pg":9,"par":["I.E.1","I.H.6"],"g":"Marie Richard Isidore","f":"DECOSTA"},
+{"id":"I.E.1.c","s":"m","n":["05.09.1881","Pondichéry, Q.O., rue Montorsier"],"w":1,"pg":9,"par":["I.E.1","I.G.6"],"g":"Sébastien Rosimon Laurent","f":"DECOSTA"},
+{"id":"I.E.1.d","s":"f","n":["26.06.1886","Pondichéry"],"d":["?",""],"pg":9,"par":["I.E.1","I.G.6"],"g":"Jeannette Pauline Amanda","f":"DECOSTA"},
+{"id":"I.E.2","s":"m","n":["13.10.1840","Pondichéry, Q.O., rue Montorsier"],"d":["11.01.1842","Pondichéry"],"pg":9,"par":["I.E","c14"],"g":"Isidore (II)","f":"DE COSTA"},
+{"id":"I.E.3","s":"m","n":["23.04.1842","Pondichéry, Q.O., rue Montorsier"],"t":"Déclaration de naissance en présence de Charles Mery et Monty Lazare.","w":1,"pg":9,"par":["I.E","c14"],"g":"Lazare Georges","f":"DECOSTA"},
+{"id":"I.E.4","s":"f","n":["22.05.1844","Pondichéry, Q.O., rue Montorsier"],"d":["?",""],"pg":9,"par":["I.E","c14"],"g":"Louise","f":"DECOSTA"},
+{"id":"I.A.5.x9","s":"f","n":["1889",""],"d":["1957",""],"t":"Tombe 271, au seul prénom « Mericia ». Y figurent aussi Suzette, Charles et Paul Ribeiro.","q":"Filiation supposée par l'auteur : acte de naissance non trouvé à Pondichéry.","pg":10,"par":["I.A.5","I.E.4"],"g":"Marie Thérèse Joséphine Lucia Mericia","f":"RIBEIRO"},
+{"id":"I.E.5","s":"m","n":["05.03.1846","Pondichéry, Q.O., rue Montorsier"],"d":["?",""],"j":"Charpentier de 1re classe des Ponts et Chaussées","a":"Q.O., rue des Bergers","pg":10,"par":["I.E","c14"],"g":"Francisque","f":"DECOSTA"},
+{"id":"c16","s":"f","n":["04.10.1858","Pondichéry"],"d":["?",""],"a":"Q.O., rue des Missions Etrangères","p":"Manuel DEMELLO|Henderica ABRAHAM","pg":10,"g":"Françoise","f":"DEMELLO"},
+{"id":"I.A.1.x2","s":"f","n":["26.12.1854","Pondichéry"],"d":["?",""],"a":"Q.O., rue des Bons Enfants","pg":10,"par":["I.A.1","c3"],"g":"Françoise","f":"DECOSTA"},
+{"id":"I.E.5.a","s":"m","n":["28.07.1877","Pondichéry, Q.O., rue de la Cantine"],"d":["?",""],"pg":10,"par":["I.E.5","I.A.1.x2"],"g":"Wenceslas Ange","f":"DE COSTA"},
+{"id":"I.E.5.b","s":"f","pg":10,"par":["I.E.5","I.A.1.x2"],"g":"Reine Augustine","f":"DE COSTA"},
+{"id":"I.E.5.c","s":"m","n":["26.01.1887","Vellore"],"d":["?",""],"pg":11,"par":["I.E.5","c16"],"g":"Marie Alexis Joseph","f":"DE COSTA"},
+{"id":"c17","s":"f","n":["26.06.1891","Pondichéry"],"d":["08.08.1936",""],"p":"Marie François Emmanuel FONTAINE dit MARQUIS|Joséphine Gabrielle Euphrasie MERY","t":"Tombe 258. Petite-fille de Jeanne Thérèse Jason.","pg":11,"g":"Jeanne Marie Françoise Perles","f":"FONTAINE dit MARQUIS"},
+{"id":"I.E.5.d","s":"f","n":["11.11.1889","Pondichéry, Q.O., rue des Missions Etrangères"],"d":["?",""],"pg":11,"par":["I.E.5","c16"],"g":"Eugénie","f":"DE COSTA"},
+{"id":"c18","s":"m","n":["13.04.1887","Pondichéry"],"d":["?",""],"p":"François Jean LAUGA|Louise Mathilde JASON","t":"Petit-fils de Charles Jason.","pg":11,"g":"Joseph Hermelin Nemours","f":"LAUGA"},
+{"id":"I.E.5.e","s":"m","n":["06.04.1894","Pondichéry, Q.O., rue de Villenour"],"w":1,"pg":11,"par":["I.E.5","c16"],"g":"Joseph Marcel Lucien","f":"DE COSTA"},
+{"id":"I.F","s":"f","n":["vers 1817-18",""],"d":["?",""],"t":"Décédée après son époux.","pg":11,"par":["I","c1"],"g":"Thérèse (I)","f":"PASSAGNE"},
+{"id":"c19","s":"m","n":["vers 1791-92",""],"d":["06.09.1852","Pondichéry, Q.O., rue des Brâmes"],"j":"Maître armurier","t":"Probablement frère de Louise et de Jean Larive : il aurait alors épousé sa nièce.","pg":11,"g":"Laurent","f":"LARIVE"},
+{"id":"I.F.1","s":"m","n":["23.09.1838","Pondichéry, Q.O., rue des Brâmes"],"w":1,"pg":11,"par":["I.F","c19"],"g":"François Thomas","f":"LARIVE"},
+{"id":"I.G","s":"m","n":["vers 1818-19",""],"d":["09.12.1849","Pondichéry"],"j":"Faisant fonction de sergent au 3e R.I.Ma","t":"Décédé à 30 ans. Décès déclaré par ses frères Pierre et Thomas.","pg":12,"par":["I","c1"],"g":"Gabriel (II)","f":"PASSAGNE"},
+{"id":"c20","s":"f","n":["13.07.1824","Pondichéry"],"d":["27.02.1882","Pondichéry, Q.O., Nouvelle rue de Villenour"],"p":"Frédéric ACTOR|Elisabeth","pg":12,"g":"Belemina","f":"HECTOR (ou ACTOR)"},
+{"id":"I.G.1","s":"m","n":["06.07.1837","Pondichéry, Q.O., rue de l'Ancien Hôpital"],"d":["15.07.1837","Pondichéry"],"t":"Né avant le mariage.","q":"La mère n'est pas nommée sur les actes. Si Belemina est bien née en 1824, elle aurait eu 13 ans.","pg":12,"par":["I.G","c20"],"g":"Charles","f":"PASSAGNE"},
+{"id":"I.G.2","s":"f","n":["20.11.1839","Pondichéry, Q.O., rue de Villenour"],"d":["08.10.1887","Pondichéry"],"t":"Célibataire, décédée à 47 ans.","pg":12,"par":["I.G","c20"],"g":"Elisabeth (II)","f":"PASSAGNE"},
+{"id":"I.G.3","s":"m","n":["08.11.1841","Pondichéry, Q.O., rue de Villenour"],"d":["15.11.1841","Pondichéry"],"pg":12,"par":["I.G","c20"],"g":"Gabriel Edmond","f":"PASSAGNE"},
+{"id":"I.G.4","s":"m","n":["11.12.1842","Pondichéry, Q.O., rue de Villenour"],"d":["04.06.1887","Pondichéry"],"j":"Commis comptable du Bureau des Travaux","pg":12,"par":["I.G","c20"],"g":"Emmanuel (II)","f":"PASSAGNE"},
+{"id":"c21","s":"f","n":["25.03.1867","Karikal"],"d":["?",""],"p":"Janvier Albert DE ROZARIO|Angela Zoé PHAURE","q":"Acte de mariage non trouvé. Il s'agit très vraisemblablement de Valentine Joséphine Philomène De Rozario.","pg":12,"g":"Philomène","f":"D'ROZARIO"},
+{"id":"I.G.5","s":"m","n":["06.12.1843","Pondichéry, Q.O., rue de Villenour"],"d":["?",""],"j":"Commis à la maison de commerce Gallois-Montbrun et Fils","pg":12,"par":["I.G","c20"],"g":"Marcellin Nicolas","f":"PASSAGNE"},
+{"id":"c22","s":"f","n":["21.03.1856","Pondichéry"],"d":["23.12.1879","Pondichéry"],"p":"Magloire FANCEL|Ignace Ernestine NAVIER","t":"Petite-fille de Virginie Jason, sœur d'Emma Françoise et de Marie Catherine Fancel. Dispense d'âge du Gouverneur.","pg":12,"g":"Amanda","f":"FANCEL"},
+{"id":"I.G.5.a","s":"f","n":["10.02.1879","Pondichéry"],"d":["11.02.1879","Pondichéry"],"t":"Décédée à 1 jour.","pg":13,"par":["I.G.5","c22"],"g":"Scholastique","f":"PASSAGNE"},
+{"id":"c23","s":"f","n":["26.01.1858","Pondichéry"],"d":["?",""],"p":"Magloire FANCEL|Ignace Ernestine NAVIER","t":"Sœur d'Amanda, la première épouse. Hilaire De Rozario, « cousin de l'épouse », est témoin du mariage.","pg":13,"g":"Emma Françoise","f":"FANCEL"},
+{"id":"I.G.5.b","s":"m","n":["08.09.1882","Pondichéry"],"d":["27.04.1883","Pondichéry"],"pg":13,"par":["I.G.5","c23"],"g":"Pierre Numa","f":"PASSAGNE"},
+{"id":"I.G.5.c","s":"m","n":["09.02.1884","Pondichéry"],"d":["1950",""],"t":"Tombe 212.","pg":13,"par":["I.G.5","c23"],"g":"Marie Joseph Jean","f":"PASSAGNE"},
+{"id":"I.G.5.d","s":"m","n":["23.07.1885","Pondichéry"],"d":["?",""],"pg":13,"par":["I.G.5","c23"],"g":"Apollinaire Magloire Frédéric","f":"PASSAGNE"},
+{"id":"I.G.5.e","s":"m","n":["03.10.1886","Pondichéry"],"d":["?",""],"pg":13,"par":["I.G.5","c23"],"g":"François Nicolas","f":"PASSAGNE"},
+{"id":"c24","s":"f","n":["17.09.1885","Pondichéry"],"d":["?",""],"p":"Antoine Emile THEODORE|Marie Laurencia JASON","t":"Cousins au 5e degré. Petite-fille de Charles Jason.","pg":13,"g":"Marie Jeanne Emilie","f":"THEODORE"},
+{"id":"I.G.5.f","s":"m","n":["09.10.1888","Pondichéry"],"d":["14.09.1940","Pondichéry"],"a":"Q.N., rue Desbassayns de Richemont","q":"Le dossier écrit « décédé le 14.09.1840 », impossible pour une naissance en 1888 : lire sans doute 1940.","pg":14,"par":["I.G.5","c23"],"g":"Denis Lucien","f":"PASSAGNE"},
+{"id":"c25","s":"f","n":["08.03.1884","Pondichéry"],"d":["04.06.1947","Pondichéry"],"p":"Antoine Emile THEODORE|Marie Laurencia JASON","t":"Cousins au 5e degré. « Descendance très importante », détaillée dans un dossier JASON séparé.","pg":14,"g":"Marie Jeanne Berthilde « Berthe »","f":"THEODORE"},
+{"id":"I.G.6","s":"f","n":["18.10.1845","Pondichéry"],"d":["?",""],"a":"Q.O., Nouvelle rue de Villenour","q":"Née en 1845 (pages 9 et 17) ou 1858 (page 14) : 1845 est le plus probable, son père étant mort en 1849. Mariage le 13 ou le 17.10.1877 selon les pages.","pg":14,"par":["I.G","c20"],"g":"Ursule","f":"PASSAGNE"},
+{"id":"I.G.7","s":"m","n":["23.06.1848","Pondichéry, Q.O., rue de Villenour"],"d":["25.02.1851","Pondichéry"],"pg":14,"par":["I.G","c20"],"g":"Jean Baptiste","f":"PASSAGNE"},
+{"id":"I.H","s":"m","n":["16.02.1821",""],"d":["28.05.1881","Pondichéry"],"j":"Caporal canonnier au 3e R.I.Ma","pg":14,"par":["I","c1"],"g":"Pierre","f":"PASSAGNE"},
+{"id":"c26","s":"f","n":["30.05.1824","Pondichéry"],"d":["01.12.1885","Pondichéry"],"p":"Pierre PAULY dit PHAROT|Marie Virginie","t":"Décédée à 61 ans. Tante de Françoise Angèle Ernestine Pauly dit Pharot.","pg":14,"g":"Félicité","f":"PAULY dit PHAROT"},
+{"id":"I.H.1","s":"m","n":["12.09.1844","Pondichéry, Q.O."],"d":["24.11.1893","Saïgon, rue Lagrandière"],"j":"Écrivain comptable du Parc colonial et du Jardin d'Acclimatation, puis ouvrier aux écritures de l'Arsenal de Saïgon","a":"Q.O., rue St. Ange","pg":15,"par":["I.H","c26"],"g":"Lazard","f":"PASSAGNE"},
+{"id":"c27","s":"f","n":["20.03.1851","Pondichéry, Q.O., rue Royale"],"d":["?",""],"p":"Félix CADET|Marie MERY","t":"Décédée après son époux. Sans descendance identifiée.","pg":15,"g":"Joséphine Marie Pamela","f":"CADET"},
+{"id":"I.H.2","s":"f","n":["08.02.1846","Pondichéry, Q.O., rue des Ernestines"],"d":["28.07.1883","Pondichéry"],"a":"Q.O., rue St. Antoine","t":"Décédée à 37 ans. À ne pas confondre avec Marie (III), née le 28.05.1846. Ses 8 enfants figurent dans un dossier RIBEIRO séparé.","q":"La page 15 écrit « épouse le 28.01.1961 » : lire 1861.","pg":15,"par":["I.H","c26"],"g":"Marie (II)","f":"PASSAGNE"},
+{"id":"I.H.3","s":"m","n":["10.09.1848","Pondichéry, Q.O., rue des Brâmes"],"d":["08.10.1848","Pondichéry"],"t":"Décès déclaré par ses oncles Gabriel et Thomas.","pg":15,"par":["I.H","c26"],"g":"Thomas (III)","f":"PASSAGNE"},
+{"id":"I.H.4","s":"m","n":["03.06.1850","Pondichéry, Q.O., rue des Brâmes"],"d":["28.05.1900",""],"j":"Employé à l'Établissement Savanah, concierge de l'Hôpital militaire de Saïgon (1890), agent de police à Saïgon (1893)","t":"Tombe 259.","pg":16,"par":["I.H","c26"],"g":"Gabriel (III)","f":"PASSAGNE"},
+{"id":"c28","s":"f","n":["02.08.1864","Pondichéry, Q.N., n° 18, rue Desbassayns de Richemont"],"d":["20.07.1942",""],"p":"Théodore PAULY dit PHAROT|Lucile Elisabeth FLORY","t":"Tombe 259. Nièce de Félicité Pauly dit Pharot.","pg":16,"g":"Françoise Angèle Ernestine","f":"PAULY dit PHAROT"},
+{"id":"I.H.4.a","s":"m","n":["10.05.1884","Pondichéry, Q.O., rue St. Ange"],"d":["31.12.1884","Pondichéry"],"t":"Décédé à 7 mois.","pg":16,"par":["I.H.4","c28"],"g":"François Antoine Marius","f":"PASSAGNE"},
+{"id":"I.H.4.b","s":"f","n":["03.07.1886","Pondichéry"],"d":["14.02.1960",""],"t":"Tombe 207.","pg":16,"par":["I.H.4","c28"],"g":"Marie Joséphine Eudora","f":"PASSAGNE"},
+{"id":"c29","s":"m","n":["01.09.1890","Pondichéry"],"d":["25.12.1954",""],"p":"Pierre Emmanuel RIBEIRO|Catherine Béatrice WEBBER","t":"Tombe 207. Arrière-petit-fils de Charles Jason et petit-neveu de Bernard Ribeiro.","pg":16,"g":"Marie Gille Théothyme Hamilton","f":"RIBEIRO"},
+{"id":"I.H.4.c","s":"f","n":["17.08.1890","Saïgon"],"d":["19.09.1890","Saïgon"],"t":"Décédée à 1 mois.","pg":16,"par":["I.H.4","c28"],"g":"Amélie Marie Françoise Augustine","f":"PASSAGNE"},
+{"id":"I.H.4.d","s":"m","n":["01.05.1892","Saïgon, rue Lagrandière"],"w":1,"pg":16,"par":["I.H.4","c28"],"g":"François Marie Amédée René","f":"PASSAGNE"},
+{"id":"I.H.4.e","s":"m","n":["12.06.1893","Saïgon, rue du Cap St. Jacques"],"d":["09.09.1893","Saïgon"],"t":"Décédé à 3 mois.","pg":16,"par":["I.H.4","c28"],"g":"Jean Pierre François Marcel","f":"PASSAGNE"},
+{"id":"I.H.4.f","s":"f","n":["16.12.1894","Saïgon, n° 27, rue Ohia"],"d":["11.02.1959",""],"t":"Tombe 259.","pg":16,"par":["I.H.4","c28"],"g":"Jeanne Ernestine Lucie","f":"PASSAGNE"},
+{"id":"I.H.4.g","s":"m","n":["10.07.1896","Pondichéry, Q.O., rue des Bons Enfants"],"d":["31.07.1896","Pondichéry"],"t":"Décédé à 21 jours.","pg":16,"par":["I.H.4","c28"],"g":"Pierre François","f":"PASSAGNE"},
+{"id":"I.H.5","s":"f","n":["07.04.1853","Pondichéry, Q.O., rue des Missionnaires"],"d":["?",""],"pg":16,"par":["I.H","c26"],"g":"Françoise","f":"PASSAGNE"},
+{"id":"I.H.5.a","s":"m","n":["13.03.1883","Pondichéry, Q.O., rue Montorsier"],"w":1,"pg":17,"par":["I.H.5","EUGB"],"g":"François Onésiphore Chrétien","f":"BENSERAD"},
+{"id":"I.H.5.b","s":"m","n":["04.11.1884","Pondichéry, Q.O., rue St. Ange"],"w":1,"pg":17,"par":["I.H.5","EUGB"],"g":"François Charles Eugène","f":"BENSERAD"},
+{"id":"I.H.6","s":"f","n":["08.04.1857","Pondichéry, Q.O., n° 71, rue des Missions Etrangères"],"d":["18.09.1875","Karikal"],"a":"Q.O., rue St. Ange","pg":17,"par":["I.H","c26"],"g":"Louise (II)","f":"PASSAGNE"},
+{"id":"I.H.7","s":"m","n":["04.01.1861","Pondichéry, Q.S., rue de la Caserne"],"d":["02.08.1866","Pondichéry, Q.O., rue St. Ange"],"t":"Décès déclaré par ses oncles Thomas et Paul.","pg":17,"par":["I.H","c26"],"g":"Emmanuel (III)","f":"PASSAGNE"},
+{"id":"I.I","s":"m","n":["07.10.1824",""],"d":["08.02.1893","Pondichéry, Q.O., rue du Petit Canal"],"j":"Charpentier (1866), industriel","t":"Décédé à 68 ans.","pg":17,"par":["I","c1"],"g":"Paul","f":"PASSAGNE"},
+{"id":"c30","s":"f","n":["02.11.1829","Pondichéry"],"d":["?",""],"p":"Claude Marie JEANSE|Dominique MANASSE","t":"Aucune descendance identifiée.","pg":17,"g":"Jeanne Charlotte","f":"JEANSE"},
+{"id":"c31","s":"f","t":"Dite « de caste Valangamougattar ».","pg":18,"g":"Periyanayagame","f":"ANTON"},
+{"id":"I.I.1","s":"m","n":["17.06.1892","Pondichéry, Q.O., rue du Petit Canal"],"t":"Né hors mariage, reconnu par son père.","w":1,"pg":18,"par":["I.I","c31"],"g":"Lourdes François","f":"PASSAGNE"},
+{"id":"I.J","s":"m","n":["07.10.1826","Pondichéry"],"d":["03.11.1866","Pondichéry, Q.O., rue St. Ange"],"j":"Horloger, puis employé à la filature Tardivel","t":"Décès déclaré par ses frères Pierre et Paul.","pg":18,"par":["I","c1"],"g":"Thomas (II)","f":"PASSAGNE"},
+{"id":"c32","s":"f","n":["07.12.1830","Pondichéry, Q.S., rue de la Monnaie"],"d":["22.07.1872","Pondichéry, Q.S., rue des Missions Etrangères"],"p":"Etienne FELIX|Brigitte JULIEN","q":"Dite fille de Joseph FELIX et Virginie JULIEN sur son acte de mariage.","pg":18,"g":"Marthe","f":"FELIX"},
+{"id":"I.J.1","s":"f","n":["12.05.1852","Pondichéry"],"d":["23.01.1877","Pondichéry"],"a":"Q.O., rue St. Ange","pg":18,"par":["I.J","c32"],"g":"Françoise Thérèse","f":"PASSAGNE"},
+{"id":"EUGB","s":"m","n":["03.08.1851","Pondichéry"],"d":["13.10.1884","Pondichéry"],"j":"Commis du greffe de la Justice de Paix, puis greffier comptable de la Prison Générale","p":"Charles Edouard BINSERAD|Lucie Clémentine OLIVIER","t":"Frère d'Arthur Benserad.","q":"Décès : 13.10.1884 (page 17) ou 23.11.1877 (page 18). 1884 est cohérent avec son remariage en 1879 et ses deux enfants suivants. Sa mère est prénommée Lucie Clémentine ou Marie Lucie Charlotte.","pg":18,"g":"Eugène","f":"BENSERAD (ou BINSERAD)"},
+{"id":"I.J.1.a","s":"f","n":["10.11.1873","Pondichéry, Q.O., rue St. Ange"],"d":["?",""],"a":"Q.O., rue St. Ange","pg":18,"par":["I.J.1","EUGB"],"g":"Berthilde Alice Françoise","f":"BENSERADE"},
+{"id":"c34","s":"m","n":["05.09.1870","Trichinopoly"],"d":["?",""],"j":"Employé du Port, magasinier à la Banque d'Indochine","p":"Bertrand Bernard LAMOURY|Christina Rebecca WEST","pg":18,"g":"Peter John Francis","f":"LAMOURY"},
+{"id":"I.J.1.a.1","s":"m","n":["22.09.1893","Pondichéry, Q.O., rue des Bons Enfants"],"d":["22.04.1894","Pondichéry"],"pg":19,"par":["I.J.1.a","c34"],"g":"Thomas Louis Marie","f":"LAMOURY"},
+{"id":"I.J.1.a.2","s":"m","n":["21.03.1895","Pondichéry, Bd du Sud"],"d":["13.06.1895","Pondichéry"],"t":"Décédé à 3 mois.","pg":19,"par":["I.J.1.a","c34"],"g":"Thomé Marie Victorien","f":"LAMOURY"},
+{"id":"I.J.1.b","s":"f","n":["06.02.1876","Pondichéry"],"d":["06.03.1877","Pondichéry"],"pg":19,"par":["I.J.1","EUGB"],"g":"Henriette Belemina Joséphine","f":"BENSERADE"},
+{"id":"I.J.2","s":"m","n":["21.11.1853","Pondichéry, Q.O., rue St. Ange"],"d":["21.11.1853","Pondichéry"],"t":"Décédé le jour même.","pg":19,"par":["I.J","c32"],"g":"Antoine Pierre","f":"PASSAGNE"},
+{"id":"I.J.3","s":"m","n":["22.10.1854","Pondichéry"],"w":1,"pg":19,"par":["I.J","c32"],"g":"Antoine Gabriel","f":"PASSAGNE"},
+{"id":"I.J.4","s":"f","n":["09.09.1856","Pondichéry, Q.O., rue de la Porte de Madras"],"d":["12.10.1870","Pondichéry"],"t":"Décédée à 14 ans.","pg":19,"par":["I.J","c32"],"g":"Rose Louise","f":"PASSAGNE"},
+{"id":"I.J.5","s":"m","n":["29.04.1858","Pondichéry, Q.O., n° 99, rue de la Porte de Madras"],"d":["18.06.1891","Pondichéry"],"j":"Brigadier de la Police Municipale","a":"Q.N., rue Desbassayns de Richemont","pg":19,"par":["I.J","c32"],"g":"Pierre Gustave","f":"PASSAGNE"},
+{"id":"c35","s":"f","n":["30.08.1870","Pondichéry"],"d":["18.06.1891","Pondichéry"],"p":"Benjamin Désiré BISCH|Savariammalle","t":"Aucune descendance identifiée.","q":"Décès noté le même jour que celui de son mari, alors qu'elle est dite « veuve » : date à vérifier.","pg":19,"g":"Louise Françoise","f":"BISCH"},
+{"id":"I.J.6","s":"m","n":["23.06.1859","Pondichéry, Q.S., n° 3, rue de la Caserne"],"d":["?",""],"j":"Employé à la Trésorerie de Pondichéry","pg":19,"par":["I.J","c32"],"g":"Jean Baptiste Eugène","f":"PASSAGNE"},
+{"id":"c36","s":"f","n":["30.04.1872","Pondichéry"],"d":["?",""],"p":"Magloire FANCEL|Ignace Ernestine NAVIER","t":"Sœur d'Amanda et d'Emma Françoise Fancel. Leurs 5 enfants figurent dans un dossier JASON séparé.","pg":19,"g":"Marie Catherine","f":"FANCEL"},
+{"id":"c37","s":"f","n":["15.06.1890","Saïgon"],"d":["?",""],"p":"Richard CASSINY|Françoise Ernestine NAVIER","t":"Veuve, elle se remarie le 15.06.1912 avec François Stanislas Désir (né le 19.09.1888).","pg":20,"g":"Marie Pauline Modeste","f":"CASSINY"},
+{"id":"I.J.7","s":"m","n":["16.04.1861","Pondichéry, Q.S., n° 3, rue de la Caserne"],"d":["12.03.1877","Pondichéry"],"t":"Décédé à 15 ans.","q":"Dit « fils d'Edouard, horloger » sur l'acte de naissance.","pg":20,"par":["I.J","c32"],"g":"Anastasie Jules","f":"PASSAGNE"},
+{"id":"I.J.8","s":"m","n":["08.12.1862","Pondichéry, Q.S., n° 3, rue de la Caserne"],"w":1,"pg":20,"par":["I.J","c32"],"g":"Ambroise Thomas","f":"PASSAGNE"},
+{"id":"I.J.9","s":"m","n":["14.04.1866","Pondichéry, Q.O., n° 6, rue St. Ange"],"d":["18.04.1866","Pondichéry"],"pg":20,"par":["I.J","c32"],"g":"Charles Théophile","f":"PASSAGNE"},
+{"id":"II","s":"f","n":["vers 1784-85",""],"d":["26.04.1870","Pondichéry"],"t":"Décédée à 85 ans, sous le nom Larive. Décès déclaré par ses neveux Benjamin et Pierre.","pg":20,"par":["I0",null],"g":"Brigitte","f":"PASSAGNE"},
+{"id":"c38","s":"m","d":["?",""],"t":"Décédé avant son épouse. Probablement frère de Louise et de Laurent Larive.","pg":20,"g":"Jean","f":"LARIVE"},
+{"id":"II.1","s":"f","n":["vers 1821-22","Seringapatam"],"d":["03.08.1891","Pondichéry, Q.O., rue St. Ange"],"t":"Célibataire, décédée à 69 ans.","pg":20,"par":["II","c38"],"g":"Marie","f":"LARIVE"},
+{"id":"III","s":"m","n":["vers 1788-89",""],"d":["18.12.1849","Pondichéry"],"j":"Instituteur, maître chantre","t":"Aussi prénommé Célestin. Décédé à 60 ans.","pg":21,"par":["I0",null],"g":"Charles Simon","f":"PASSAGNE"},
+{"id":"c39","s":"f","d":["avant juillet 1818",""],"t":"Peut-être fille d'Antoine et sœur de Jean Baptiste Cassiny. Aucune descendance identifiée.","pg":21,"g":"Adélaïde (I)","f":"CASSINY"},
+{"id":"c40","s":"f","n":["vers 1792-93",""],"d":["19.03.1873","Pondichéry, Q.N., rue de Chartres"],"p":"Thomas DE SOUZA|Anne","t":"Décès déclaré par ses fils Louis et Benjamin.","q":"Son acte de décès la dit par erreur veuve de « Pierre » Passagne.","pg":21,"g":"Marie","f":"DE SOUZA"},
+{"id":"III.A","s":"m","n":["30.04.1819","Pondichéry"],"d":["11.06.1855","Pondichéry"],"j":"Écrivain, inspecteur de police (1850)","a":"Q.N., rue de Chartres","t":"Décédé à 36 ans, le jour même de son second mariage.","pg":21,"par":["III","c40"],"g":"Jacques Guillaume","f":"PASSAGNE"},
+{"id":"c41","s":"f","n":["10.02.1818","Pondichéry"],"d":["13.01.1850","Pondichéry"],"a":"Q.N., rue du Petit Pont","t":"De parents inconnus. Décédée sans doute des suites de couches.","pg":21,"g":"Jeanne Marie (Coralie) Caroline","f":"CHARLES"},
+{"id":"III.A.1","s":"m","n":["18.03.1843","Pondichéry, Q.N., rue de Chartres"],"d":["28.07.1843","Pondichéry"],"pg":22,"par":["III.A","c41"],"g":"Charles Ernest Jean Dominique","f":"PASSAGNE"},
+{"id":"III.A.2","s":"m","n":["18.03.1843","Pondichéry"],"d":["18.03.1843","Pondichéry"],"t":"Jumeau de Charles Ernest.","pg":22,"par":["III.A","c41"],"g":"Garçon mort-né","f":"PASSAGNE"},
+{"id":"III.A.3","s":"f","n":["09.09.1844","Pondichéry, Q.N., rue du Dragon"],"d":["15.05.1845","Pondichéry"],"pg":22,"par":["III.A","c41"],"g":"Marie Aglaé","f":"PASSAGNE"},
+{"id":"III.A.4","s":"f","n":["28.05.1846","Pondichéry"],"d":["?",""],"a":"Q.N., rue de Chartres","t":"Sœur jumelle d'Anne.","pg":22,"par":["III.A","c41"],"g":"Marie (III)","f":"PASSAGNE"},
+{"id":"c42","s":"m","n":["22.02.1832","Pondichéry"],"d":["?",""],"j":"Aide-pharmacien du Gouvernement (1863 et 1881)","a":"Q.O., n° 26, rue des Bons Enfants","p":"|Barbe FLORY","t":"Veuf de Françoise Adélaïde Olympia Duchampt.","pg":22,"g":"Jean","f":"FLORY dit FILATRIAU"},
+{"id":"III.A.4.a","s":"m","n":["03.02.1863","Pondichéry, Q.O., n° 26, rue des Bons Enfants"],"d":["14.11.1881","Pondichéry, Q.O., rue Montorsier"],"j":"Compositeur à l'Imprimerie du Gouvernement","t":"Décédé à 18 ans.","pg":22,"par":["III.A.4","c42"],"g":"Marie Jean Fernand","f":"FLORY dit FILATRIAU"},
+{"id":"III.A.4.b","s":"f","n":["06.02.1868","Pondichéry, Q.N., rue de Chartres"],"d":["25.08.1868","Pondichéry"],"pg":22,"par":["III.A.4","c42"],"g":"Philomène Azémia Dorothée","f":"FLORY dit FILATRIAU"},
+{"id":"III.A.4.c","s":"m","n":["29.08.1869","Pondichéry, Q.N., rue de Chartres"],"d":["?",""],"j":"Professeur au Collège Secondaire","a":"Karikal","pg":22,"par":["III.A.4","c42"],"g":"Jean Baptiste Marius Philorome","f":"FLORY dit FILATRIAU"},
+{"id":"III.A.5","s":"f","n":["28.05.1846","Pondichéry"],"d":["26.06.1895","Karikal"],"t":"Sœur jumelle de Marie (III).","pg":22,"par":["III.A","c41"],"g":"Anne","f":"PASSAGNE"},
+{"id":"III.A.5.R","s":"f","n":["09.07.1880","Pondichéry, Q.O., rue St. Ange"],"d":["?",""],"pg":22,"par":["III.A.5","I.A.10"],"g":"Marie Anatolie Regina","f":"RIBEIRO"},
+{"id":"III.A.5.VC","s":"m","n":["28.04.1883","Pondichéry"],"d":["1920",""],"t":"Tombe 271.","pg":10,"par":["III.A.5","I.A.10"],"g":"Vital Charles","f":"RIBEIRO"},
+{"id":"III.A.6","s":"m","n":["29.05.1848","Pondichéry"],"d":["29.05.1848","Pondichéry"],"pg":23,"par":["III.A","c41"],"g":"Garçon mort-né","f":"PASSAGNE"},
+{"id":"III.A.7","s":"m","n":["06.01.1850","Pondichéry"],"d":["22.01.1850","Pondichéry"],"pg":23,"par":["III.A","c41"],"g":"Simon Charles Guillaume","f":"PASSAGNE"},
+{"id":"c43","s":"f","n":["05.02.1816","Pondichéry"],"d":["20.07.1878","Pondichéry"],"p":"Guillaume Léonard AFFONCO|Françoise","t":"Témoins du mariage : Edouard Duchamp, Adolphe Passagne, Napoléon Daviot et Emmanuel Edouard Fontaine dit Marquis.","pg":23,"g":"Louisa","f":"AFFONCO"},
+{"id":"III.B","s":"f","n":["vers 1820-21","Pondichéry"],"d":["après le 22.11.1886",""],"a":"Q.N., rue de Chartres","pg":23,"par":["III","c40"],"g":"Caroline (I)","f":"PASSAGNE"},
+{"id":"c44","s":"m","n":["24.02.1815","Pondichéry"],"d":["07.09.1842","Pondichéry, Q.S., rue Royale"],"j":"Employé extraordinaire de l'Administration","p":"Manuel ALEXANDRE|Marie GUEGNOT (ou GUIGUENOT)","t":"Décédé à 26 ans, chez sa mère. Frère d'Antoinette Alexandre.","pg":23,"g":"Benoît","f":"ALEXANDRE"},
+{"id":"III.B.1","s":"m","n":["23.03.1839","Pondichéry, Q.S., rue Royale"],"d":["25.12.1877","Pondichéry"],"j":"Écrivain, agent secrétaire du Gouvernement (1864)","a":"Q.N., rue de Chartres","pg":23,"par":["III.B","c44"],"g":"Victor Charles","f":"ALEXANDRE"},
+{"id":"c45","s":"f","n":["vers 1839-40","Malayutte (Madras)"],"d":["06.03.1864","Pondichéry, Q.N., n° 10, rue de Chartres"],"p":"Alexandre CASTEL|Louise Jeanne VASSOU","t":"Décédée à 24 ans.","pg":23,"g":"Marguerite Mathilde","f":"CASTEL"},
+{"id":"III.B.1.a","s":"m","n":["22.04.1859","Pondichéry, Q.O., n° 10, Nouvelle rue de Villenour"],"d":["02.04.1862","Pondichéry"],"pg":24,"par":["III.B.1","c45"],"g":"Marie François Georges","f":"ALEXANDRE"},
+{"id":"III.B.1.b","s":"f","n":["05.04.1862","Pondichéry, Q.S., rue des Français"],"d":["?",""],"pg":24,"par":["III.B.1","c45"],"g":"Marie Louise Adélaïde","f":"ALEXANDRE"},
+{"id":"III.B.1.b.1","s":"m","n":["28.09.1885","Pondichéry"],"t":"Né hors mariage. Le dossier ne donne que ses prénoms.","w":1,"pg":24,"par":["III.B.1.b",null],"g":"François Wenceslas Gabriel","f":"ALEXANDRE"},
+{"id":"III.B.2","s":"f","n":["08.08.1841","Pondichéry, Q.S., rue Royale"],"d":["11.11.1841","Pondichéry"],"pg":24,"par":["III.B","c44"],"g":"Marie","f":"ALEXANDRE"},
+{"id":"III.B.3","s":"m","n":["12.05.1843","Pondichéry, Q.S., rue Royale"],"d":["22.11.1886","Pondichéry"],"t":"Célibataire.","pg":24,"par":["III.B","c44"],"g":"Bertrand Stanislas","f":"ALEXANDRE"},
+{"id":"III.B.4","s":"m","n":["15.04.1848","Pondichéry, Q.O., rue de l'Ancien Hôpital"],"d":["19.03.1874","Pondichéry, Q.N., rue de Chartres"],"t":"Né hors mariage, après le veuvage de sa mère. Décès déclaré par son oncle Benjamin.","pg":24,"par":["III.B",null],"g":"Philomène (garçon)","f":"PASSAGNE"},
+{"id":"III.C","s":"m","n":["21.11.1822","Pondichéry"],"d":["18.12.1873","Pondichéry"],"j":"Employé aux maisons de commerce Decolons et Cie, puis Amalric","a":"Q.N., rue de Chartres","pg":24,"par":["III","c40"],"g":"Simon Bastien","f":"PASSAGNE"},
+{"id":"c46","s":"f","n":["23.08.1824","Pondichéry"],"d":["après le 16.10.1886",""],"a":"Q.N., rue de Damat","p":"Joseph JEANSE|Adélaïde PHAROT","pg":24,"g":"Françoise","f":"JEANSE"},
+{"id":"III.C.1","s":"f","n":["12.02.1847","Pondichéry, Q.N., rue de Chartres"],"d":["22.02.1848","Pondichéry"],"pg":24,"par":["III.C","c46"],"g":"Marie Louise Adélaïde","f":"PASSAGNE"},
+{"id":"III.C.2","s":"f","n":["15.04.1848","Pondichéry, Q.N., rue de Chartres"],"w":1,"pg":24,"par":["III.C","c46"],"g":"Charlotte Antoinette","f":"PASSAGNE"},
+{"id":"III.C.3","s":"m","n":["12.11.1849","Pondichéry, Q.N., rue de Chartres"],"w":1,"pg":24,"par":["III.C","c46"],"g":"Jules Eugène Théophile","f":"PASSAGNE"},
+{"id":"III.C.4","s":"f","n":["14.06.1852","Pondichéry"],"d":["01.06.1856","Pondichéry"],"t":"Décédée à 4 ans.","pg":25,"par":["III.C","c46"],"g":"Antoinette Françoise","f":"PASSAGNE"},
+{"id":"III.C.5","s":"f","n":["18.11.1853","Pondichéry, Q.N., rue de Chartres"],"w":1,"pg":25,"par":["III.C","c46"],"g":"Isabelle Cécile","f":"PASSAGNE"},
+{"id":"III.C.6","s":"m","n":["17.05.1856","Pondichéry, Q.N., rue de Chartres"],"j":"Guetteur (1887)","w":1,"pg":25,"par":["III.C","c46"],"g":"François Edgard Pascal","f":"PASSAGNE"},
+{"id":"III.C.7","s":"m","n":["22.10.1858","Pondichéry, Q.N., n° 23, rue de Chartres"],"d":["?",""],"q":"Sa descendance vient d'une tradition orale transmise par Mme Sharlène Das (États-Unis), qui l'appelle « Napoléon Bonaparte Passagne ». L'auteur la juge crédible, sans acte à l'appui.","pg":25,"par":["III.C","c46"],"g":"Louis Napoléon","f":"PASSAGNE"},
+{"id":"c47","s":"f","n":["à partir de 1860","en mer"],"d":["?",""],"p":"Marquis SAINT CLARE|Comtesse SAINT CLARE","t":"Selon la tradition familiale, sa mère mourut en mer à sa naissance et elle fut élevée au couvent de la Présentation, à Madras.","q":"L'auteur démontre que son père n'a pas pu être Gouverneur Général de la Compagnie des Indes, comme le dit la tradition.","pg":26,"g":"Mercy","f":"SAINT CLARE"},
+{"id":"III.C.7.a","s":"m","w":1,"pg":26,"par":["III.C.7","c47"],"g":"Francis","f":"PASSAGNE"},
+{"id":"III.C.7.b","s":"f","w":1,"pg":26,"par":["III.C.7","c47"],"g":"Beata","f":"PASSAGNE"},
+{"id":"III.C.7.c","s":"f","pg":26,"par":["III.C.7","c47"],"g":"Irène","f":"PASSAGNE"},
+{"id":"c48","s":"m","t":"Aurait travaillé aux « Indian Railways ».","pg":27,"g":"James Adam","f":"CHATELIER"},
+{"id":"III.C.7.c.1","s":"m","n":["1918",""],"t":"L'aîné de 8 enfants.","pg":27,"par":["III.C.7.c","c48"],"g":"William Adam","f":"CHATELIER"},
+{"id":"c49","s":"f","pg":27,"g":"Épouse au nom inconnu"},
+{"id":"III.C.7.c.1.a","s":"f","t":"Elle a transmis l'histoire de sa branche à l'auteur du dossier, par e-mail, en 2002.","pg":27,"par":["III.C.7.c.1","c49"],"g":"Sharlène","f":"CHATELIER"},
+{"id":"c50","s":"m","t":"Un fils.","pg":27,"g":"Ronald","f":"DAS"},
+{"id":"III.C.8","s":"f","n":["21.09.1860","Pondichéry, Q.N., n° 23, rue de Chartres"],"d":["?",""],"pg":27,"par":["III.C","c46"],"g":"Marie Philomène","f":"PASSAGNE"},
+{"id":"c51","s":"m","n":["25.01.1863","Pondichéry"],"d":["?",""],"j":"Caporal à la 2e Cie des Cipahis","p":"Joseph SOUILLARD|Tardamalle","pg":27,"g":"Pierre Joseph","f":"SOUILLARD"},
+{"id":"III.C.8.a","s":"f","n":["23.03.1889","Pondichéry, Q.N., rue Bellecombe"],"d":["02.04.1889","Pondichéry"],"t":"Décédée à 9 jours.","pg":27,"par":["III.C.8","c51"],"g":"Marie Philomène Joséphine","f":"SOUILLARD"},
+{"id":"III.C.8.b","s":"f","n":["04.02.1890","Pondichéry, Q.N., rue Bellecombe"],"d":["04.02.1890","Pondichéry"],"t":"Décédée le jour même.","pg":27,"par":["III.C.8","c51"],"g":"Marie Joséphine Marguerite","f":"SOUILLARD"},
+{"id":"III.C.8.c","s":"m","n":["24.01.1891","Pondichéry, Q.N., rue Desbassayns de Richemont"],"d":["07.03.1891","Pondichéry"],"pg":27,"par":["III.C.8","c51"],"g":"Edgar Marius François Pierre","f":"SOUILLARD"},
+{"id":"III.C.8.d","s":"m","n":["13.03.1892","Pondichéry, Q.N., rue Desbassayns de Richemont"],"w":1,"pg":27,"par":["III.C.8","c51"],"g":"Diogène Frédéric Joseph Pierre","f":"SOUILLARD"},
+{"id":"III.C.8.e","s":"m","n":["04.06.1893","Pondichéry"],"d":["04.06.1893","Pondichéry"],"t":"Décédé le jour même.","pg":28,"par":["III.C.8","c51"],"g":"Joseph","f":"SOUILLARD"},
+{"id":"III.C.8.f","s":"m","n":["29.05.1894","Pondichéry, Q.N., rue Desbassayns de Richemont"],"d":["02.06.1894","Pondichéry"],"t":"Décédé à 4 jours.","pg":28,"par":["III.C.8","c51"],"g":"Marie Maximin Pierre","f":"SOUILLARD"},
+{"id":"III.D","s":"m","n":["20.12.1824","Pondichéry"],"d":["26.11.1883","Pondichéry"],"j":"Écrivain, employé à la maison de commerce Amalric et Cie","a":"Q.N., rue de Chartres","t":"Décédé à 58 ans.","pg":28,"par":["III","c40"],"g":"Thomas (I)","f":"PASSAGNE"},
+{"id":"c52","s":"f","n":["27.08.1837","Pondichéry"],"d":["15.03.1862","Pondichéry"],"a":"Q.N., rue de la Porte de St. Louis","p":"Napoléon DAVIOT|Marie Thérèse DUCHAMP","t":"Décédée à 24 ans.","q":"Née le 27.08 (acte de mariage) ou le 20.09.1837 (acte de décès).","pg":28,"g":"Marie Héloïse Augustine","f":"DAVIOT"},
+{"id":"III.D.1","s":"f","n":["27.10.1856","Pondichéry"],"d":["?",""],"a":"Q.N., rue de la Marine","pg":28,"par":["III.D","c52"],"g":"Marie Françoise Julia","f":"PASSAGNE"},
+{"id":"c53","s":"m","n":["02.09.1852","Pondichéry"],"d":["?",""],"j":"Écrivain du Secrétariat du Gouvernement","a":"Q.N., rue de Chartres","p":"Georges Camille DECOSTA|Angelina PEREIRA","t":"Aucune descendance identifiée.","pg":28,"g":"Georges Camille Ange","f":"DECOSTA"},
+{"id":"III.D.2","s":"f","n":["11.04.1853","Pondichéry, Q.S., rue Royale"],"d":["?",""],"a":"Q.N., rue de Chartres","t":"Tombe 62, sans date.","q":"La date de 1853 est douteuse : ses parents se marient en 1855 et elle est classée entre une sœur née en 1856 et un frère né en 1859.","pg":28,"par":["III.D","c52"],"g":"Marie Léontine Laetitia","f":"PASSAGNE"},
+{"id":"c54","s":"m","n":["22.05.1853","Pondichéry, Q.S., rue Royale"],"d":["?",""],"j":"Soldat à la 1re Cie des Cipahis, puis préposé des Douanes et Régies à Saïgon (1895)","p":"|Antoinette ALEXANDRE","t":"Fils naturel, reconnu Alexandre le 11.04.1877. Neveu de Benoît Alexandre.","pg":28,"g":"Lazare","f":"ALEXANDRE (né DECOSTA)"},
+{"id":"III.D.2.a","s":"f","n":["16.05.1878","Pondichéry"],"d":["20.09.1878","Pondichéry, Q.O., Nouvelle rue de Villenour"],"pg":28,"par":["III.D.2","c54"],"g":"Marie Brigitte Euphrasie Paschalina","f":"ALEXANDRE"},
+{"id":"III.D.2.b","s":"m","n":["22.07.1880","Pondichéry"],"d":["18.07.1890","Pondichéry, Q.N., rue de Chartres"],"pg":29,"par":["III.D.2","c54"],"g":"Marie François Azibert Arthur","f":"ALEXANDRE"},
+{"id":"III.D.2.c","s":"m","n":["04.09.1882","Pondichéry, Q.O., Nouvelle rue de Villenour"],"w":1,"pg":29,"par":["III.D.2","c54"],"g":"Bernard Marius Rosimond Lazare","f":"ALEXANDRE"},
+{"id":"III.D.2.d","s":"m","n":["04.05.1884","Pondichéry, Q.O., Nouvelle rue de Villenour"],"d":["1954",""],"j":"Capitaine","t":"Tombe 212.","pg":29,"par":["III.D.2","c54"],"g":"Joseph Marie Monique","f":"ALEXANDRE"},
+{"id":"III.D.2.e","s":"f","n":["05.08.1886","Pondichéry"],"d":["1954",""],"t":"Tombe 62, sous le nom « Irène Leroux née Alexandre ».","pg":29,"par":["III.D.2","c54"],"g":"Hélène Marie Héloïse","f":"ALEXANDRE"},
+{"id":"c55","s":"m","pg":29,"g":"Prénom inconnu","f":"LEROUX"},
+{"id":"III.D.2.f","s":"m","n":["21.06.1889","Pondichéry"],"d":["?",""],"t":"Tombe 62, sans date.","pg":29,"par":["III.D.2","c54"],"g":"Louis Marie François","f":"ALEXANDRE"},
+{"id":"III.D.2.g","s":"m","n":["08.11.1895","Saïgon, n° 18, rue du Cap St. Jacques"],"d":["vers 1949-50",""],"q":"Décès supposé d'après la tombe 62 : « Emile Alexandre, décédé dans sa 55e année ».","pg":29,"par":["III.D.2","c54"],"g":"Marie Léonce François Emile","f":"ALEXANDRE"},
+{"id":"III.D.3","s":"m","n":["27.05.1859","Pondichéry, Q.N., rue de Bellecombe"],"d":["1909",""],"j":"Agent des Vivres à Saïgon, commis aux écritures de la Marine (1890), préposé des Douanes et Régies (1891)","t":"Tombe 212 : « Ici reposent les époux Charles ».","q":"Un certificat de nationalité indique une naissance le 25.05.1852 (page tapée à la machine).","pg":29,"par":["III.D","c52"],"g":"Charles Jean François","f":"PASSAGNE"},
+{"id":"c56","s":"f","n":["vers 1860-61",""],"d":["?",""],"t":"Dite « de caste Valangamougattar ».","pg":29,"g":"Amaye","f":"CATAN"},
+{"id":"III.D.3.a","s":"m","n":["21.03.1882","Coursoucoupim"],"d":["01.12.1942","Pondichéry"],"t":"Reconnu par son père le 16.04.1903 à Phnom Penh. Tombe 212.","pg":29,"par":["III.D.3","c56"],"g":"Ernest(e)","f":"PASSAGNE"},
+{"id":"c57","s":"f","d":["?",""],"pg":29,"g":"Kinoshita","f":"SATA"},
+{"id":"c58","s":"f","n":["29.12.1867","Pondichéry"],"d":["1924",""],"p":"Joseph HUNGOON|Eugénie JEANSE","t":"Tombe 212. Son père était absent depuis sa naissance.","pg":30,"g":"Marie Joséphine Albertine","f":"HUNGOON"},
+{"id":"III.D.3.b","s":"f","n":["28.10.1888","Pondichéry, Q.N., rue Lally Tollendal"],"d":["04.07.1889","Pondichéry"],"pg":30,"par":["III.D.3","c58"],"g":"Marie Françoise Eugénie Fortuné","f":"PASSAGNE"},
+{"id":"III.D.3.c","s":"f","n":["25.04.1890","Saïgon, rue Pellerin"],"d":["1962",""],"t":"Tombe 212. « Tante Lili ».","pg":30,"par":["III.D.3","c58"],"g":"Marie Joséphine Françoise Héloïse « Lili »","f":"PASSAGNE"},
+{"id":"c59","s":"m","n":["12.06.1892","Pondichéry, Q.O., rue des Bons Enfants"],"d":["?",""],"p":"Charles François ALEXANDRE|Françoise Reine Henriette Fernandine PAULY dit PHAROT","q":"Prénommé « Charles » sur la page tapée à la machine.","pg":30,"g":"Joseph Louis Armand","f":"ALEXANDRE"},
+{"id":"III.D.3.c.1","s":"f","pg":30,"par":["III.D.3.c","c59"],"g":"Simone","f":"ALEXANDRE"},
+{"id":"c60","s":"m","t":"1 fille et 4 garçons, non nommés.","pg":30,"g":"André","f":"GRESEQUE"},
+{"id":"III.D.3.d","s":"f","n":["07.11.1891","Saïgon, n° 16, rue du Cap St. Jacques"],"d":["1954",""],"t":"Tombe 212.","pg":30,"par":["III.D.3","c58"],"g":"Marie Cecilia Julie Félicité « Cécile »","f":"PASSAGNE"},
+{"id":"III.D.3.e","s":"f","n":["22.12.1893","Pondichéry"],"d":["11.07.1894","Pondichéry"],"t":"Décédée à 6 mois.","pg":30,"par":["III.D.3","c58"],"g":"Marie Victorine Angèle Noémie","f":"PASSAGNE"},
+{"id":"III.D.3.f","s":"f","n":["09.11.1894","Saïgon, rue du Cap St. Jacques"],"t":"« Tante Amélie ».","w":1,"pg":30,"par":["III.D.3","c58"],"g":"Marie Charlotte Amélie","f":"PASSAGNE"},
+{"id":"III.D.3.g","s":"m","n":["27.07.1897","Pondichéry, Q.N., rue Lally Tollendal"],"d":["09.05.1981","Menton"],"j":"Professeur en Indochine","t":"« Tonton Charles ».","pg":30,"par":["III.D.3","c58"],"g":"Marie Charles Antoine Gaston","f":"PASSAGNE"},
+{"id":"c61","s":"f","n":["08.01.1901","Pondichéry"],"d":["13.05.1987",""],"p":"Charles Nemours PEREIRA|Philomène Louise Eugénie PEREIRA","pg":31,"g":"Marie Antoinette Renée","f":"PEREIRA"},
+{"id":"III.D.3.g.1","s":"m","n":["1930","Haïphong"],"pg":31,"par":["III.D.3.g","c61"],"g":"Roger Marie Albert","f":"PASSAGNE"},
+{"id":"c62","s":"f","pg":31,"g":"Première épouse au nom inconnu"},
+{"id":"III.D.3.g.1.a","s":"m","w":1,"pg":31,"par":["III.D.3.g.1","c62"],"g":"Alain","f":"PASSAGNE"},
+{"id":"c63","s":"f","pg":31,"g":"Agnès (nom inconnu)"},
+{"id":"III.D.3.g.1.b","s":"f","w":1,"pg":31,"par":["III.D.3.g.1","c63"],"g":"Danièle","f":"PASSAGNE"},
+{"id":"III.D.3.g.1.c","s":"f","w":1,"pg":31,"par":["III.D.3.g.1","c63"],"g":"Michèle","f":"PASSAGNE"},
+{"id":"III.D.3.g.2","s":"m","n":["1931",""],"pg":31,"par":["III.D.3.g","c61"],"g":"Denis Marie Antoine","f":"PASSAGNE"},
+{"id":"c64","s":"f","t":"Divorcés.","pg":31,"g":"Josette","f":"SOLDINI"},
+{"id":"c65","s":"f","pg":31,"g":"Josette","f":"CARREAU"},
+{"id":"III.D.3.g.2.a","s":"f","n":["1972",""],"pg":31,"par":["III.D.3.g.2","c65"],"g":"Karine","f":"PASSAGNE"},
+{"id":"III.D.3.h","s":"m","t":"« Oncle Jean ».","q":"L'auteur hésite sur sa place dans la fratrie ; date de naissance inconnue.","w":1,"pg":32,"par":["III.D.3","c58"],"g":"Jean","f":"PASSAGNE"},
+{"id":"III.D.3.i","s":"m","n":["16.08.1901","Pondichéry"],"d":["19.06.1992","Nice"],"pg":32,"par":["III.D.3","c58"],"g":"René Marie Hyacinthe Benjamin","f":"PASSAGNE"},
+{"id":"c66","s":"f","n":["18.10.1901","Pondichéry"],"d":["28.02.1983","Nice"],"p":"Salvador DE SOUZA|Camilia Marie Joséphine Alexine Lucinda RIBEIRO","t":"Sa mère est arrière-petite-fille de Charles Jason.","pg":32,"g":"Marie","f":"DE SOUZA"},
+{"id":"III.D.3.i.1","s":"f","n":["1925","Saïgon"],"pg":32,"par":["III.D.3.i","c66"],"g":"Colette Marie Joséphine Fernande","us":"Colette","f":"PASSAGNE","src":"Renseignements d'état civil fournis par la famille"},
+{"id":"c67","s":"m","pg":32,"g":"Marie Louis Victor","us":"Victor","f":"LANNES","src":"Renseignements d'état civil fournis par la famille"},
+{"id":"III.D.3.i.1.a","s":"f","n":["1951","Phnom Penh (Cambodge)"],"pg":32,"par":["III.D.3.i.1","c67"],"g":"Marie Bénédicte Aliette","us":"Aliette","f":"LANNES","src":"Renseignements d'état civil fournis par la famille"},
+{"id":"c68","s":"m","n":["1950","Landau (R.F.A.)"],"p":"Michel Louis LAVEUVE|Marianne JACOBS","pg":32,"g":"Marc Roger","us":"Marc","f":"LAVEUVE","src":"Renseignements d'état civil fournis par la famille"},
+{"id":"III.D.3.i.1.a.1","s":"f","n":["1989","Mantes-la-Jolie (Yvelines)"],"par":["III.D.3.i.1.a","c68"],"g":"Marilyne Elodie","us":"Marilyne","f":"LAVEUVE","src":"Renseignements d'état civil fournis par la famille"},
+{"id":"III.D.3.i.1.a.2","s":"m","n":["1993","Mantes-la-Jolie (Yvelines)"],"par":["III.D.3.i.1.a","c68"],"g":"Regis Quentin","us":"Regis","f":"LAVEUVE","src":"Renseignements d'état civil fournis par la famille"},
+{"id":"III.D.3.i.1.b","s":"m","t":"Marié, nom de l'épouse non indiqué.","pg":32,"par":["III.D.3.i.1","c67"],"g":"Patrice","f":"LANNES"},
+{"id":"III.D.3.i.1.c","s":"f","t":"Mariée, nom de l'époux non indiqué.","pg":32,"par":["III.D.3.i.1","c67"],"g":"Estelle","f":"LANNES"},
+{"id":"III.D.3.i.1.d","s":"f","t":"Mariée, nom de l'époux non indiqué.","pg":32,"par":["III.D.3.i.1","c67"],"g":"Renée","f":"LANNES"},
+{"id":"III.D.3.i.1.e","s":"f","t":"Mariée, nom de l'époux non indiqué.","pg":33,"par":["III.D.3.i.1","c67"],"g":"Brigitte","f":"LANNES"},
+{"id":"III.D.3.i.2","s":"m","d":["à quelques mois",""],"t":"Enterré au Cap St. Jacques, en Cochinchine (page tapée à la machine).","pg":33,"par":["III.D.3.i","c66"],"g":"Noël","f":"PASSAGNE"},
+{"id":"III.D.3.i.3","s":"m","n":["1931",""],"t":"Prénom usuel : Roland, selon la page tapée à la machine.","pg":33,"par":["III.D.3.i","c66"],"g":"Georges Albert Marie Roland","f":"PASSAGNE"},
+{"id":"c69","s":"f","n":["1936","Hauteville-sur-Mer (50)"],"p":"Jean BILLARD|Marie BELLOIR","pg":33,"g":"Monique","f":"BILLARD"},
+{"id":"III.D.3.i.3.a","s":"f","n":["1962","Pontorson"],"pg":33,"par":["III.D.3.i.3","c69"],"g":"Valérie","f":"PASSAGNE"},
+{"id":"c70","s":"m","t":"Écrit « Harand-Busson » sur la page tapée à la machine.","pg":33,"g":"Patrick","f":"HARAND"},
+{"id":"III.D.3.i.3.a.1","s":"m","n":["1989","Blois (41)"],"pg":33,"par":["III.D.3.i.3.a","c70"],"g":"Adrien","f":"HARAND"},
+{"id":"III.D.3.i.3.a.2","s":"m","n":["1994","Rennes (35)"],"pg":33,"par":["III.D.3.i.3.a","c70"],"g":"Antoine","f":"HARAND"},
+{"id":"III.D.3.i.3.b","s":"f","n":["1963","Saint-Lô"],"pg":33,"par":["III.D.3.i.3","c69"],"g":"Marie-Noëlle","f":"PASSAGNE"},
+{"id":"c71","s":"m","n":["1944","Halsfeld (Allemagne)"],"pg":33,"g":"Klaus","f":"ZOLL"},
+{"id":"III.D.3.i.3.b.1","s":"f","n":["2001","Rennes"],"pg":33,"par":["III.D.3.i.3.b","c71"],"g":"Victoria","f":"ZOLL"},
+{"id":"III.D.3.i.3.b.2","s":"m","n":["2003",""],"pg":33,"par":["III.D.3.i.3.b","c71"],"g":"Nicolas","f":"ZOLL"},
+{"id":"III.D.3.i.3.c","s":"m","n":["1970","Saint-Lô"],"t":"Célibataire au moment du dossier.","pg":33,"par":["III.D.3.i.3","c69"],"g":"Christophe","f":"PASSAGNE"},
+{"id":"III.D.3.i.4","s":"f","n":["1934","Phnom Penh"],"pg":34,"par":["III.D.3.i","c66"],"g":"Jacqueline","f":"PASSAGNE"},
+{"id":"c72","s":"m","n":["1934","Champagnole (39)"],"pg":34,"g":"Claude","f":"LHOSTE"},
+{"id":"III.D.3.i.4.a","s":"f","n":["1960","Nice"],"pg":34,"par":["III.D.3.i.4","c72"],"g":"Geneviève","f":"LHOSTE"},
+{"id":"c73","s":"m","n":["1960","Nice"],"p":"Julien MASCARELLI|Rose PUONS","pg":34,"g":"Bernard","f":"MASCARELLI"},
+{"id":"III.D.3.i.4.a.1","s":"f","n":["1988","Bastia"],"pg":34,"par":["III.D.3.i.4.a","c73"],"g":"Céline","f":"MASCARELLI"},
+{"id":"III.D.3.i.4.a.2","s":"m","n":["1992","Nice"],"pg":34,"par":["III.D.3.i.4.a","c73"],"g":"Jérôme","f":"MASCARELLI"},
+{"id":"III.D.3.i.4.b","s":"f","n":["1962","Nice"],"pg":34,"par":["III.D.3.i.4","c72"],"g":"Christine","f":"LHOSTE"},
+{"id":"c74","s":"m","n":["1958","Marseille"],"p":"Etienne GARCIN|Jacqueline LAMBERT","pg":34,"g":"Jean Marc","f":"GARCIN"},
+{"id":"III.D.3.i.4.b.1","s":"f","n":["1987","Paris 12e"],"pg":34,"par":["III.D.3.i.4.b","c74"],"g":"Anaïs","f":"GARCIN"},
+{"id":"III.D.3.i.4.b.2","s":"m","n":["1992","Paris 12e"],"pg":34,"par":["III.D.3.i.4.b","c74"],"g":"Johann","f":"GARCIN"},
+{"id":"III.D.3.i.4.c","s":"m","n":["1964","Nice"],"pg":34,"par":["III.D.3.i.4","c72"],"g":"Didier","f":"LHOSTE"},
+{"id":"c75","s":"f","n":["1968","Crozon (29)"],"p":"Bernard CAMUS|Liliane SCHELTIENNE","pg":34,"g":"Gaëlle","f":"CAMUS"},
+{"id":"III.D.3.i.4.c.1","s":"m","n":["1995","Toulon"],"pg":34,"par":["III.D.3.i.4.c","c75"],"g":"Jean","f":"LHOSTE"},
+{"id":"III.D.3.i.4.c.2","s":"f","n":["1996","Larmor-Plage (56)"],"pg":34,"par":["III.D.3.i.4.c","c75"],"g":"Adèle","f":"LHOSTE"},
+{"id":"III.D.3.i.4.c.3","s":"f","n":["1999","La Seyne-sur-Mer (83)"],"pg":34,"par":["III.D.3.i.4.c","c75"],"g":"Laure Elise","f":"LHOSTE"},
+{"id":"III.E","s":"f","n":["26.01.1828","Pondichéry, Q.N., rue Berry"],"d":["23.10.1895","Pondichéry"],"pg":35,"par":["III","c40"],"g":"Françoise","f":"PASSAGNE"},
+{"id":"c76","s":"m","n":["22.07.1828","Pondichéry"],"d":["04.03.1878","Pondichéry, Q.N., rue de Chartres"],"p":"Pierre BURGUEZ|Emilie Thérèse Clément « Mélanie » DESJARDIN","t":"Frère d'Azémia Burguez.","q":"Dit âgé de 55 ans à son décès, soit une naissance vers 1822-23.","pg":35,"g":"Pierre Victor","f":"BURGUEZ"},
+{"id":"III.E.1","s":"m","n":["31.01.1851","Pondichéry, Q.N., rue de Chartres"],"d":["07.03.1880","Pondichéry, Q.N., rue de Chartres"],"t":"Célibataire.","pg":35,"par":["III.E","c76"],"g":"Charles Volcy","f":"BURGUEZ"},
+{"id":"III.E.2","s":"m","n":["20.08.1854","Pondichéry, Q.N., rue de St. Louis"],"d":["04.08.1878","Pondichéry, Q.N., rue de Chartres"],"t":"Célibataire.","q":"Dit âgé de 43 ans à son décès, alors qu'il en aurait eu 23 : une date est à vérifier.","pg":35,"par":["III.E","c76"],"g":"François Bernard","f":"BURGUEZ"},
+{"id":"III.F","s":"f","n":["20.03.1830","Pondichéry"],"d":["02.11.1863","Pondichéry, Q.N., rue Desbassayns de Richemont"],"a":"Q.N., rue de Chartres","t":"Décès déclaré par son frère Benjamin et Napoléon Emile Daviot.","pg":35,"par":["III","c40"],"g":"Joséphine","f":"PASSAGNE"},
+{"id":"c77","s":"m","n":["10.11.1825","Pondichéry"],"d":["12.03.1868","Pondichéry, Q.N., rue Dupuy"],"j":"Écrivain, teneur de livres à la maison de commerce Pagel","a":"Q.N., rue de Kenicolom","p":"Louis DUCHAMP|Marie Ange AFFONCO","pg":35,"g":"Charles Edouard","f":"DUCHAMP"},
+{"id":"III.F.1","s":"m","n":["28.06.1852","Pondichéry"],"d":["27.08.1854","Pondichéry"],"t":"Décédé à 2 ans.","pg":35,"par":["III.F","c77"],"g":"Edouard Paul Louis","f":"DUCHAMP"},
+{"id":"III.F.2","s":"f","n":["28.01.1854","Pondichéry, Q.N., rue de Kenicolom"],"w":1,"pg":35,"par":["III.F","c77"],"g":"Marie Ange","f":"DUCHAMP"},
+{"id":"III.F.3","s":"f","n":["22.08.1855","Pondichéry"],"d":["17.04.1879","Pondichéry"],"a":"Q.N., rue Dupuy","pg":35,"par":["III.F","c77"],"g":"Anne Aloïsia","f":"DUCHAMP"},
+{"id":"c78","s":"m","n":["02.06.1850","Pondichéry"],"d":["?",""],"j":"Écrivain à la Direction des Contributions Indirectes à Saïgon","p":"Jean COMPERE|Marie Françoise Eugénie FILATRIAU","t":"Sans descendance identifiée.","pg":36,"g":"Philomène Guillaume Magloire Edgard","f":"COMPERE"},
+{"id":"III.F.4","s":"f","n":["18.10.1856","Pondichéry"],"d":["18.10.1856","Pondichéry"],"pg":36,"par":["III.F","c77"],"g":"Fillette mort-née","f":"DUCHAMP"},
+{"id":"III.F.5","s":"f","n":["06.05.1860","Pondichéry, Q.N., n° 4, rue Dupuy"],"w":1,"pg":36,"par":["III.F","c77"],"g":"Anne Marie Camillia Eudora","f":"DUCHAMP"},
+{"id":"III.G","s":"m","n":["06.05.1833","Pondichéry, Q.N., rue de Chartres"],"d":["29.01.1896","Pondichéry, Q.N., rue Lally Tollendal"],"j":"Commis négociant","a":"Q.N., rue de Chartres","t":"Décédé à 62 ans.","pg":36,"par":["III","c40"],"g":"Jean Louis","f":"PASSAGNE"},
+{"id":"c79","s":"f","n":["15.03.1844","Cuddalore"],"d":["?",""],"a":"Q.N., rue de Chartres","p":"Joseph DIMONTY|Marie MARIAMALLE","t":"Leurs 6 enfants, nés avant le mariage, sont reconnus le 09.06.1892. Décédée après son époux.","pg":36,"g":"Laïza","f":"DIMONTY (ou DEMONTY)"},
+{"id":"III.G.1","s":"f","n":["24.07.1859","Pondichéry"],"w":1,"pg":36,"par":["III.G","c79"],"g":"Antoinette","f":"PASSAGNE"},
+{"id":"III.G.2","s":"m","n":["14.01.1861","Pondichéry"],"w":1,"pg":36,"par":["III.G","c79"],"g":"Charles","f":"PASSAGNE"},
+{"id":"III.G.3","s":"f","n":["28.12.1864","Pondichéry"],"d":["?",""],"a":"Q.S., rue des Français","pg":36,"par":["III.G","c79"],"g":"Marie Henriette","f":"PASSAGNE"},
+{"id":"CDAV","s":"m","n":["17.10.1859","Pondichéry"],"d":["?",""],"j":"Sacristain à la paroisse N.D. des Anges","a":"Q.O., rue des Bons Enfants","p":"|Thérèse DAVID","t":"Veuf de Françoise (II) Romadier(e), décédée le 22.01.1891.","pg":36,"g":"Charles","f":"DAVID"},
+{"id":"III.G.3.a","s":"f","n":["04.04.1893","Pondichéry"],"d":["17.04.1893","Pondichéry"],"pg":37,"par":["III.G.3","CDAV"],"g":"Isidoria Joséphine Françoise Charlotte Gertrude","f":"DAVID"},
+{"id":"III.G.3.b","s":"f","n":["14.10.1894","Pondichéry, Q.O., rue des Bons Enfants"],"d":["11.07.1895","Pondichéry"],"pg":37,"par":["III.G.3","CDAV"],"g":"Thérèse Caliste Joséphine","f":"DAVID"},
+{"id":"III.G.3.c","s":"m","n":["30.01.1896","Pondichéry, Q.O., rue St. Antoine"],"d":["?",""],"pg":37,"par":["III.G.3","CDAV"],"g":"Jean Marie François","f":"DAVID"},
+{"id":"c81","s":"f","n":["15.07.1895","Pondichéry"],"d":["13.07.1970","Paris 15e"],"p":"François Etienne PAULY dit PHAROT|Marie Théodore BAPTISTE","t":"Cousins au 6e degré.","pg":37,"g":"Marie Joséphine Henriette","f":"PAULY dit PHAROT"},
+{"id":"III.G.4","s":"f","n":["12.12.1869","Pondichéry"],"d":["10.04.1932",""],"t":"Tombe 2.","pg":37,"par":["III.G","c79"],"g":"Joséphine Albana","f":"PASSAGNE"},
+{"id":"c82","s":"m","n":["27.12.1871","Pondichéry, Q.N., rue de Bussy"],"d":["07.07.1907",""],"p":"Eugène Philorome DE SOUZA|Marie Jeanne Philomène FERAY","t":"Tombe 2.","pg":37,"g":"Marie François Lucien Anthime","f":"DE SOUZA"},
+{"id":"III.G.4.a","s":"m","n":["27.04.1904","Pondichéry"],"d":["13.10.1955","Pondichéry"],"pg":37,"par":["III.G.4","c82"],"g":"Maurice","f":"DE SOUZA"},
+{"id":"III.G.5","s":"m","n":["05.05.1873","Pondichéry"],"d":["?",""],"pg":37,"par":["III.G","c79"],"g":"Arthur Jean Louis Fernand","f":"PASSAGNE"},
+{"id":"c83","s":"f","n":["15.11.1882","Pondichéry, Q.N., rue St. Martin"],"p":"=CDAV|Françoise ROMADIER","t":"Fille du premier mariage de Charles David : elle devient ainsi la belle-sœur de sa belle-mère.","pg":37,"g":"Marie Joséphine Françoise Caroline Eugénie","f":"DAVID"},
+{"id":"III.G.5.a","s":"m","n":["05.09.1908","Pondichéry"],"d":["25.05.1955","Mauritanie"],"pg":37,"par":["III.G.5","c83"],"g":"Marie Louis","f":"PASSAGNE"},
+{"id":"c84","s":"f","n":["14.04.1915","Saïgon"],"d":["22.02.1992","Toulon"],"p":"Grégoire François Norbert THEODORE|Claudia RIBEIRO","pg":37,"g":"Raymonde","f":"THEODORE"},
+{"id":"III.G.5.a.1","s":"m","n":["22.07.1934","Saïgon"],"d":["07.01.1998","Toulon"],"t":"Surnommé « Jeanmille » sur la page tapée à la machine.","pg":37,"par":["III.G.5.a","c84"],"g":"Jean Camille","f":"PASSAGNE"},
+{"id":"c85","s":"f","n":["1936","Fontenay-aux-Roses"],"p":"Jean François Eloi GONICHE|Marie Louise FIGEAC","pg":38,"g":"Solange","f":"GONICHE"},
+{"id":"III.G.5.a.1.a","s":"m","n":["1963","Fontenay-aux-Roses"],"pg":38,"par":["III.G.5.a.1","c85"],"g":"Jean Michel","f":"PASSAGNE"},
+{"id":"c86","s":"f","n":["1967","Paris"],"p":"Claude PETIT|Marguerite Marie MOTTON","pg":38,"g":"Laurence","f":"PETIT"},
+{"id":"III.G.5.a.1.a.1","s":"m","n":["1995",""],"pg":38,"par":["III.G.5.a.1.a","c86"],"g":"Axel","f":"PASSAGNE"},
+{"id":"III.G.5.a.1.a.2","s":"f","n":["1997",""],"pg":38,"par":["III.G.5.a.1.a","c86"],"g":"Laetitia","f":"PASSAGNE"},
+{"id":"III.G.5.a.1.b","s":"f","n":["1965","Fontenay-aux-Roses"],"pg":38,"par":["III.G.5.a.1","c85"],"g":"Patricia","f":"PASSAGNE"},
+{"id":"c87","s":"m","n":["1959","Paris 10e"],"p":"Georges DIEUDONNE|Mauricette BRAYER","pg":38,"g":"Philippe","f":"DIEUDONNE"},
+{"id":"III.G.5.a.1.b.1","s":"m","n":["1993","Paris 13e"],"pg":38,"par":["III.G.5.a.1.b","c87"],"g":"Achille","f":"DIEUDONNE"},
+{"id":"III.G.5.a.1.b.2","s":"m","n":["1996","Fontenay-aux-Roses"],"pg":38,"par":["III.G.5.a.1.b","c87"],"g":"Ferdinand","f":"DIEUDONNE"},
+{"id":"III.G.5.a.2","s":"f","n":["1936","Neuilly-sur-Seine"],"pg":38,"par":["III.G.5.a","c84"],"g":"Gisèle","f":"PASSAGNE"},
+{"id":"c88","s":"m","n":["17.06.1928","Goulles (19)"],"d":["31.01.1995","Toulouse, Hôpital Pasteur"],"p":"Joseph BARRE|Justine LACOMBE","pg":38,"g":"André","f":"BARRE"},
+{"id":"III.G.5.a.2.a","s":"m","n":["1970",""],"t":"Célibataire en 2001.","pg":38,"par":["III.G.5.a.2","c88"],"g":"Fils (prénom inconnu)","f":"BARRE"},
+{"id":"III.G.5.a.3","s":"f","n":["1941","Diourbel"],"q":"Le dossier écrit « né » (au masculin) mais la marie à Gilles Laurencot. Il situe aussi Diourbel en Mauritanie : la ville est au Sénégal.","pg":38,"par":["III.G.5.a","c84"],"g":"Claude","f":"PASSAGNE"},
+{"id":"c89","s":"m","n":["1937","Paris 12e"],"p":"Eugène LAURENCOT|Tatiana","pg":39,"g":"Gilles","f":"LAURENCOT"},
+{"id":"III.G.5.a.3.a","s":"m","n":["1962","Dakar"],"t":"Marié, 2 filles nées vers 1996-97 et 1998-99 (non nommées).","pg":39,"par":["III.G.5.a.3","c89"],"g":"Marc","f":"LAURENCOT"},
+{"id":"III.G.5.a.3.b","s":"m","n":["1963","Port-Etienne (Mauritanie)"],"t":"Marié, nom de l'épouse non indiqué.","pg":39,"par":["III.G.5.a.3","c89"],"g":"Patrick","f":"LAURENCOT"},
+{"id":"III.G.5.a.3.b.1","s":"f","n":["vers 1989-90",""],"pg":39,"par":["III.G.5.a.3.b",null],"g":"Marie","f":"LAURENCOT"},
+{"id":"III.G.6","s":"m","n":["06.02.1876","Pondichéry"],"w":1,"pg":39,"par":["III.G","c79"],"g":"François Marie Eugène","f":"PASSAGNE"},
+{"id":"c90","s":"f","n":["vers 1845-46",""],"d":["?",""],"pg":39,"g":"Antoinette (nom inconnu)"},
+{"id":"III.G.7","s":"m","n":["04.01.1884","Pondichéry, Q.N., rue de Chartres"],"d":["09.02.1884","Pondichéry"],"t":"Né hors mariage, reconnu par son père.","pg":39,"par":["III.G","c90"],"g":"Emmanuel","f":"PASSAGNE"},
+{"id":"III.H","s":"m","n":["05.06.1835","Pondichéry, Q.N., rue de Chartres"],"d":["06.08.1874","Pondichéry, Q.N., rue de Chartres"],"j":"Commis préposé à l'embarquement des marchandises, agent à la Direction du Port","a":"Q.N., rue de Chartres","pg":39,"par":["III","c40"],"g":"Benjamin","f":"PASSAGNE"},
+{"id":"c91","s":"f","n":["06.07.1847","Pondichéry"],"d":["?",""],"a":"Q.O., rue des Missions Etrangères","p":"Gustave Sylvain BIGNON|Azémia BURGUEZ","t":"Nièce de Pierre Victor Burguez. Sans descendance identifiée.","q":"Le dossier écrit « 06.07.18847 » : lu 1847.","pg":39,"g":"Thérèse Philomène","f":"BIGNON"},
+{"id":"III.I","s":"f","n":["18.05.1837","Pondichéry, Q.N., rue de Chartres"],"d":["15.11.1885","Pondichéry"],"t":"Célibataire, décédée à 48 ans. Tombe 62.","pg":40,"par":["III","c40"],"g":"Marie Nancy","f":"PASSAGNE"},
+{"id":"III.J","s":"m","n":["10.11.1839","Pondichéry, Q.N., rue de Chartres"],"d":["19.01.1879","Pondichéry"],"t":"Célibataire.","pg":40,"par":["III","c40"],"g":"Martin","f":"PASSAGNE"},
+{"id":"S2","s":"f","n":["avant 1761-62",""],"d":["avant le 22.07.1827",""],"q":"Sœur de Simon selon l'auteur, sans acte d'état civil à l'appui.","pg":40,"sib":"I0","g":"Elisabeth (II)","f":"PASSAGNE"},
+{"id":"c92","s":"m","n":["avant 1756-57",""],"d":["avant le 22.07.1827",""],"pg":40,"g":"Jean Baptiste","f":"CORREA"},
+{"id":"S2.1","s":"f","n":["vers 1777-78","Pondichéry"],"d":["22.07.1827","Pondichéry, rue du Maître Maçon"],"t":"Célibataire, décédée à 49 ans. Décès déclaré par Emmanuel Ribeiro et Baptiste Pavy.","pg":40,"par":["S2","c92"],"g":"Elisabeth","f":"CORREA"},
+{"id":"S3","s":"m","n":["vers 1769-70",""],"d":["04.01.1834","Pondichéry, Q.N., rue de Chartres"],"j":"Chantre de la paroisse N.D. des Anges","t":"Frère de Simon : il meurt à 64 ans chez son neveu Charles Simon.","pg":40,"sib":"I0","g":"François","f":"PASSAGNE"},
+{"id":"c93","s":"f","d":["?",""],"t":"Décédée après son époux. Aucune descendance identifiée.","pg":40,"g":"Jeanne","f":"LAVERY"},
+{"id":"E1","s":"f","n":["au plus tard en 1687",""],"d":["?",""],"t":"La plus ancienne trace du nom, sous sa forme portugaise.","pg":41,"g":"Antonia","f":"PASSANHA"},
+{"id":"c94","s":"m","n":["au plus tard en 1682",""],"d":["?",""],"pg":41,"g":"Abraham Bastian","f":"JANSON"},
+{"id":"E1.1","s":"f","n":["12.1713",""],"d":["17.08.1714","Pondichéry"],"t":"Décédée à 8 mois.","pg":41,"par":["E1","c94"],"g":"Douminga","f":"JANSON"},
+{"id":"E2","s":"m","n":["au plus tard en 1710",""],"d":["?",""],"pg":41,"g":"Louis","f":"PASSAGNE"},
+{"id":"c95","s":"f","n":["au plus tard en 1715",""],"d":["?",""],"pg":41,"g":"Marie","f":"VIOLLETTE"},
+{"id":"E2.1","s":"f","n":["au plus tard en 1731","Pondichéry"],"d":["?",""],"pg":41,"par":["E2","c95"],"g":"Elisabeth (I)","f":"PASSAGNE"},
+{"id":"c96","s":"m","n":["au plus tard en 1726","Paris, paroisse St. Médard"],"d":["?",""],"p":"Nicolas (I) ROUSSEAU|Marie GUERNIER","pg":41,"g":"Nicolas (II)","f":"ROUSSEAU"},
+{"id":"E3","s":"f","n":["vers 1728-29","Pondichéry"],"d":["18.04.1785","Pondichéry"],"t":"Décédée à 56 ans.","q":"Peut-être la même personne qu'Elisabeth (I), fille de Louis.","pg":41,"g":"Elisabeth","f":"PASSAGNE"},
+{"id":"c97","s":"m","n":["avant 1735",""],"d":["?",""],"pg":41,"g":"Etienne","f":"GUERIN"},
+{"id":"E4","s":"f","n":["au plus tard en 1736",""],"d":["?",""],"t":"L'auteur la rapproche d'Elisabeth en raison de son âge.","pg":41,"g":"Denise","f":"PASSAGNE"},
+{"id":"c98","s":"m","n":["au plus tard en 1731",""],"d":["?",""],"pg":42,"g":"Fabien dit","f":"POITEVIN"},
+{"id":"E5","s":"m","n":["avant 1756-57","Pondichéry"],"d":["avant 1818",""],"j":"Ferblantier","q":"Pourrait être un frère de Simon et de François, d'après sa date de naissance présumée.","pg":42,"g":"Manuel","f":"PASSAGNE"},
+{"id":"c99","s":"f","n":["vers 1756-57","Yanaon"],"d":["15.11.1825","Pondichéry, Q.O., rue de l'Ancien Hôpital"],"t":"Aussi épouse de Jean Baptiste Renaux (ou Renaud), concierge de la Cour Royale, décédé le 27.04.1833.","q":"Nommée Gomes ou Decruz selon les actes.","pg":42,"g":"Anne","f":"GOMES (ou DECRUZ)"},
+{"id":"E5.1","s":"f","n":["21.06.1788","Pondichéry"],"d":["03.06.1832","Pondichéry, Q.O., rue des Bergers"],"t":"Décédée à 44 ans. Décès déclaré par Pierre Jason fils.","pg":42,"par":["E5","c99"],"g":"Jeanne Marceline","f":"PASSAGNE"},
+{"id":"JPAV","s":"m","n":["30.11.1791","Pondichéry"],"d":["05.06.1843","Pondichéry, Q.O., rue des Bergers"],"j":"Naturaliste","p":"Charles Marie (I) PAVIE|Anne Manuel RODRIGUEZ FEO","t":"Veuf, il reconnaît 2 enfants naturels dont la mère n'est jamais indiquée.","pg":42,"g":"Joseph Nestor","f":"PAVIE"},
+{"id":"JPAV.1","s":"m","n":["03.01.1837","Pondichéry, Q.O., rue des Bouchers"],"d":["?",""],"j":"Commis à la maison de commerce Deschambeaux, premier chantre organiste à N.D. des Anges, commis des Messageries Impériales (1866)","a":"Q.O., rue des Bons Enfants","pg":43,"par":["JPAV",null],"g":"Jean Thomas","f":"PAVY"},
+{"id":"c101","s":"f","n":["18.03.1839","Pondichéry"],"d":["?",""],"t":"De parents inconnus. Demeurait chez les Sœurs de St. Joseph de Cluny.","pg":43,"g":"Marie Hortense","f":"BEAUDIS"},
+{"id":"JPAV.1.a","s":"m","n":["27.06.1861","Pondichéry, Q.O., n° 9, rue des Bons Enfants"],"d":["27.06.1861","Pondichéry"],"pg":43,"par":["JPAV.1","c101"],"g":"Garçon mort-né","f":"PAVY"},
+{"id":"JPAV.1.b","s":"f","n":["23.09.1862","Pondichéry, Q.O., n° 4, rue St. Antoine"],"w":1,"pg":43,"par":["JPAV.1","c101"],"g":"Marie Constance Léoncine","f":"PAVY"},
+{"id":"JPAV.1.c","s":"m","n":["07.04.1866","Pondichéry, Q.O., n° 4, rue St. Antoine"],"w":1,"pg":43,"par":["JPAV.1","c101"],"g":"Casimir Thomas","f":"PAVY"},
+{"id":"JPAV.2","s":"m","n":["11.09.1839","Pondichéry, Q.O., rue Abrahammadeliar"],"w":1,"pg":43,"par":["JPAV",null],"g":"Charles Marie (II)","f":"PAVY"},
+{"id":"E6","s":"f","d":["17.11.1829","Karikal"],"q":"Acte non trouvé ; l'auteur doute de sa place dans la famille.","pg":43,"g":"Douminga","f":"PASSAGNE"},
+{"id":"E7","s":"f","n":["au plus tard en 1791",""],"d":["05.10.1825","Pondichéry"],"q":"D'après sa date de naissance estimée, elle pourrait descendre de Simon Passagne. Page 48, l'auteur la dit « veuve » en 1822, alors que son mari est noté décédé en 1829.","pg":43,"g":"Louise (I)","f":"PASSAGNE"},
+{"id":"c102","s":"m","n":["05.08.1773 (baptême)","Pondichéry"],"d":["29.09.1829","Pondichéry"],"p":"Jacques FAYFE|","pg":44,"g":"Dieudonné","f":"FAYFE"},
+{"id":"E7.I","s":"f","n":["08.09.1807","Pondichéry"],"d":["17.11.1856","Pondichéry"],"t":"Décédée à 49 ans.","pg":44,"par":["E7","c102"],"g":"Catherine (II)","f":"FAYFE"},
+{"id":"c103","s":"m","n":["30.11.1777","Pondichéry"],"d":["01.09.1854","Pondichéry"],"j":"Surveillant des Ateliers publics","p":"Manuel (I) DECOSTA|Angélique DECRUZ","t":"Veuf de Brigitte De Souza.","q":"Né le 30.11.1770 selon son acte de décès.","pg":44,"g":"Emmanuel André","f":"DECOSTA"},
+{"id":"E7.I.A","s":"f","n":["15.07.1826","Bangalore"],"d":["25.03.1843","Pondichéry, Q.O., rue Papouville"],"a":"Q.O., rue du Petit Bazard","t":"Décédée à 17 ans.","pg":44,"par":["E7.I","c103"],"g":"Rose","f":"D'COSTA"},
+{"id":"AMAN","s":"m","n":["15.05.1820","Pondichéry"],"d":["?",""],"j":"Tisserand, puis maître d'hôtel","a":"Q.O., rue de Damas","p":"Jean MANASSE|Louise DENISE","t":"Aussi prénommé Auguste.","pg":44,"g":"Augustin","f":"MANASSE"},
+{"id":"E7.I.A.1","s":"f","n":["15.08.1842","Pondichéry, Q.O., rue de Papouville"],"w":1,"pg":44,"par":["E7.I.A","AMAN"],"g":"Justine","f":"MANASSE"},
+{"id":"c105","s":"f","a":"Dupuypeth","pg":44,"g":"Marie","f":"ALVES"},
+{"id":"AMAN.2","s":"m","n":["07.01.1850","Pondichéry"],"d":["26.11.1850","Pondichéry"],"pg":45,"par":["AMAN","c105"],"g":"Arthur Anne Marie","f":"ALVES"},
+{"id":"c106","s":"f","n":["06.01.1824","Pondichéry"],"d":["?",""],"a":"Q.S., rue des Français","p":"Manique ALVES|Anne","q":"Le dossier écrit « 06.01.18824 » : lu 1824.","pg":45,"g":"Marie Jeanne","f":"ALVES"},
+{"id":"AMAN.3","s":"m","n":["18.11.1855","Pondichéry, Q.S., rue des Français"],"d":["15.03.1857","Pondichéry"],"pg":45,"par":["AMAN","c106"],"g":"Grégoire","f":"MANASSE"},
+{"id":"E7.I.B","s":"m","n":["vers 1827-28",""],"d":["28.01.1850","Pondichéry"],"j":"Tourneur","t":"Célibataire, décédé à 22 ans.","pg":45,"par":["E7.I","c103"],"g":"Manuel (II)","f":"DECOSTA"},
+{"id":"E7.I.C","s":"f","n":["02.01.1832","Pondichéry"],"d":["12.08.1833","Pondichéry, Q.O., rue du Petit Bazard"],"pg":45,"par":["E7.I","c103"],"g":"Marie (II)","f":"DECOSTA"},
+{"id":"E7.I.D","s":"f","n":["13.08.1842","Pondichéry, Q.O., rue de Papouville"],"w":1,"pg":45,"par":["E7.I","c103"],"g":"Marie (III)","f":"DECOSTA"},
+{"id":"E7.II","s":"f","n":["avant 1815",""],"d":["?",""],"pg":45,"par":["E7","c102"],"g":"Marie (I)","f":"FAYFE"},
+{"id":"E7.II.1","s":"f","n":["08.05.1835","Pondichéry, Q.O., quai de la Ville Noire"],"t":"Née hors mariage.","w":1,"pg":45,"par":["E7.II",null],"g":"Rose","f":"FAYFE"},
+{"id":"E7.III","s":"m","n":["02.06.1815","Pondichéry"],"d":["02.02.1891","Pondichéry, Q.O., rue Montorsier"],"j":"Tisserand, employé aux filatures Buirette et Savana","a":"Q.O., rue Montorsier","pg":45,"par":["E7","c102"],"g":"Benjamin","f":"FAYFE"},
+{"id":"c107","s":"f","n":["15.05.1816","Pondichéry"],"d":["24.08.1878","Pondichéry, Q.O., Nouvelle rue de Villenour"],"a":"Q.O., rue St. Ange","p":"Joseph Antoine DEMELLO|Françoise DE ROSAIRE","t":"Décédée à 62 ans.","pg":45,"g":"Hélène","f":"DEMELLO"},
+{"id":"E7.III.A","s":"m","n":["16.09.1845","Pondichéry"],"d":["08.09.1869","Pondichéry, Q.O., rue de la Porte de Madras"],"j":"Commis","t":"Décédé à 24 ans (23 ans révolus).","pg":46,"par":["E7.III","c107"],"g":"Charles","f":"FAYFE"},
+{"id":"E7.III.B","s":"f","n":["17.06.1849","Pondichéry"],"d":["?",""],"a":"Q.O., Nouvelle rue de Villenour","pg":46,"par":["E7.III","c107"],"g":"Virginie","f":"FAÏFE"},
+{"id":"c108","s":"m","n":["04.09.1852","Karikal"],"d":["?",""],"j":"Soldat à la 1re Cie des Cipahis","a":"Q.O., rue des Missions Etrangères","p":"Laurent JUSTINIEN dit WALTER|Françoise JOSEPH","pg":46,"g":"Théodore Laurent","f":"JUSTINIEN dit WALTER"},
+{"id":"E7.III.B.1","s":"f","n":["10.1884","Mandjacoupam"],"d":["08.07.1885","Pondichéry, Q.O., rue du Petit Canal"],"pg":46,"par":["E7.III.B","c108"],"g":"Marie Laurence Joséphine","f":"JUSTINIEN"},
+{"id":"E7.III.C","s":"f","n":["avant 1854",""],"d":["?",""],"pg":46,"par":["E7.III","c107"],"g":"Francine","f":"FAÏFE"},
+{"id":"c109","s":"m","n":["avant 1849",""],"d":["?",""],"j":"Employé à la collecte à Mandjacoupam","pg":46,"g":"Lazare","f":"D'VAZ"},
+{"id":"E7.III.C.1","s":"f","n":["22.05.1870","Pondichéry"],"d":["18.12.1931",""],"a":"Q.S., rue des Capucins","t":"Tombe 188.","pg":46,"par":["E7.III.C","c109"],"g":"Elodie Claire","f":"D'VAZ"},
+{"id":"I.A.1.x5","s":"m","n":["26.02.1868","Pondichéry"],"d":["?",""],"j":"Forgeron","a":"Q.O., rue de la Cantine","pg":46,"par":["I.A.1","c3"],"g":"François Romain","f":"DECOSTA"},
+{"id":"I.A.4.x1","s":"m","n":["09.06.1847","Pondichéry"],"j":"Comptable du Parc colonial","a":"Q.O., rue des Missions Etrangères","t":"Témoin du mariage de son cousin François Romain Decosta en 1891.","pg":46,"par":["I.A.4","c5"],"g":"Eugène Dominique","f":"RENAUX"},
+{"id":"E7.III.C.1.a","s":"m","n":["14.03.1892","Pondichéry, Q.O., rue de la Cantine"],"d":["05.05.1892","Pondichéry"],"pg":47,"par":["E7.III.C.1","I.A.1.x5"],"g":"Louis Antoine","f":"DECOSTA"},
+{"id":"E7.III.C.1.b","s":"m","n":["12.04.1893","Pondichéry, Q.O., rue de la Cantine"],"w":1,"pg":47,"par":["E7.III.C.1","I.A.1.x5"],"g":"Léon Jules Tiburce","f":"DECOSTA"},
+{"id":"E7.III.C.1.c","s":"f","n":["03.06.1895","Pondichéry, Q.O., rue de la Cantine"],"w":1,"pg":47,"par":["E7.III.C.1","I.A.1.x5"],"g":"Clotilde Greziela Rose Marguerite","f":"DECOSTA"},
+{"id":"E7.III.D","s":"f","n":["21.02.1852","Pondichéry, Q.O., rue Montorsier"],"d":["?",""],"pg":47,"par":["E7.III","c107"],"g":"Angelina","f":"FAÏFE"},
+{"id":"c110","s":"m","n":["21.07.1857","Pondichéry, Q.O., n° 26, quai de la Ville Noire"],"d":["?",""],"j":"Compositeur à l'Imprimerie du Gouvernement","p":"Charles Edouard BENSERAD|Marie Louise Clémentine OLIVIER","t":"Frère d'Eugène Benserad.","pg":47,"g":"Léon Alcide Barthélémy","f":"BENSERAD"},
+{"id":"E7.III.D.1","s":"m","n":["21.02.1888","Pondichéry, Q.O., rue des Missions Etrangères"],"w":1,"pg":47,"par":["E7.III.D","c110"],"g":"Joseph Marius Eugène","f":"BENSERADE"},
+{"id":"E7.III.D.2","s":"f","n":["08.11.1889","Pondichéry"],"w":1,"pg":47,"par":["E7.III.D","c110"],"g":"Anne Marie Angelina","f":"BENSERADE"},
+{"id":"E7.III.D.3","s":"f","n":["08.12.1891","Pondichéry, Q.O., rue Montorsier"],"w":1,"pg":47,"par":["E7.III.D","c110"],"g":"Marie Rachel Joséphine","f":"BENSERADE"},
+{"id":"E7.III.E","s":"m","n":["08.12.1855","Pondichéry"],"d":["?",""],"j":"Employé à la filature Savanah","a":"Q.N., rue du Gouvernement","pg":47,"par":["E7.III","c107"],"g":"Théophile","f":"FAÏFE"},
+{"id":"c111","s":"f","n":["21.01.1875","Pondichéry"],"d":["?",""],"a":"Q.O., rue St. Antoine","p":"Alexandre OLIVIER|Hedwige SIMON","t":"Sans descendance identifiée.","pg":47,"g":"Rose Marie Angèle Clara Ida","f":"OLIVIER"},
+{"id":"E7.III.F","s":"m","n":["03.05.1858","Pondichéry, Q.O., n° 241, rue du Grand Bazard"],"d":["?",""],"j":"Garde-meubles à l'hôpital du Gouvernement","pg":47,"par":["E7.III","c107"],"g":"Nicolas","f":"FAÏFE"},
+{"id":"c112","s":"f","n":["25.02.1863","Pondichéry"],"d":["?",""],"p":"François FERAY|Marie Louise LEROUX","pg":48,"g":"Marie Anne Françoise","f":"FERAY"},
+{"id":"E7.III.F.1","s":"m","n":["12.06.1883","Pondichéry, Q.O., Nouvelle rue de Villenour"],"d":["08.03.1884","Pondichéry"],"t":"Décédé à l'âge de quelques mois.","pg":48,"par":["E7.III.F","c112"],"g":"Marie Lazare Charles Urbain","f":"FAÏFE"},
+{"id":"E7.III.F.2","s":"m","n":["02.07.1884","Pondichéry, Q.O., Nouvelle rue de Villenour"],"d":["02.07.1884","Pondichéry"],"pg":48,"par":["E7.III.F","c112"],"g":"Garçon mort-né","f":"FAÏFE"},
+{"id":"E7.III.F.3","s":"f","n":["27.09.1885","Pondichéry, Q.O., Nouvelle rue de Villenour"],"w":1,"pg":48,"par":["E7.III.F","c112"],"g":"Marie Rose Eugénie Armanda","f":"FAÏFE"},
+{"id":"E7.III.F.4","s":"m","n":["22.11.1887","Pondichéry, Q.O., Nouvelle rue de Villenour"],"w":1,"pg":48,"par":["E7.III.F","c112"],"g":"Marie Antoine Julien Nicolas","f":"FAÏFE"},
+{"id":"E7.III.F.5","s":"f","n":["10.03.1890","Pondichéry, Q.O., Nouvelle rue de Villenour"],"w":1,"pg":48,"par":["E7.III.F","c112"],"g":"Marie Antoinette Bernadette Hélène","f":"FAÏFE"},
+{"id":"E7.III.F.6","s":"f","n":["02.05.1892","Pondichéry, Q.O., rue St. Antoine"],"w":1,"pg":48,"par":["E7.III.F","c112"],"g":"Alice Anne Marie Hermance","f":"FAÏFE"},
+{"id":"E7.III.F.7","s":"m","n":["16.04.1894","Pondichéry, Q.N., rue du Gouvernement"],"w":1,"pg":48,"par":["E7.III.F","c112"],"g":"Marie Antoine Bernard Joseph","f":"FAÏFE"},
+{"id":"E7.III.F.8","s":"m","n":["22.08.1896","Pondichéry, Q.N., rue du Gouvernement"],"d":["25.06.1897","Pondichéry"],"t":"Décédé à 10 mois.","pg":48,"par":["E7.III.F","c112"],"g":"Marie Joseph Antoine Bernard Lazare","f":"FAÏFE"},
+{"id":"E7.IV","s":"m","n":["29.10.1822","Pondichéry"],"d":["?",""],"j":"Maître tisserand","a":"Coïmbatour, puis Q.O., rue de l'Ancien Hôpital","t":"Né hors mariage.","pg":48,"par":["E7",null],"g":"François","f":"FAÏFE"},
+{"id":"c113","s":"f","pg":48,"g":"Nelangassy (ou","f":"VELANGASSY)"},
+{"id":"E7.IV.A","s":"m","n":["vers 1851","Pondichéry"],"d":["?",""],"j":"Tisserand, marqueur (1894)","a":"rue Tipsaïb","pg":48,"par":["E7.IV","c113"],"g":"Eugène","f":"FAÏFE"},
+{"id":"c114","s":"f","n":["vers 1862-67",""],"d":["?",""],"a":"Mandjacoupam","p":"|Mariammalle","t":"Dite « de caste Valangamougattar ».","q":"Âge incertain : 20 ans à son mariage en 1887, mais 25 ans en 1888.","pg":48,"g":"Antoniammalle"},
+{"id":"E7.IV.A.1","s":"m","n":["1881","Pondichéry"],"d":["13.05.1888","Pondichéry, Q.O., rue Badersaïb"],"t":"Né avant le mariage, reconnu le 05.02.1887.","pg":48,"par":["E7.IV.A","c114"],"g":"Léon Nestor","f":"FAÏFE"},
+{"id":"E7.IV.A.2","s":"m","n":["26.04.1887","Pondichéry, Q.O., rue de l'Ancien Hôpital"],"w":1,"pg":49,"par":["E7.IV.A","c114"],"g":"Marius Bernard","f":"FAÏFE"},
+{"id":"E7.IV.A.3","s":"m","n":["21.08.1890","Pondichéry, Q.O., rue des Missions Etrangères"],"w":1,"pg":49,"par":["E7.IV.A","c114"],"g":"Joseph Marie","f":"FAÏFE"},
+{"id":"E7.IV.A.4","s":"m","n":["09.09.1893","Pondichéry, Q.S., rue Dumas"],"w":1,"pg":49,"par":["E7.IV.A","c114"],"g":"Henry Léon","f":"FAÏFE"},
+{"id":"E7.IV.A.5","s":"m","n":["16.05.1896","Pondichéry, Q.O., rue Badersaïb"],"d":["21.08.1897","Pondichéry, Q.O., rue des Missions Etrangères"],"pg":49,"par":["E7.IV.A","c114"],"g":"Marius Casimir","f":"FAÏFE"},
+{"id":"c115","s":"f","n":["1834","Pondichéry"],"d":["?",""],"a":"Q.O., rue de l'Ancien Hôpital","p":"Moution|Savariammalle","t":"2 enfants avant le mariage, 4 ensuite.","pg":49,"g":"Therezia","f":"MOUTION"},
+{"id":"E7.IV.B","s":"m","n":["05.09.1860","Pondichéry"],"d":["03.02.1874","Pondichéry, Q.O., rue de l'Ancien Hôpital"],"t":"Décédé à 13 ans.","pg":49,"par":["E7.IV","c115"],"g":"Albert","f":"FAÏFE"},
+{"id":"E7.IV.C","s":"f","n":["04.08.1862","Pondichéry"],"d":["?",""],"a":"Q.O., rue du Bailly de Suffren","pg":49,"par":["E7.IV","c115"],"g":"Louise (II)","f":"FAÏFE"},
+{"id":"c116","s":"m","n":["12.03.1850","Pondichéry"],"d":["05.11.1886","Pondichéry"],"j":"Employé à la filature Savanah","p":"Auguste JOSEPH|Thérèse SIMON","t":"Décédé à 36 ans.","pg":49,"g":"Jean Evariste","f":"JOSEPH"},
+{"id":"E7.IV.C.1","s":"m","n":["08.08.1883","Pondichéry, Q.O., rue du Bailly de Suffren"],"w":1,"pg":49,"par":["E7.IV.C","c116"],"g":"Marius Bernard","f":"JOSEPH"},
+{"id":"c117","s":"m","n":["18.05.1848","Pondichéry, Q.S., rue du Pavillon"],"d":["05.08.1920",""],"j":"Typographe","a":"Q.S., quai de la Ville Blanche","p":"Hyppolite DAVIOT|Colombe Joséphine DAVIOT","t":"Sans descendance identifiée.","pg":50,"g":"Marie Antoine Hippolythe Rosimond (II)","f":"DAVIOT"},
+{"id":"E7.IV.D","s":"f","n":["21.11.1873","Pondichéry, Q.O., rue de l'Ancien Hôpital"],"d":["04.07.1874","Pondichéry"],"t":"Décédée à 7 mois.","pg":50,"par":["E7.IV","c115"],"g":"Antoinette","f":"FAÏFE"},
+{"id":"E7.IV.E","s":"m","n":["24.12.1875","Pondichéry, Q.O., rue de l'Ancien Hôpital"],"d":["17.07.1908",""],"j":"Tisserand","t":"Tombe 110.","pg":50,"par":["E7.IV","c115"],"g":"Noël François Etienne Lazare","f":"FAÏFE"},
+{"id":"c118","s":"f","n":["vers 1875-76",""],"q":"L'auteur se demande si elle n'est pas la même personne que Marie Léontine Eulalie Pereira.","pg":50,"g":"Marie Rose","f":"PEREIRA"},
+{"id":"E7.IV.E.1","s":"m","n":["07.09.1896","Pondichéry, Q.O., rue du Bailly de Suffren"],"d":["09.09.1964",""],"j":"Maréchal des Logis d'Artillerie","t":"Tombe 110. Le dossier ne donne que ses prénoms.","pg":50,"par":["E7.IV.E","c118"],"g":"Rosimon Marius","f":"FAÏFE"},
+{"id":"c119","s":"f","n":["11.04.1876","Pondichéry, Q.S., quai de la Ville Blanche"],"d":["06.11.1945",""],"p":"Lazare PEREIRA|Georgina LOUKA","t":"Tombe 110.","pg":50,"g":"Marie Léontine Eulalie","f":"PEREIRA"},
+{"id":"E7.IV.F","s":"f","n":["23.06.1878","Pondichéry, Q.O., rue du Bailly de Suffren"],"d":["?",""],"pg":51,"par":["E7.IV","c115"],"g":"Angèle Claudine","f":"FAÏFE"},
+{"id":"c120","s":"m","n":["vers 1872-73","Bangalore"],"d":["?",""],"j":"Employé du Chemin de Fer","q":"Le dossier écrit « épouse le 10.09.1998 » : lu 1898.","pg":51,"g":"François Alexandre","f":"XAVIER"},
+{"id":"E7.IV.G","s":"f","n":["17.02.1882","Pondichéry, Q.O., rue de l'Ancien Hôpital"],"w":1,"pg":51,"par":["E7.IV","c115"],"g":"Marianne Flora","f":"FAÏFE"},
+{"id":"E8","s":"m","n":["1910",""],"d":["vers 2000-01","Pondichéry"],"q":"L'auteur n'a pas pu le situer dans la famille. Il ne connaissait pas son père.","pg":51,"g":"Urbain","f":"FAÏFE"},
+{"id":"c121","s":"f","n":["1935",""],"p":"Marius FRANCISQUE|Suzanne PHARAMOND","t":"Veuve de Jean Pharamond. 2 enfants mariés, avec postérité (non nommés).","pg":51,"g":"Rita","f":"FRANCISQUE"},
+{"id":"E9","s":"f","n":["02.03.1930",""],"d":["08.02.1957",""],"t":"Tombe 351.","q":"L'auteur n'a pas pu la situer dans la famille.","pg":51,"g":"Olga","f":"FAÏFE"},
+{"id":"E10","s":"m","n":["1932",""],"d":["vers 1995-96",""],"p":"Raoul PASSAGNE|","q":"Trouvé par hasard sur Minitel, non relié à la famille.","pg":51,"g":"Jacques","f":"PASSAGNE"},
+{"id":"c122","s":"f","t":"En vie en juin 2003.","pg":51,"g":"Claude","f":"RONDO (ou RONDEAU)"}],"U":[{"a":"I","b":"c1","u":["vers 1804",""],"c":10,"pg":1},
+{"a":"I.A","b":"c2","u":["",""],"c":10,"pg":1},
+{"a":"I.A.1","b":"c3","u":["06.06.1850","Pondichéry"],"c":9,"pg":1},
+{"a":"I.A.3","b":"c4","u":["07.05.1856","Pondichéry"],"c":11,"pg":2},
+{"a":"I.A.4","b":"c5","u":["02.09.1846","Pondichéry"],"c":5,"pg":2},
+{"a":"I.A.5","b":"I.H.2","u":["28.01.1861","Pondichéry"],"c":8,"pg":2},
+{"a":"I.A.5","b":"I.E.4","u":["22.10.1884","Pondichéry"],"c":1,"t":"Mariés en secondes noces, cousins au 2e degré.","pg":2},
+{"a":"I.A.10","b":"III.A.5","u":["13.01.1869","Pondichéry"],"c":7,"t":"Cousins au 4e degré.","pg":3},
+{"a":"I.A.10","b":"c6","u":["08.09.1897","Pondichéry"],"pg":3},
+{"a":"I.C","b":"c7","u":["hors mariage",""],"c":6,"pg":3},
+{"a":"I.C.5","b":"c8","u":["18.07.1868","Pondichéry"],"c":11,"pg":4},
+{"a":"I.C.5.a","b":"c9","u":["17.10.1891","Pondichéry"],"c":2,"pg":4},
+{"a":"I.C.5.b","b":"I.A.1.x1","u":["07.04.1892","Pondichéry"],"c":2,"t":"Cousins au 4e degré.","pg":5},
+{"a":"I.C.5.b.1","b":"I.C.5.j","u":["24 ou 29.06.1918","Pondichéry"],"t":"Il est à la fois son oncle et son cousin au 5e degré.","pg":5},
+{"a":"I.C.5.c","b":"I.A.1.x3","u":["29.06.1889","Pondichéry"],"c":5,"t":"Cousins au 4e degré.","pg":5},
+{"a":"I.C.5.e","b":"I.E.5.a","u":["08.02.1902","Pondichéry"],"t":"Cousins au 4e degré.","pg":6},
+{"a":"I.C.5.f","b":"c10","u":["26.02.1916","Pondichéry"],"pg":6},
+{"a":"I.C.5.h","b":"I.A.1.x4.1","u":["30.01 ou 15.02.1908","Pondichéry"],"t":"Cousins au 5e degré.","pg":6},
+{"a":"I.A.1.x4","b":"c11","u":["",""],"pg":6},
+{"a":"I.D","b":"c12","u":["10.02.1838","Pondichéry"],"c":1,"pg":7},
+{"a":"I.D.1.a","b":"c13","u":["22.09.1877","Pondichéry"],"c":1,"pg":7},
+{"a":"I.E","b":"c14","u":["26.10.1836","Pondichéry"],"c":5,"pg":8},
+{"a":"I.E.1","b":"I.H.6","u":["23.10.1871","Pondichéry"],"c":2,"t":"Cousins au 2e degré. Dispense d'âge accordée par le Gouverneur.","pg":8},
+{"a":"I.E.1","b":"I.G.6","u":["17.10.1877","Pondichéry"],"c":2,"t":"Mariés en secondes noces, cousins au 2e degré.","pg":8},
+{"a":"I.E.1.a","b":"c15","u":["28.01.1896","Pondichéry"],"c":1,"pg":9},
+{"a":"I.E.1.d","b":"I.G.5.d","u":["13.02.1907","Pondichéry"],"t":"Cousins au 2e degré.","pg":9},
+{"a":"I.A.5.x9","b":"III.A.5.VC","u":["29.01.1909","Pondichéry"],"t":"Cousins au 2e degré par les pères, au 6e par les mères.","pg":10},
+{"a":"I.E.5","b":"I.A.1.x2","u":["21.10.1876","Pondichéry"],"c":2,"t":"Cousins au 2e degré.","pg":10},
+{"a":"I.E.5","b":"c16","u":["31.10.1885","Pondichéry"],"c":3,"pg":10},
+{"a":"I.E.5.c","b":"c17","u":["16.12.1912","Pondichéry"],"pg":11},
+{"a":"I.E.5.d","b":"c18","u":["25.10.1913","Pondichéry"],"pg":11},
+{"a":"I.F","b":"c19","u":["",""],"c":1,"pg":11},
+{"a":"I.G","b":"c20","u":["27.06.1838","Pondichéry"],"c":7,"pg":12},
+{"a":"I.G.4","b":"c21","u":["",""],"pg":12},
+{"a":"I.G.5","b":"c22","u":["07.09.1870","Pondichéry"],"pg":12},
+{"a":"I.G.5","b":"c23","u":["16.11.1881","Pondichéry"],"c":5,"pg":13},
+{"a":"I.G.5.e","b":"c24","u":["28.09.1907","Pondichéry"],"pg":13},
+{"a":"I.G.5.f","b":"c25","u":["25.03.1908","Pondichéry"],"pg":14},
+{"a":"I.H","b":"c26","u":["29.11.1843","Pondichéry"],"c":7,"pg":14},
+{"a":"I.H.1","b":"c27","u":["16.10.1871","Pondichéry"],"pg":15},
+{"a":"I.H.4","b":"c28","u":["27.01.1883","Pondichéry"],"c":7,"pg":16},
+{"a":"I.H.4.b","b":"c29","u":["08.01.1913","Pondichéry"],"pg":16},
+{"a":"I.H.5","b":"EUGB","u":["04.10.1879","Pondichéry"],"c":2,"t":"Il était veuf de sa cousine Françoise Thérèse.","pg":16},
+{"a":"I.I","b":"c30","u":["18.02.1852","Pondichéry"],"pg":17},
+{"a":"I.I","b":"c31","u":["hors mariage",""],"c":1,"pg":18},
+{"a":"I.J","b":"c32","u":["27.01.1851","Pondichéry"],"c":9,"pg":18},
+{"a":"I.J.1","b":"EUGB","u":["30.11.1872","Pondichéry"],"c":2,"pg":18},
+{"a":"I.J.1.a","b":"c34","u":["07.02.1891","Pondichéry"],"c":2,"pg":18},
+{"a":"I.J.5","b":"c35","u":["28.08.1889","Pondichéry"],"pg":19},
+{"a":"I.J.6","b":"c36","u":["09.02.1889","Pondichéry"],"c":5,"pg":19},
+{"a":"I.J.6","b":"c37","u":["03.05.1909","Pondichéry"],"pg":20},
+{"a":"II","b":"c38","u":["",""],"c":1,"pg":20},
+{"a":"III","b":"c39","u":["",""],"pg":21},
+{"a":"III","b":"c40","u":["au plus tard en 1818",""],"c":10,"pg":21},
+{"a":"III.A","b":"c41","u":["14.04.1842","Pondichéry"],"c":7,"pg":21},
+{"a":"III.A.4","b":"c42","u":["03.02.1862","Pondichéry"],"c":3,"pg":22},
+{"a":"III.A.4.c","b":"III.A.5.R","u":["08.02.1896","Pondichéry"],"t":"Cousins au 2e degré par les mères.","pg":22},
+{"a":"III.A","b":"c43","u":["11.06.1855","Pondichéry"],"pg":23},
+{"a":"III.B","b":"c44","u":["16.05.1838","Pondichéry"],"c":3,"pg":23},
+{"a":"III.B.1","b":"c45","u":["24.02.1859","Pondichéry"],"c":2,"pg":23},
+{"a":"III.C","b":"c46","u":["05.02.1846","Pondichéry"],"c":8,"pg":24},
+{"a":"III.C.7","b":"c47","u":["à partir de 1878","Madras (probable)"],"c":3,"pg":26},
+{"a":"III.C.7.c","b":"c48","u":["vers 1917",""],"c":8,"pg":27},
+{"a":"III.C.7.c.1","b":"c49","u":["",""],"c":1,"pg":27},
+{"a":"III.C.7.c.1.a","b":"c50","u":["",""],"c":1,"pg":27},
+{"a":"III.C.8","b":"c51","u":["16.10.1886","Pondichéry"],"c":6,"pg":27},
+{"a":"III.D","b":"c52","u":["15.10.1855","Pondichéry"],"c":3,"pg":28},
+{"a":"III.D.1","b":"c53","u":["03.02.1883","Pondichéry"],"pg":28},
+{"a":"III.D.2","b":"c54","u":["30.05.1877","Pondichéry"],"c":7,"pg":28},
+{"a":"III.D.2.e","b":"c55","u":["",""],"pg":29},
+{"a":"III.D.3","b":"c56","u":["hors mariage",""],"c":1,"pg":29},
+{"a":"III.D.3.a","b":"c57","u":["28.12.1919","Saïgon"],"pg":29},
+{"a":"III.D.3","b":"c58","u":["30.07.1887","Pondichéry"],"c":8,"pg":30},
+{"a":"III.D.3.c","b":"c59","u":["",""],"c":1,"pg":30},
+{"a":"III.D.3.c.1","b":"c60","u":["",""],"c":5,"pg":30},
+{"a":"III.D.3.g","b":"c61","u":["07.06.1924","Pondichéry"],"c":3,"pg":31},
+{"a":"III.D.3.g.1","b":"c62","u":["",""],"c":1,"pg":31},
+{"a":"III.D.3.g.1","b":"c63","u":["en compagnonnage",""],"c":2,"pg":31},
+{"a":"III.D.3.g.2","b":"c64","u":["",""],"pg":31},
+{"a":"III.D.3.g.2","b":"c65","u":["",""],"pg":31},
+{"a":"III.D.3.i","b":"c66","u":["12.06.1924","Pondichéry"],"c":4,"pg":32},
+{"a":"III.D.3.i.1","b":"c67","u":["",""],"c":5,"pg":32},
+{"a":"III.D.3.i.1.a","b":"c68","u":["",""],"pg":32},
+{"a":"III.D.3.i.3","b":"c69","u":["1961","Pontorson (50)"],"c":3,"pg":33},
+{"a":"III.D.3.i.3.a","b":"c70","u":["1988","Busson (52)"],"c":2,"pg":33},
+{"a":"III.D.3.i.3.b","b":"c71","u":["1999","Tinténiac (35)"],"c":2,"pg":33},
+{"a":"III.D.3.i.4","b":"c72","u":["1960","Nice"],"c":3,"pg":34},
+{"a":"III.D.3.i.4.a","b":"c73","u":["1985","Nice"],"c":2,"pg":34},
+{"a":"III.D.3.i.4.b","b":"c74","u":["1985","La Bouilladisse (13)"],"c":2,"pg":34},
+{"a":"III.D.3.i.4.c","b":"c75","u":["1993","Rousset-sur-Arc (13)"],"c":3,"pg":34},
+{"a":"III.E","b":"c76","u":["",""],"c":2,"pg":35},
+{"a":"III.F","b":"c77","u":["03.09.1851","Pondichéry"],"c":5,"pg":35},
+{"a":"III.F.3","b":"c78","u":["29.07.1876","Pondichéry"],"pg":36},
+{"a":"III.G","b":"c79","u":["17.06.1889","Pondichéry"],"c":6,"pg":36},
+{"a":"III.G.3","b":"CDAV","u":["06.07.1892","Pondichéry"],"c":3,"pg":36},
+{"a":"III.G.3.c","b":"c81","u":["23.12.1919","Phnom Penh"],"pg":37},
+{"a":"III.G.4","b":"c82","u":["08.01.1900","Pondichéry"],"c":1,"pg":37},
+{"a":"III.G.5","b":"c83","u":["21.10.1899","Pondichéry"],"c":1,"pg":37},
+{"a":"III.G.5.a","b":"c84","u":["",""],"c":3,"pg":37},
+{"a":"III.G.5.a.1","b":"c85","u":["1960","Fontenay-aux-Roses"],"c":2,"pg":38},
+{"a":"III.G.5.a.1.a","b":"c86","u":["1994","Châtillon (92)"],"c":2,"pg":38},
+{"a":"III.G.5.a.1.b","b":"c87","u":["1997","Clamart (92)"],"c":2,"pg":38},
+{"a":"III.G.5.a.2","b":"c88","u":["1957","Rosso (Mauritanie)"],"c":1,"pg":38},
+{"a":"III.G.5.a.3","b":"c89","u":["1960","Dakar"],"c":2,"pg":39},
+{"a":"III.G","b":"c90","u":["hors mariage",""],"c":1,"pg":39},
+{"a":"III.H","b":"c91","u":["17.06.1867","Pondichéry"],"pg":39},
+{"a":"S2","b":"c92","u":["",""],"c":1,"pg":40},
+{"a":"S3","b":"c93","u":["",""],"pg":40},
+{"a":"E1","b":"c94","u":["25.01.1702","Pondichéry"],"c":1,"pg":41},
+{"a":"E2","b":"c95","u":["",""],"c":1,"pg":41},
+{"a":"E2.1","b":"c96","u":["14.11.1746","Chandernagor"],"pg":41},
+{"a":"E3","b":"c97","u":["30.04.1755","Pondichéry"],"pg":41},
+{"a":"E4","b":"c98","u":["12.05.1751","Pondichéry"],"pg":42},
+{"a":"E5","b":"c99","u":["vers ou avant 1787",""],"c":1,"pg":42},
+{"a":"E5.1","b":"JPAV","u":["22.01.1818","Pondichéry"],"pg":42},
+{"a":"JPAV.1","b":"c101","u":["14.05.1860","Pondichéry"],"c":3,"pg":43},
+{"a":"E7","b":"c102","u":["vers 1806-07",""],"c":3,"pg":44},
+{"a":"E7.I","b":"c103","u":["vers 1825",""],"c":4,"pg":44},
+{"a":"E7.I.A","b":"AMAN","u":["10.11.1841","Pondichéry"],"c":1,"pg":44},
+{"a":"AMAN","b":"c105","u":["hors mariage",""],"c":1,"pg":44},
+{"a":"AMAN","b":"c106","u":["26.05.1852","Pondichéry"],"c":1,"pg":45},
+{"a":"E7.III","b":"c107","u":["11.05.1842","Pondichéry"],"c":6,"pg":45},
+{"a":"E7.III.B","b":"c108","u":["24.05.1884","Pondichéry"],"c":1,"pg":46},
+{"a":"E7.III.C","b":"c109","u":["vers 1869",""],"c":1,"pg":46},
+{"a":"E7.III.C.1","b":"I.A.1.x5","u":["20.06.1891","Pondichéry"],"c":3,"t":"Cousins au 7e degré, si Louise et Gabriel Passagne sont bien frère et sœur. Témoin : Dominique Renaux, cousin de l'époux.","pg":46},
+{"a":"E7.III.D","b":"c110","u":["04.02.1888","Cuddalore"],"c":3,"pg":47},
+{"a":"E7.III.E","b":"c111","u":["20.10.1894","Pondichéry"],"pg":47},
+{"a":"E7.III.F","b":"c112","u":["25.04.1883","Pondichéry"],"c":8,"pg":48},
+{"a":"E7.IV","b":"c113","u":["hors mariage",""],"c":1,"pg":48},
+{"a":"E7.IV.A","b":"c114","u":["05.02.1887","Cuddalore"],"c":5,"pg":48},
+{"a":"E7.IV","b":"c115","u":["13.11.1873","Pondichéry"],"c":6,"pg":49},
+{"a":"E7.IV.C","b":"c116","u":["23.10.1880","Pondichéry"],"c":1,"pg":49},
+{"a":"E7.IV.C","b":"c117","u":["25.05.1895","Pondichéry"],"pg":50},
+{"a":"E7.IV.E","b":"c118","u":["hors mariage",""],"c":1,"pg":50},
+{"a":"E7.IV.E","b":"c119","u":["26.12.1901","Pondichéry"],"pg":50},
+{"a":"E7.IV.F","b":"c120","u":["10.09.1898","Pondichéry"],"pg":51},
+{"a":"E8","b":"c121","u":["",""],"c":2,"pg":51},
+{"a":"E10","b":"c122","u":["",""],"pg":51}]}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i),P={};
+D.P.forEach(p=>{p.un=[];p.ch=[];P[p.id]=p});
+D.U.forEach(u=>{P[u.a].un.push(u);P[u.b].un.push(u);u.ch=[]});
+D.P.forEach(p=>{if(!p.par)return;const[x,y]=p.par;P[x].ch.push(p);if(y){P[y].ch.push(p);D.U.find(u=>(u.a==x&&u.b==y)||(u.a==y&&u.b==x)).ch.push(p)}});
+const LINE=['I0','III','III.D','III.D.3','III.D.3.i','III.D.3.i.1','III.D.3.i.1.a','III.D.3.i.1.a.2'],isL=p=>LINE.includes(p.id);
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const M='janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split(' ');
+const dt=s=>s=='?'?'date inconnue':s.replace(/\b(\d\d)\.(\d\d)\.(\d{4})\b/g,(_,d,m,y)=>(+d==1?'1er':+d)+' '+M[m-1]+' '+y).replace(/^(\d\d)\.(\d{4})$/,(_,m,y)=>M[m-1]+' '+y);
+const when=s=>/^\d\d\.\d\d\.\d{4}/.test(s)?'le '+dt(s):/^\d{4}$/.test(s)?'en '+s:dt(s);
+const yr=a=>{const m=a&&a[0].match(/\d{4}/);return m?+m[0]:0};
+const ys=a=>{const y=yr(a);if(!y)return'';return(/^(vers|avant|au plus|après|à partir)/.test(a[0])?(/^(avant|au plus)/.test(a[0])?'avant ':/^(après|à partir)/.test(a[0])?'après ':'v. '):'')+y};
+const life=p=>{const n=ys(p.n),d=ys(p.d);return n&&d?(n==d?n:n+' – '+d):n?(p.s=='f'?'née ':'né ')+(/^\d/.test(n)?'en ':'')+n:d?(p.s=='f'?'morte ':'mort ')+(/^\d/.test(d)?'en ':'')+d:'dates inconnues'};
+const full=p=>[p.g,p.f].filter(Boolean).join(' ');
+const pl=a=>a&&a[1]?', à <i class="pl">'+E(a[1])+'</i>':'';
+const byB=(a,b)=>(yr(a.n)||9999)-(yr(b.n)||9999);
+const age=p=>{const r=/^(\d\d)\.(\d\d)\.(\d{4})$/,a=p.n&&p.n[0].match(r),b=p.d&&p.d[0].match(r);if(!a||!b)return'';let y=b[3]-a[3];if(b[2]+b[1]<a[2]+a[1])y--;return y>0?` (${y} an${y>1?'s':''})`:''};
+const slug=id=>'p-'+id.replace(/\./g,'-'),bySlug={};D.P.forEach(p=>bySlug[slug(p.id)]=p);
+const kin=p=>`<button class="kin${isL(p)?' dl':''}" data-p="${E(p.id)}"><span class="nm">${E(full(p))}</span><span class="sm">${E(life(p))}</span></button>`;
+$('sub').textContent=`${D.P.length} personnes, de Pondichéry à la France`;
+$('gen').innerHTML=LINE.map((id,i)=>{const p=P[id],last=LINE[i+1],u=last?p.un.find(u=>u.ch.includes(P[last])):p.un[0],s=u&&P[u.a==id?u.b:u.a],y=yr(p.n);
+return`<li style="--i:${i}"><div class="plq"><small>${i==0?'avant':p.n&&/^vers/.test(p.n[0])?'vers':y?'né'+(p.s=='f'?'e':'')+' en':'génér.'}</small>${y||i+1}</div><button data-p="${id}"><span class="nm">${E(full(p))}</span>${s||last?`<span class="sm">${s?'avec '+E(full(s)):'conjointe inconnue'}</span>`:''}${p.n&&p.n[1]||p.j?`<span class="sm it">${E(p.j||p.n[1].split(',')[0])}</span>`:''}</button></li>`}).join('');
+let cur='III.D.3.i.1.a.2';
+const anc=p=>{const r=[];let x=p;while(x&&x.par&&r.length<14){const[a,b]=x.par,c=[P[a],P[b]].filter(Boolean);x=c.find(isL)||c.find(q=>q.par)||c[0];r.unshift(x)}return r};
+function focus(id){cur=id;const p=P[id],f=p.s=='f',par=(p.par||[]).filter(Boolean).map(x=>P[x]).sort((a,b)=>a.s=='m'?-1:1),A=anc(p);
+$('path').innerHTML=A.length?A.map(x=>`<button data-p="${E(x.id)}">${E(x.us||(x.g||x.f).split(' ').slice(0,2).join(' '))}</button><i>›</i>`).join('')+`<i>${E(p.us||(p.g||p.f).split(' ').slice(0,2).join(' '))}</i>`:'';
+const ln=[],add=(a,b)=>b&&ln.push(`<dt>${a}</dt><dd>${b}</dd>`);
+if(p.n)add(f?'Née':'Né',E(when(p.n[0]))+pl(p.n));
+if(p.d&&(p.d[0]!='?'))add(f?'Décédée':'Décédé',E(when(p.d[0]))+pl(p.d)+E(age(p)));else if(p.d)add('Décès','date inconnue');
+add('Métier',E(p.j));add('Adresse',E(p.a));
+if(p.p){const q=p.p.split('|').map(x=>x[0]=='='?`<button data-p="${E(x.slice(1))}" style="color:var(--link);min-height:0">${E(full(P[x.slice(1)]))}</button>`:E(x)).filter(Boolean);add('Parents',q.join(' et '))}
+if(p.w)add('Devenir','inconnu');
+let h='';
+if(par.length)h+=`<p class="lab">${par.length>1?'Ses parents':'Son '+(par[0].s=='f'?'parent connu : sa mère':'parent connu : son père')}</p><div class="two">${par.map(kin).join('')}</div><div class="stem"></div>`;
+h+=`<article class="me"><header><h2>${E(full(p))}</h2><p>${E(life(p))}${isL(p)?' · ligne directe':''}</p></header><dl>${ln.join('')||'<dt>Dates</dt><dd>non indiquées dans le dossier</dd>'}</dl>${p.t?`<p class="note">${E(p.t)}</p>`:''}${p.q?`<div class="warn"><b>À vérifier</b>${E(p.q)}</div>`:''}<p class="src">${E([p.pg&&'Dossier, page '+p.pg,p.src].filter(Boolean).join(' · '))}</p><button class="lk" data-lk="${E(id)}">Lien avec une autre personne</button></article>`;
+p.un.forEach((u,i)=>{const s=P[u.a==id?u.b:u.a],w=u.u&&u.u[0],hm=/hors|compagn/.test(w||'');
+h+=`<div class="stem"></div><div class="un"><h3>${hm?(w[0]=='h'?'Union hors mariage':'Compagne'):(s.s=='f'?'Épouse':'Époux')}${p.un.length>1?' '+(i+1)+' sur '+p.un.length:''}</h3>${w&&!hm?`<p>${E(when(w))+pl(u.u)}</p>`:''}${u.t?`<p>${E(u.t)}</p>`:''}<div class="two">${kin(s)}</div>`;
+const r=(u.c||0)-u.ch.length;
+if(u.ch.length)h+=`<div class="stem"></div><p class="lab">${u.ch.length>1?u.ch.length+' enfants':'1 enfant'}</p><div class="kids">${[...u.ch].sort(byB).map(kin).join('')}</div>`;
+if(r>0)h+=`<p style="margin-top:12px">${u.ch.length?`${r} autre${r>1?'s':''} enfant${r>1?'s':''} annoncé${r>1?'s':''}, non détaillé${r>1?'s':''} dans ces pages.`:`${r} enfant${r>1?'s':''} annoncé${r>1?'s':''}, non détaillé${r>1?'s':''} dans ces pages.`}</p>`;
+h+='</div>'});
+const solo=p.ch.filter(c=>!c.par[1]);if(solo.length)h+=`<div class="stem"></div><p class="lab">${solo.length>1?solo.length+' enfants':'1 enfant'}, autre parent non indiqué</p><div class="kids">${[...solo].sort(byB).map(kin).join('')}</div>`;
+const sb=p.par?[...new Set(p.par.filter(Boolean).flatMap(x=>P[x].ch))].filter(x=>x!=p):D.P.filter(x=>x!=p&&(x.sib==(p.sib||p.id)||x.id==p.sib));
+if(sb.length)h+=`<div class="sib"><h3>Frères et sœurs</h3><div class="kids">${sb.sort(byB).map(kin).join('')}</div></div>`;
+$('focus').innerHTML=h;const q=$('path');q.scrollLeft=q.scrollWidth}
+const node=(p,open)=>{const k=[...p.ch].sort(byB),o=open&&isL(p)&&k.length,s=p.un.map(u=>full(P[u.a==p.id?u.b:u.a])).join(', puis ');
+return`<li><div class="bl">${k.length?`<button class="tg" data-t="${E(p.id)}" aria-expanded="${!!o}" aria-label="Enfants de ${E(full(p))}">${o?'−':'+'}</button>`:'<span class="tg no">·</span>'}<button class="bn${isL(p)?' dl':''}" data-p="${E(p.id)}"><span class="nm">${E(full(p))}</span><span class="sm">${E(life(p))}${k.length?' · '+k.length+' enfant'+(k.length>1?'s':''):''}</span>${s?`<span class="sm">avec ${E(s)}</span>`:''}</button></div>${o?`<ul class="br">${k.map(c=>node(c,1)).join('')}</ul>`:''}</li>`};
+$('out').innerHTML=[['La lignée de Simon',['I0']],['Frère et sœur probables de Simon',['S2','S3']],['Passagne et Faïfe non reliés avec certitude',D.P.filter(p=>/^E\d+$/.test(p.id)).map(p=>p.id)]].map(([t,a])=>`<h3 class="grp">${t}</h3><ul class="br">${a.map(i=>node(P[i],1)).join('')}</ul>`).join('');
+const nrm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+D.P.forEach(p=>p.k=nrm([full(p),p.n&&p.n[0],p.d&&p.d[0],p.j,p.n&&p.n[1]].filter(Boolean).join(' ')));
+const F=[['Tous',()=>1],['Ligne directe',isL],['Passagne',p=>/PASSA/.test(p.f)],['À vérifier',p=>p.q],['Devenir inconnu',p=>p.w]];let fi=0,lf='';
+const srt=[...D.P].sort((a,b)=>(a.f||a.g).localeCompare(b.f||b.g,'fr')||a.g.localeCompare(b.g,'fr'));
+function list(){const w=nrm($('q').value).split(/\s+/).filter(Boolean),r=srt.filter(p=>F[fi][1](p)&&(!lf||lieu(p.n)==lf)&&w.every(x=>p.k.includes(x)));let L='';
+$('chips').innerHTML=F.map(([t,f],i)=>`<button data-f="${i}" aria-pressed="${i==fi&&!lf}">${t} ${D.P.filter(f).length}</button>`).join('');
+$('cnt').textContent=r.length?r.length+(r.length>1?' personnes':' personne')+(lf?', lieu de naissance : '+lf:''):'Personne ne correspond. Essayez un seul prénom, ou une autre orthographe.';
+$('list').innerHTML=r.map(p=>{const n=p.f||'Sans nom de famille';let h='';if(n!=L){h=`<h3 class="let">${E(n)}</h3>`;L=n}return h+`<button class="row" data-p="${E(p.id)}"><span class="nm">${E(p.g||p.f)}</span><span class="sm">${E(life(p))}${p.j?' · '+E(p.j):''}</span>${fi==3?`<em>${E(p.q)}</em>`:''}</button>`}).join('')}
+/*LIEN*/
+const VP='?I0',ups=p=>{const r=(p.par||[]).filter(Boolean);if(!p.par&&p.p)p.p.split('|').forEach(x=>{if(x[0]=='=')r.push(x.slice(1))});if(p.sib||p.id=='I0')r.push(VP);return r};
+const upM={},up=id=>{if(upM[id])return upM[id];const m=new Map([[id,{d:0}]]),q=[id];for(const x of q){if(x==VP)continue;for(const y of ups(P[x]))if(!m.has(y)){m.set(y,{d:m.get(x).d+1,v:x});q.push(y)}}return upM[id]=m};
+const chain=(m,x)=>{const r=[x];while(m.get(x).v){x=m.get(x).v;r.push(x)}return r};
+const kM={},kidsOf=id=>kM[id]??=(id==VP?['I0','S2','S3']:P[id].ch.map(c=>c.id).concat(D.P.filter(c=>!c.par&&(c.p||'').split('|').includes('='+id)).map(c=>c.id)));
+/* liens de sang : un par ancêtre (ou couple) où les deux lignées se séparent */
+function blood(a,b){const A=up(a),B=up(b),G=new Map();
+if(a==b)return[];
+if(A.has(b))return[{da:A.get(b).d,db:0,com:[b],sure:true,L:chain(A,b),R:[b]}];
+if(B.has(a))return[{da:0,db:B.get(a).d,com:[a],sure:true,L:[a],R:chain(B,a)}];
+for(const c of A.keys()){if(!B.has(c))continue;const by=m=>kidsOf(c).filter(k=>m.has(k)).sort((x,y)=>m.get(x).d-m.get(y).d),X=by(A),Y=by(B);let z=null;
+for(const x of X)for(const y of Y)if(x!=y){const n=A.get(x).d+B.get(y).d;if(!z||n<z.n)z={x,y,n}}
+if(!z)continue;const k=z.x+'|'+z.y,g=G.get(k);if(g)g.com.push(c);else G.set(k,{da:A.get(z.x).d+1,db:B.get(z.y).d+1,com:[c],L:[c,...chain(A,z.x)],R:[c,...chain(B,z.y)],x:z.x,y:z.y})}
+return[...G.values()].map(l=>{const px=l.x!=null&&P[l.x].par,py=l.y!=null&&P[l.y].par;
+l.half=l.com.length==1&&l.com[0]!=VP&&px&&py&&px[0]&&px[1]&&py[0]&&py[1]?1:0;l.sure=l.com[0]!=VP;l.solo=l.com.length==1&&l.sure&&!l.half;return l}).sort((x,y)=>x.da+x.db-y.da-y.db)}
+const cap=s=>s[0].toUpperCase()+s.slice(1),own=(w,f)=>(f&&!/^[aeéiouhœ]/i.test(w)?'sa ':'son ')+w;
+const arr=n=>'arrière-'.repeat(n);
+const anc1=(n,f)=>n==1?(f?'mère':'père'):arr(n-2)+(f?'grand-mère':'grand-père');
+/* nom du lien : ce que « b » est pour « a » */
+function word(l,f){const{da,db}=l,h=l.half?'demi-':'';
+if(!db)return anc1(da,f);
+if(!da)return db==1?(f?'fille':'fils'):arr(db-2)+(f?'petite-fille':'petit-fils');
+if(da==1&&db==1)return h+(f?'sœur':'frère');
+if(da==1)return(db==2?'':arr(db-3)+(f?'petite-':'petit-'))+(f?'nièce':'neveu');
+if(db==1)return(da==2?'':arr(da-3)+'grand-')+(f?'tante':'oncle');
+if(da==db)return(f?'cousine ':'cousin ')+(da==2?(f?'germaine':'germain'):da==3?(f?'issue de germains':'issu de germains'):(f?'éloignée':'éloigné'));
+return''}
+const nmv=w=>/^[aeéiouhyœ]/i.test(w.normalize('NFD'))?"d'":'de ';
+const deN=id=>{const n=full(P[id]);return nmv(n)+n};
+/* phrase complète, sans jamais calculer « de la », « du » */
+function say(a,b,l){const f=P[b].s=='f',w=word(l,f);if(w)return cap(w);const{da,db}=l,k=Math.min(da,db);
+if(da>db){const x=l.L[l.L.length-1-(da-db)],xf=P[x].s=='f';return cap(word({...l,da:k},f))+' '+deN(x)+', '+own(anc1(da-db,xf),xf)}
+const x=l.R[l.R.length-1-(db-da)],xf=P[x].s=='f';return cap(word({da:0,db:db-da},f))+' '+deN(x)+', '+own(word({...l,db:k},xf),xf)}
+const mates=id=>P[id].un.map(u=>({id:u.a==id?u.b:u.a,hm:/hors/.test(u.u&&u.u[0]||''),co:/compagn/.test(u.u&&u.u[0]||'')}));
+const mateW=(m,f)=>m.co?(f?'compagne':'compagnon'):m.hm?'partenaire hors mariage':f?'épouse':'époux';
+function kinship(a,b){if(a==b)return{t:'same'};const bl=blood(a,b),m=mates(a).find(x=>x.id==b);
+if(m)return{t:'mate',m,bl};if(bl.length)return{t:'blood',bl};
+let z=null;for(const m of mates(b)){const l=blood(a,m.id)[0];if(l&&(!z||l.da+l.db<z.n))z={t:'inlaw',n:l.da+l.db,l,m,via:m.id,end:1}}
+for(const m of mates(a)){const l=blood(m.id,b)[0];if(l&&(!z||l.da+l.db<z.n))z={t:'inlaw',n:l.da+l.db,l,m,via:m.id,end:0}}
+if(z){const line=[...z.l.L].reverse().concat(z.l.R.slice(1));z.path=z.end?[...line,b]:[a,...line];return z}
+const prev=new Map([[a,null]]),q=[a];for(const x of q){if(x==b)break;for(const y of[...(x==VP?[]:[...ups(P[x]),...mates(x).map(m=>m.id)]),...kidsOf(x)])if(!prev.has(y)){prev.set(y,x);q.push(y)}}
+if(!prev.has(b))return{t:'none'};const path=[];for(let x=b;x;x=prev.get(x))path.unshift(x);return{t:'far',path}}
+/*FIN*/
+let la='III.D.3.i.1.a.2',lb='III.D.3.i.3.a.1',ed='';
+const who=(id,x='')=>id==VP?`<div class="kin vp"><span class="nm">Parents inconnus</span><span class="sm">lien supposé par l'auteur du dossier</span></div>`:`<button class="kin${id==la||id==lb?' me2':''}" data-p="${E(id)}">${x?`<span class="rl">${E(x)}</span>`:''}<span class="nm">${E(full(P[id]))}</span><span class="sm">${E(life(P[id]))}</span></button>`;
+const stp=(x,y)=>{if(y==VP)return'';if(x==VP)return P[y].s=='f'?'leur fille':'leur fils';const f=P[y].s=='f';if(ups(P[x]).includes(y))return own(anc1(1,f),f);if(ups(P[y]).includes(x))return own(f?'fille':'fils',f);return own(mateW(mates(x).find(m=>m.id==y),f),f)};
+const down=r=>r.map((id,i)=>`<div class="stp" style="--i:${i}">${i?'<div class="stem"></div>':''}${who(id,i?stp(r[i-1],id):'')}</div>`).join('');
+const vee=l=>!l.da||!l.db?`<div class="one">${down(l.da?[...l.L].reverse():l.R)}</div>`:`<p class="lab">${l.com[0]==VP?'Ancêtres communs supposés':l.com.length>1?'Ancêtres communs':'Ancêtre commun'}</p><div class="two">${l.com.map(c=>who(c)).join('')}</div><div class="fork"></div><div class="two legs"><div>${down(l.L.slice(1))}</div><div>${down(l.R.slice(1))}</div></div>`;
+const slot=(k,id)=>`<div class="slot"><p class="lab">${k=='a'?'Première personne':'Deuxième personne'}</p>${ed==k?`<input class="find" id="pq" type="search" placeholder="Nom, prénom ou année" aria-label="Choisir la ${k=='a'?'première':'deuxième'} personne" autocomplete="off"><div id="pr"></div>`:`<button class="kin" data-ed="${k}"><span class="nm">${id?E(full(P[id])):'Choisir une personne'}</span><span class="sm">${id?E(life(P[id]))+' · changer':'par nom, prénom ou année'}</span></button>`}</div>`;
+function deg(l){const n=l.da+l.db;return!l.da||!l.db?`${n} génération${n>1?'s':''} d'écart, en ligne directe.`:`Parents au ${n}e degré, selon le compte du droit civil français.`}
+function hint(l){return(l.sure?'':' Lien probable : l\'auteur du dossier suppose que Simon, Elisabeth (II) et François sont frères et sœur, sans acte.')+(l.half?' Un seul ancêtre commun, issu de deux unions différentes.':l.solo&&l.da&&l.db?' Un seul ancêtre commun est connu : le dossier ne nomme pas toujours l\'autre parent.':'')}
+function lien(){$('slots').innerHTML=slot('a',la)+`<button id="swap" aria-label="Inverser les deux personnes"><svg viewBox="0 0 24 24"><path d="M7 4L3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7"/></svg></button>`+slot('b',lb);
+if(ed){$('res').innerHTML='';pick();$('pq').focus({preventScroll:true});return}
+if(!la||!lb){$('res').innerHTML='<p class="hint">Choisissez deux personnes pour voir leur lien.</p>';return}
+const r=kinship(la,lb),A=full(P[la]),B=full(P[lb]),f=P[lb].s=='f';let t='',s='',h='',bl=r.bl||[];
+if(r.t=='same'){t='La même personne';s='Choisissez deux personnes différentes.'}
+else if(r.t=='mate'){t=cap(mateW(r.m,f));h=`<div class="one">${down([la,lb])}</div>`}
+else if(r.t=='blood'){const l=bl.shift();t=say(la,lb,l);s=deg(l)+hint(l);h=vee(l)}
+else if(r.t=='inlaw'){const v=P[r.via],vf=v.s=='f';if(r.end){const w=word(r.l,vf);t=cap(mateW(r.m,f))+' '+deN(r.via);s=`Lien par alliance, à travers ${full(v)} (${w||say(la,r.via,r.l).replace(/^./,c=>c.toLowerCase())}).`}
+else{const w=word(r.l,f);t=w?cap(w)+' '+deN(r.via):say(r.via,lb,r.l);s=`Lien par alliance, à travers ${full(v)} (${mateW(r.m,vf)}).`}s+=hint(r.l);h=`<div class="one">${down(r.path)}</div>`}
+else if(r.t=='far'){const n=r.path.filter((x,i)=>i&&x!=VP&&r.path[i-1]!=VP&&mates(r.path[i-1]).some(m=>m.id==x)).length;t='Liés par alliance';s=`Aucun ancêtre commun connu. Le chemin passe par ${n} union${n>1?'s':''}.`+(r.path.includes(VP)?' Il s\'appuie aussi sur un lien supposé par l\'auteur du dossier.':'');h=`<div class="one">${down(r.path)}</div>`}
+else{t='Aucun lien connu';s='Le dossier ne relie pas ces deux personnes. Elles peuvent appartenir à une branche non rattachée avec certitude.'}
+if(bl.length)h+=`<div class="sib"><h3>${bl.length>1?'Autres liens de sang':'Autre lien de sang'}</h3>${bl.map(l=>`<details><summary><b>${E(say(la,lb,l))}</b> <i class="pl">par ${E(l.com.map(c=>c==VP?'des parents inconnus':full(P[c])).join(' et '))}</i></summary>${vee(l)}</details>`).join('')}</div>`;
+$('res').innerHTML=`<article class="ans" aria-live="polite">${r.t=='same'?'':`<p>${E(B)}, pour ${E(A)}</p>`}<h2>${E(t)}</h2>${s?`<p class="s">${E(s)}</p>`:''}</article>${h}`}
+function pick(){const w=nrm($('pq').value).split(/\s+/).filter(Boolean),o=ed=='a'?lb:la,r=w.length?srt.filter(p=>p.id!=o&&w.every(x=>p.k.includes(x))):LINE.map(i=>P[i]).filter(p=>p.id!=o).reverse();
+$('pr').innerHTML=(w.length?r.length>12?`<p class="sm it">12 premiers sur ${r.length}. Précisez la recherche.</p>`:r.length?'':'<p class="sm it">Personne ne correspond.</p>':'<p class="sm it">Ligne directe, ou cherchez ci-dessus :</p>')+r.slice(0,12).map(p=>`<button class="row" data-pk="${E(p.id)}"><span class="nm">${E(full(p))}</span><span class="sm">${E(life(p))}</span></button>`).join('')}
+$('slots').addEventListener('input',pick);
+$('slots').addEventListener('keydown',e=>{if(e.key=='Escape'){ed='';lien()}else if(e.key=='Enter')$('pr').querySelector('button')?.click()});
+/*EXPLORER*/
+const lieu=a=>a&&a[1]?a[1].split(',')[0].replace(/\s*\(.*\)/,'').replace(/^(Paris) \d+e$/,'$1').trim():'';
+const REG={Europe:'Fontenay-aux-Roses|Paris|Mantes-la-Jolie|Saint-Lô|Nice|Landau|Hauteville-sur-Mer|Pontorson|Blois|Rennes|Halsfeld|Champagnole|Bastia|Marseille|Crozon|Toulon|Larmor-Plage|La Seyne-sur-Mer|Neuilly-sur-Seine|Goulles',Inde:'Pondichéry|Karikal|Bangalore|Madras|Negapatam|Vellore|Trichinopoly|Seringapatam|Malayutte|Coursoucoupim|Cuddalore|Yanaon|Mandjacoupam',Indochine:'Saïgon|Haïphong|Phnom Penh',Afrique:'Dakar|Diourbel|Port-Etienne'};
+const regOf={};for(const r in REG)REG[r].split('|').forEach(x=>regOf[x]=r);
+const born=D.P.map(p=>({p,y:yr(p.n),l:lieu(p.n)})).map(o=>({...o,r:regOf[o.l]||''})),geo=born.filter(o=>o.y&&o.r),YMAX=Math.max(...born.map(o=>o.y)),YMIN=1750;
+const bin=y=>Math.floor((y-YMIN)/10),NB=bin(YMAX)+1,H=Array(NB).fill(0);geo.forEach(o=>{if(o.y>=YMIN)H[bin(o.y)]++});
+const REP=[[1816,'Pondichéry est rendue à la France, après les guerres napoléoniennes.'],[1859,'Les troupes françaises prennent Saïgon.'],[1869,'Le canal de Suez ouvre : la route vers l\'Europe raccourcit.'],[1953,'Le Cambodge devient indépendant.'],[1954,'Pondichéry est transférée à l\'Inde, de fait.'],[1962,'Le rattachement de Pondichéry à l\'Inde devient officiel.']];
+/* projection : longitude et latitude réelles, sur une grille */
+const X=l=>(l+28)/150*1000,Y=l=>(58-l)/66*600,pt=(a,b)=>X(a).toFixed(0)+' '+Y(b).toFixed(0);
+const curve=a=>a.reduce((s,p,i)=>{if(!i)return'M'+pt(...p);const q=a[i-1],n=a[i+1]||p,o=a[i-2]||q,c=(u,v,w,k)=>[u[0]+(w[0]-v[0])/6*k,u[1]+(w[1]-v[1])/6*k];return s+'C'+pt(...c(q,o,p,1))+' '+pt(...c(p,q,n,-1))+' '+pt(...p)},'');
+const R1=curve([[79.8,11.9],[82,6],[74,6.5],[58,11],[45,12],[38,20],[32.5,30],[25,34],[14,37.5],[5.4,43.3],[2.4,48.9]]),R2=curve([[79.8,11.9],[84,6],[96,5.5],[103.5,1.4],[106.7,10.8]]);
+const SPOT=[['Europe',2.4,48.9],['Afrique',-17.4,14.7],['Inde',79.8,11.9],['Indochine',106.7,10.8]];
+let yc=YMAX,play=0;
+function voyage(){stop();yc=YMAX;const mh=Math.max(...H);
+$('voy').innerHTML=`<figure class="map"><svg viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><g class="grid">${[0,30,60,90].map(l=>`<path d="M${X(l)} 0V600"/>`).join('')}${[0,20,40].map(l=>`<path d="M0 ${Y(l)}H1000"/>`).join('')}</g><path class="rt" pathLength="1" d="${R1}"/><path class="rt" pathLength="1" d="${R2}"/>${calm.matches?'':`<g class="boat"><path d="M-15 0h30l-5 9h-20zM-8-1v-6H7v6zM-2-8v-8h5v8z"/><animateMotion dur="16s" repeatCount="indefinite" path="${R1}"/></g>`}</svg>${SPOT.map(([n,a,b])=>`<div class="spot" data-r="${n}" style="left:${X(a)/10}%;top:${Y(b)/6}%"><i></i><span><b></b>${n}</span></div>`).join('')}</figure>
+<div class="ply"><button id="ply" aria-label="Lire l'animation"></button><div><p id="yl" aria-live="off"></p><p id="rl"></p></div></div>
+<div class="hist" aria-hidden="true">${H.map((n,i)=>`<span title="${YMIN+i*10}–${YMIN+i*10+9} : ${n} naissance${n>1?'s':''}" style="--h:${n/mh*100}%;--i:${i}"></span>`).join('')}</div>
+<input type="range" id="yr" min="${YMIN}" max="${YMAX}" value="${YMAX}" aria-label="Année"><div class="ends"><span>${YMIN}</span><span>${YMAX}</span></div>
+<p class="note2">Naissances dont l'année et le lieu sont connus : ${geo.length} sur ${D.P.length} personnes. Chaque barre couvre dix ans. Les villes sont à leur position réelle, les côtes ne sont pas dessinées et le trajet du bateau est indicatif.</p>
+<h3>Lieux de naissance</h3><p class="hint">Touchez un lieu pour voir qui y est né.</p>${places()}
+<h3>Repères historiques</h3><p class="hint">Histoire générale, extérieure au dossier. Touchez une date pour placer la carte à cette année.</p><ol class="rep">${REP.map(([y,t])=>`<li><button data-y="${y}"><b>${y}</b><span>${E(t)}</span></button></li>`).join('')}</ol>`;at(YMAX)}
+const bars=(a,attr)=>{const m=Math.max(...a.map(x=>x[1]));return`<div class="bars">${a.map(([t,n,k],i)=>`<${k!=null?'button '+attr+'="'+E(k)+'"':'div'} class="bar1" style="--w:${n/m*100}%;--i:${i}"><span>${E(t)}</span><b>${n}</b><i></i></${k!=null?'button':'div'}>`).join('')}</div>`};
+const tally=a=>{const m={};a.forEach(x=>{if(x)m[x]=(m[x]||0)+1});return Object.entries(m).sort((x,y)=>y[1]-x[1]||x[0].localeCompare(y[0],'fr'))};
+const places=()=>{const t=tally(born.map(o=>o.l)),row=([l,n])=>[l=='en mer'?'En mer':l,n,l];return bars(t.slice(0,6).map(row),'data-l')+`<details><summary>${t.length-6} autres lieux</summary><div class="chips wrap">${t.slice(6).map(([l,n])=>`<button data-l="${E(l)}">${E(l=='en mer'?'En mer':l)} <b>${n}</b></button>`).join('')}</div></details>`};
+function at(y){yc=y;$('yr').value=y;const s=geo.filter(o=>o.y<=y),m=geo.filter(o=>o.r=='Inde').length;
+document.querySelectorAll('.spot').forEach(e=>{const n=s.filter(o=>o.r==e.dataset.r).length;e.style.setProperty('--r',n?Math.max(12,(innerWidth<560?58:96)*Math.sqrt(n/m))+'px':'0px');e.classList.toggle('off',!n);e.querySelector('b').textContent=n+' '});
+$('yl').innerHTML=`<b>${y}</b> ${s.length} naissance${s.length>1?'s':''} connue${s.length>1?'s':''} jusque-là`;
+const r=REP.filter(x=>x[0]<=y).pop();$('rl').textContent=r?r[0]+' : '+r[1]:'';
+document.querySelectorAll('.hist span').forEach((e,i)=>e.classList.toggle('on',YMIN+i*10<=y));document.querySelectorAll('.rep li').forEach((e,i)=>e.classList.toggle('on',REP[i][0]<=y));
+$('ply').innerHTML=`<svg viewBox="0 0 24 24"><path d="${play?'M7 5h4v14H7zM14 5h4v14h-4z':'M8 5l11 7-11 7z'}"/></svg>`;$('ply').setAttribute('aria-label',play?'Mettre en pause':'Lire l\'animation')}
+function stop(){clearInterval(play);play=0}
+function toggle(){if(play){stop();at(yc);return}if(yc>=YMAX)yc=YMIN;play=setInterval(()=>{if(yc>=YMAX||view!='voyage'){stop();if(view=='voyage')at(yc);return}at(Math.min(YMAX,yc+1))},45);at(yc)}
+const JOB=[['Écrivains et commis','ecrivain|commis|comptable|teneur de livres|garde-meubles'],['Tissage et filatures','tisserand|filature'],['Armée et police','caporal|sergent|soldat|canonnier|capitaine|marechal|police|brigadier'],['Armurerie et métal','armurier|forgeron|ferblantier|mecanicien'],['Bois','charpentier|tourneur'],['Église','chantre|sacristain'],['Imprimerie','imprimerie|typographe'],['Enseignement','instituteur|professeur']];
+function chiffres(){const jobs=D.P.filter(p=>p.j),J=JOB.map(([t,r])=>[t,jobs.filter(p=>new RegExp(r).test(nrm(p.j))).length]).sort((a,b)=>b[1]-a[1]),re=/^(\d\d)\.(\d\d)\.(\d{4})$/;
+const ag=D.P.map(p=>{const a=p.n&&p.n[0].match(re),b=p.d&&p.d[0].match(re);return a&&b?(Date.UTC(b[3],b[2]-1,b[1])-Date.UTC(a[3],a[2]-1,a[1]))/31557600000:-1}).filter(x=>x>=0),ad=ag.filter(x=>x>=18),mean=a=>Math.round(a.reduce((x,y)=>x+y,0)/a.length);
+const old=D.P.filter(p=>age(p)).sort((a,b)=>+age(b).match(/\d+/)-+age(a).match(/\d+/))[0];
+const fam=D.U.filter(u=>u.ch.length).sort((a,b)=>b.ch.length-a.ch.length).slice(0,5);
+const pre=tally(D.P.filter(p=>p.g).map(p=>p.g.split(' ')[0])).slice(0,8);
+const T=[[D.P.length,'personnes dans l\'arbre'],[LINE.length,'générations de Simon à Regis'],[D.U.length,'unions connues'],[tally(born.map(o=>o.l)).length,'lieux de naissance'],[mean(ad),`ans, âge moyen au décès des adultes (${ad.length} personnes aux dates complètes)`],[ag.filter(x=>x<5).length,`décès avant 5 ans, sur ${ag.length} personnes aux dates complètes`]];
+$('chi').innerHTML=`<div class="tiles">${T.map(([n,t],i)=>`<div style="--i:${i}"><b data-n="${n}">${n}</b><span>${t}</span></div>`).join('')}</div>
+<h3>Premiers prénoms les plus portés</h3>${bars(pre)}
+<h3>Métiers</h3><p class="hint">${jobs.length} personnes ont un métier connu. Une même personne peut compter dans deux groupes.</p>${bars(J)}
+<h3>Familles les plus nombreuses</h3><p class="hint">Enfants qui ont une fiche dans l'arbre.</p><div class="bars">${fam.map((u,i)=>`<button class="bar1" data-p="${E(u.a)}" style="--w:${u.ch.length/fam[0].ch.length*100}%;--i:${i}"><span>${E(full(P[u.a]))} et ${E(full(P[u.b]))}</span><b>${u.ch.length}</b><i></i></button>`).join('')}</div>
+<h3>La plus longue vie connue</h3><div class="one l">${who(old.id,age(old).replace(/[()]/g,'').trim())}</div>`;
+if(!calm.matches)$('chi').querySelectorAll('[data-n]').forEach(e=>{const n=+e.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/1100));e.textContent=Math.round(n*(1-(1-k)**4));if(k<1&&e.isConnected)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+const V=['lignee','arbre','branches','noms','lien','voyage','chiffres'],pos={};let view='';let depth=0;
+function show(v){if(view)pos[view]=scrollY;V.forEach(x=>$(x).hidden=x!=v);const n=V.indexOf(v);$('sub4').hidden=n<4;document.querySelectorAll('nav button,#sub4 button').forEach(b=>b.dataset.v==v||n>3&&b.dataset.v=='lien'&&b.closest('nav')?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));view=v;document.body.dataset.view=v;$('ind').style.transform=`translateX(${Math.min(4,n)*100}%)`}
+function route(){const h=location.hash.slice(1),p=bySlug[h],old=view;if(p){show('arbre');focus(p.id);scrollTo(0,0);if(old!='arbre'||1)$('arbre').scrollIntoView()}else{const v=V.includes(h)?h:'lignee';show(v);if(v=='arbre')focus(cur);if(v=='noms')list();if(v=='lien')lien();if(v=='voyage')voyage();if(v=='chiffres')chiffres();scrollTo(0,v=='arbre'?0:pos[v]||0)}}
+const go=h=>{if(location.hash=='#'+h)route();else{depth++;location.hash=h}};
+let from=null;
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+function move(){document.body.classList.remove('intro');const b=from;from=null;
+if(!document.startViewTransition||calm.matches)return route();
+if(b&&b.isConnected){const m=document.querySelector('.me');if(m)m.style.viewTransitionName='none';b.style.viewTransitionName='me'}
+const t=document.startViewTransition(()=>{if(b)b.style.viewTransitionName='';const m=document.querySelector('.me');if(m)m.style.viewTransitionName='';route()});t.ready.catch(()=>{})}
+addEventListener('hashchange',move);
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.p){from=b;go(slug(d.p))}else if(d.l){lf=d.l;$('q').value='';fi=0;go('noms')}
+else if(d.y){stop();at(+d.y);$('voy').scrollIntoView({behavior:calm.matches?'auto':'smooth'})}
+else if(b.id=='ply')toggle();
+else if(d.ed){ed=d.ed;lien()}
+else if(d.pk){if(ed=='a')la=d.pk;else lb=d.pk;ed='';lien()}
+else if(b.id=='swap'){[la,lb]=[lb,la];ed='';lien()}
+else if(d.lk){la=d.lk;lb='';ed='b';go('lien')}
+else if(d.v){if(d.v=='noms'){$('q').value='';lf=''}go(d.v=='arbre'?slug(cur):d.v)}
+else if(d.t){const li=b.closest('li'),ul=li.querySelector(':scope>ul');if(ul)ul.remove();else li.insertAdjacentHTML('beforeend',`<ul class="br">${[...P[d.t].ch].sort(byB).map(c=>node(c,0)).join('')}</ul>`);b.textContent=ul?'+':'−';b.setAttribute('aria-expanded',!ul)}
+else if(d.f){fi=+d.f;lf='';list()}
+else if(b.id=='back'){if(depth>0){depth--;history.back()}else go('lignee')}});
+$('q').addEventListener('input',()=>{fi=0;lf='';if(view!='noms'){show('noms');depth++;history.replaceState?.(null,'','#noms')}list()});
+$('voy').addEventListener('input',e=>{stop();at(+e.target.value)});
+$('q').addEventListener('keydown',e=>{if(e.key=='Enter')e.target.blur()});
+route();
+}
+</script></body></html>
