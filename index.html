@@ -209,7 +209,6 @@ summary{cursor:pointer;padding:12px 0;min-height:44px}
 @media(min-width:561px){.map{aspect-ratio:3/2}}
 .land{fill:#2f3c89;stroke:#6674c4;stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round}.lake{fill:#18215f}
 .way{fill:none;stroke:#c6d0ff;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:.1 7;vector-effect:non-scaling-stroke;transition:opacity .8s}.way.no,.boat.no{opacity:0}.boat{transition:opacity .8s}
-.way.dl{stroke:#ffb488;stroke-width:3;stroke-dasharray:none}
 .spot{padding:0;min-height:0;color:#fff;width:0;height:0}.spot::before{content:"";position:absolute;width:max(44px,var(--r));height:max(44px,var(--r));transform:translate(-50%,-50%);border-radius:50%}
 .spot:active{transform:none}
 .spot span,.spot[data-r] span{left:0;top:0;transform:translate(var(--lx),var(--ly));transition:opacity .3s}
@@ -527,10 +526,10 @@ function village(i){const s=SP[i];if(!s)return;if(s.go){zoom(s.go);return}vsel=v
 function voyage(){stop();cancelAnimationFrame(raf);yc=YMAX;cam=null;vsel='';vue='Monde';const mh=Math.max(...H);
 const boat=k=>calm.matches?'':`<g class="boat" data-w="${k}"><g class="bs"><path fill="#fff" d="M-15 0h30l-5 9h-20zM-8-1v-6H7v6zM-2-8v-8h5v8z"/></g><animateMotion dur="${k=='cap'?26:16}s" repeatCount="indefinite" path="${WAY[k]}"/></g>`;
 $('voy').innerHTML=`<div class="seg vm" role="group" aria-label="Voyage"><button data-m="lig">Ligne directe</button><button data-m="fam">Toute la famille</button></div>
-<figure class="map" id="map"><svg id="mv" preserveAspectRatio="none" aria-hidden="true"><path class="land" d="${LAND}"/><path class="lake" d="${LAKE}"/>${Object.keys(WAY).map(k=>`<path class="way" data-w="${k}" d="${WAY[k]}"/>`).join('')}<path class="way dl" id="dl"/>${Object.keys(WAY).map(boat).join('')}<g id="dlb"></g></svg><div id="pts"></div><p class="sea-t" id="sea"></p></figure><div id="vb"></div>`;mode(vm)}
+<figure class="map" id="map"><svg id="mv" preserveAspectRatio="none" aria-hidden="true"><path class="land" d="${LAND}"/><path class="lake" d="${LAKE}"/>${Object.keys(WAY).map(k=>`<path class="way" data-w="${k}" d="${WAY[k]}"/>`).join('')}<path class="way dl" id="dl"/>${Object.keys(WAY).map(boat).join('')}</svg><div id="pts"></div><p class="sea-t" id="sea"></p></figure><div id="vb"></div>`;mode(vm)}
 function mode(m){vm=m;stop();document.querySelectorAll('.vm button').forEach(b=>b.dataset.m==m?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
 if(m=='lig'){$('vb').innerHTML='<div id="stp" class="step" aria-live="polite"></div><p class="note2">Chaque étape reprend une date et un lieu du dossier. Les traits relient les étapes ; ils ne montrent pas le trajet réel.</p>';step(0,cam?1100:0);return}
-const mh=Math.max(...H);$('dl').setAttribute('d','');$('dlb').innerHTML='';
+const mh=Math.max(...H);$('dl').setAttribute('d','');
 $('vb').innerHTML=`<div class="chips" id="zo">${Object.keys(VUE).map(v=>`<button data-z="${v}">${v}</button>`).join('')}</div><div id="vil"></div>
 <div class="ply"><button id="ply" aria-label="Lire l'animation"></button><div><p id="yl" aria-live="off"></p><p id="rl"></p></div></div><p id="new"></p>
 <div class="hist" aria-hidden="true">${H.map((n,i)=>`<span title="${YMIN+i*10}–${YMIN+i*10+9} : ${n} naissance${n>1?'s':''}" style="--h:${n/mh*100}%;--i:${i}"></span>`).join('')}</div>
@@ -538,9 +537,8 @@ $('vb').innerHTML=`<div class="chips" id="zo">${Object.keys(VUE).map(v=>`<button
 <p class="note2">Naissances dont l'année et le lieu sont connus : ${geo.length} sur ${D.P.length} personnes. Chaque barre couvre dix ans. Côtes simplifiées, trajets des bateaux indicatifs.${lost.length?` Lieux non placés de près, faute de position sûre : ${[...new Set(lost.map(o=>o.l))].map(E).join(', ')}.`:''}</p>
 <h3>Lieux de naissance</h3><p class="hint">Touchez un lieu pour voir qui y est né.</p>${places()}
 <h3>Repères historiques</h3><p class="hint">Histoire générale, extérieure au dossier. Touchez une date pour placer la carte à cette année.</p><ol class="rep">${REP.map(([y,t])=>`<li><button data-y="${y}"><b>${y}</b><span>${E(t)}</span></button></li>`).join('')}</ol>`;zoom('Monde',cam?1100:0)}
-function step(i,ms=1500){ps=i;const p=PAS[i],o=P[p[1]],c=CO[p[2]];document.querySelectorAll('.map [data-w]').forEach(e=>e.classList.add('no'));$('sea').textContent='';
-const pts=(i?PAS.slice(1,i+1):PAS.slice(1)).map(q=>CO[q[2]]).filter((q,j,a)=>!j||q!=a[j-1]);$('dl').setAttribute('d',pts.map((q,j)=>{const y=MY(q[1]);if(!j)return`M${q[0]} ${y}`;const r=pts[j-1],a=MY(r[1]);return`Q${(q[0]+r[0])/2+(y-a)*.18} ${(y+a)/2-(q[0]-r[0])*.18} ${q[0]} ${y}`}).join(''));
-$('dlb').innerHTML=i||calm.matches?'':`<g class="bs"><path fill="#fff" d="M-15 0h30l-5 9h-20zM-8-1v-6H7v6zM-2-8v-8h5v8z"/></g><animateMotion dur="24s" repeatCount="indefinite" path="${$('dl').getAttribute('d')}"/>`;
+function step(i,ms=1500){ps=i;const p=PAS[i],o=P[p[1]],c=CO[p[2]];const vu=new Set(PAS.slice(1,i?i+1:undefined).map(q=>q[2])),fr=vu.has('Mantes-la-Jolie')||vu.has('Nice');document.querySelectorAll('.map [data-w]').forEach(e=>e.classList.toggle('no',!(e.dataset.w=='indo'&&vu.has('Saïgon')||e.dataset.w=='suez'&&fr)));$('sea').textContent='';
+const M=[5.4,43.3],seg=(u,v)=>`M${u[0]} ${MY(u[1])}L${v[0]} ${MY(v[1])}`;$('dl').setAttribute('d',[vu.has('Phnom Penh')&&seg(CO['Saïgon'],CO['Phnom Penh']),vu.has('Mantes-la-Jolie')&&seg(M,CO['Mantes-la-Jolie']),vu.has('Nice')&&seg(M,CO['Nice'])].filter(Boolean).join(''));
 if(!i){$('stp').innerHTML=`<p class="y">${p[0]}</p><h3>Huit générations, de Pondichéry à Mantes-la-Jolie</h3><p>La lignée passe par l'Inde, l'Indochine et la France. Avancez pour suivre chaque génération, date après date.</p><div class="stb"><button class="act" data-st="1">Commencer le voyage</button></div>`;spots();fly([-9,116,-4,53],ms);return}
 $('stp').innerHTML=`<div class="dots">${PAS.slice(1).map((_,j)=>`<i class="${j<i?'on':''}"></i>`).join('')}</div><p class="sm">Étape ${i} sur ${PAS.length-1}</p><p class="y">${E(p[0])}</p><h3>${E(full(o))}</h3><p>${E(p[3])}</p><div class="stb"><button class="act gh" data-st="${i-1}">Précédent</button><button class="act" data-st="${i+1<PAS.length?i+1:0}">${i+1<PAS.length?'Suivant':'Recommencer'}</button><button class="lk" data-p="${E(p[1])}">Voir la fiche</button></div>`;
 spots();const w=p[2]=='Nice'||p[2]=='Mantes-la-Jolie'?8:11;fly([c[0]-w,c[0]+w,c[1]-w*.8,c[1]+w*.8],ms)}
