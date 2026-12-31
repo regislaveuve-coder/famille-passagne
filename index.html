@@ -293,6 +293,9 @@ button:active{transform:scale(.985)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}
 @media(max-width:520px){.gen li{grid-template-columns:66px minmax(0,1fr);gap:34px}.gen::before{left:81px}.gen li::before{left:73px}.plq{font-size:24px;padding-top:14px}.nm{font-size:18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#cpl{border-top:1px solid var(--line);margin:0 24px;padding:20px 0 4px}#cpl h3{font-size:21px;margin:0 0 4px}#cpl p{margin:0 0 6px;font-size:16px;color:var(--soft);max-width:60ch}#cpl label{display:block;font-weight:600;font-size:15px;margin:14px 0 5px;overflow-wrap:anywhere}
+#cpl :is(input,textarea){display:block;width:100%;min-height:48px;padding:11px 14px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid #8b90b3;border-radius:14px;resize:vertical}#cpl :is(input,textarea):focus{outline:3px solid var(--link);outline-offset:1px}#cpl .acts{padding:18px 0 8px}#cpl #cqs{min-height:24px;color:var(--ink);font-weight:600;padding-bottom:14px}
+@media print{#cpl{display:none!important}}
 /* ordinateur : mise en page propre, le téléphone n'est pas concerné */
 @media screen and (min-width:1000px){
 html{scroll-padding-top:76px}body{padding:64px 0 48px}.in{max-width:1200px;padding-inline:28px}
@@ -414,7 +417,7 @@ const sb=p.par?[...new Set(p.par.filter(Boolean).flatMap(x=>P[x].ch))].filter(x=
 if(sb.length){sb.sort(byB);const n=x=>x.us||(x.g||x.f).split(' ').slice(0,2).join(' ');add(!p.par?'Fratrie probable':sb.length>1?'Fratrie':sb[0].s=='f'?'Sœur':'Frère',sb.slice(0,4).map(x=>`<button class="fr" data-p="${E(x.id)}">${E(n(x))}</button>`).join(', ')+(sb.length>4?` et ${sb.length-4} autre${sb.length>5?'s':''}`:''))}
 let h='';
 if(par.length)h+=`<p class="lab">${par.length>1?'Ses parents':'Son '+(par[0].s=='f'?'parent connu : sa mère':'parent connu : son père')}</p><div class="two">${par.map(kin).join('')}</div><div class="stem"></div>`;
-h+=`<article class="me"><header><h2>${E(full(p))}</h2><p>${E(life(p))}${isL(p)?' · ligne directe':''}</p></header><dl>${ln.join('')||'<dt>Dates</dt><dd>non indiquées dans le dossier</dd>'}</dl>${p.t?`<p class="note">${E(p.t)}</p>`:''}${p.q?`<div class="warn"><b>À vérifier</b>${E(p.q)}</div>`:''}<p class="src">${E([p.pg&&'Dossier, page '+p.pg,p.src].filter(Boolean).join(' · '))}</p>${vie(p)}${dos(p)}<div class="acts"><button data-lk="${E(id)}">Lien avec quelqu’un</button>${enB(id)?`<button data-b="${E(id)}">Voir dans les branches</button>`:''}${!p.d&&yr(p.n)>=1920&&moi!=id?`<button data-me="${E(id)}">C’est moi</button>`:''}<button id="shr">Partager cette fiche</button></div></article>`;
+h+=`<article class="me"><header><h2>${E(full(p))}</h2><p>${E(life(p))}${isL(p)?' · ligne directe':''}</p></header><dl>${ln.join('')||'<dt>Dates</dt><dd>non indiquées dans le dossier</dd>'}</dl>${p.t?`<p class="note">${E(p.t)}</p>`:''}${p.q?`<div class="warn"><b>À vérifier</b>${E(p.q)}</div>`:''}<p class="src">${E([p.pg&&'Dossier, page '+p.pg,p.src].filter(Boolean).join(' · '))}</p>${vie(p)}${dos(p)}<div class="acts"><button data-lk="${E(id)}">Lien avec quelqu’un</button>${enB(id)?`<button data-b="${E(id)}">Voir dans les branches</button>`:''}${!p.d&&yr(p.n)>=1920&&moi!=id?`<button data-me="${E(id)}">C’est moi</button>`:''}<button id="shr">Partager cette fiche</button><button id="cpb" aria-expanded="false">Compléter cette fiche</button></div></article>`;
 p.un.forEach((u,i)=>{const s=P[u.a==id?u.b:u.a],w=u.u&&u.u[0],hm=/hors|compagn/.test(w||'');
 h+=`<div class="stem"></div><div class="un"><h3>${hm?(w[0]=='h'?'Union hors mariage':'Compagne'):u.nc?'Union':(s.s=='f'?'Épouse':'Époux')}${p.un.length>1?' '+(i+1)+' sur '+p.un.length:''}</h3>${w&&!hm?`<p>${E(when(w))+pl(u.u)}</p>`:''}${u.t?`<p>${E(u.t)}</p>`:''}<div class="two">${kin(s)}</div>`;
 const r=(u.c||0)-u.ch.length;
@@ -791,6 +794,8 @@ else if(d.lk){la=d.lk;lb='';ed='b';go('lien')}
 else if(d.v){if(d.v=='noms'){$('q').value='';lf=''}go(d.v=='arbre'?slug(cur):d.v)}
 else if(d.t){const li=b.closest('li'),ul=li.querySelector(':scope>ul');if(ul)ul.remove();else li.insertAdjacentHTML('beforeend',`<ul class="br">${[...P[d.t].ch].sort(byB).map(c=>node(c,0)).join('')}</ul>`);b.textContent=ul?'+':'−';b.setAttribute('aria-expanded',!ul)}
 else if(d.f){fi=+d.f;if(lf[0]=='§')lf='';list()}
+else if(b.id=='cpb')completer(b);
+else if(d.cx)envoi(d.cx);
 else if(b.id=='shr'){const u=location.href.split('#')[0]+'#'+slug(cur),n=full(P[cur]),ok=t=>{b.textContent=t;setTimeout(()=>b.textContent='Partager cette fiche',2500)};if(navigator.share)navigator.share({title:n+' – famille Passagne',url:u}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>ok('Lien copié'),()=>prompt('Lien de la fiche',u));else prompt('Lien de la fiche',u)}
 else if(b.id=='back'){if(depth>0){depth--;history.back()}else go('explorer')}});
 $('q').addEventListener('input',()=>{fi=0;lf='';if(view!='noms'){show('noms');depth++;history.replaceState?.(null,'','#noms')}list()});
@@ -810,6 +815,26 @@ b.addEventListener('click',()=>{g=!g;m(g);try{g?localStorage.setItem('gt','1'):l
 $('lsel').addEventListener('change',e=>{lf=e.target.value;list()})}
 /* ordinateur : flèches du clavier pour suivre la ligne directe */
 addEventListener('keydown',e=>{if(view!='voyage'||vm!='lig'||e.ctrlKey||e.altKey||e.metaKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const i=ps+(e.key=='ArrowRight'?1:e.key=='ArrowLeft'?-1:0);if(i!=ps&&i>=0&&i<PAS.length){e.preventDefault();aller(i)}});
+
+/* « Compléter cette fiche » : liste ce qui manque et prépare un message ; rien n'est enregistré ni envoyé par la page */
+function manque(p){const L=[],n=p.n||[],d=p.d||[],y=yr(p.n),yd=yr(p.d),flou=t=>/^(v\.|vers|avant|après|entre)/i.test(t||''),e=p.s=='f'?'e':'';
+if(!n[0])L.push(['Naissance : date'+(n[1]?'':' et lieu')]);else{if(flou(n[0]))L.push([`Date exacte de naissance (connu : ${n[0]})`]);if(!n[1])L.push(['Lieu de naissance'])}
+if(!d[0]&&!d[1])L.push([(y>=1920||!y)&&!/mort|décéd|veuve/i.test(p.t||'')?`Décès, si cette personne est décédée : date et lieu`:'Décès : date et lieu']);else{if(!d[0]||flou(d[0]))L.push(['Date du décès']);if(!d[1])L.push(['Lieu du décès'])}
+if(!p.j&&!(y&&yd&&yd-y<15))L.push(['Métier']);
+p.un.forEach(u=>{const s=P[u.a==p.id?u.b:u.a];if(!(u.u&&(u.u[0]||u.u[1])))L.push([`Mariage avec ${full(s)}${u.nc?', s\'il a eu lieu':''} : date et lieu`])});
+if(!p.un.length&&!(y&&yd&&yd-y<15))L.push(['Conjoint et enfants',1]);
+if(p.q)L.push(['À vérifier : '+p.q,1]);
+L.push(['Souvenir, correction ou autre information',1]);return L}
+function completer(b){const o=$('cpl');if(o){o.remove();b.setAttribute('aria-expanded','false');return}
+const L=manque(P[cur]),pc=innerWidth>=1000,sh=!!navigator.share;b.setAttribute('aria-expanded','true');
+b.closest('.me').insertAdjacentHTML('beforeend',`<div id="cpl"><h3>Que savez-vous ?</h3><p>Remplissez seulement ce que vous connaissez. La page prépare un message à envoyer à Régis ; elle n'enregistre rien.</p>${L.map(([t,g],i)=>`<label for="cq${i}">${E(t)}</label>${g?`<textarea id="cq${i}" data-t="${E(t)}" rows="2"></textarea>`:`<input id="cq${i}" data-t="${E(t)}" autocomplete="off">`}`).join('')}<label for="cqn">Votre nom</label><input id="cqn" autocomplete="name"><div class="acts">${sh?'<button data-cx="s">Envoyer</button>':''}${pc||!sh?'<button data-cx="m">Ouvrir un mail</button>':''}<button data-cx="c">Copier le message</button></div><p id="cqs" role="status"></p></div>`);
+$('cpl').scrollIntoView({block:'nearest',behavior:calm.matches?'auto':'smooth'});if(pc)$('cq0').focus({preventScroll:true})}
+function message(){const p=P[cur],R=[...$('cpl').querySelectorAll('[data-t]')].filter(e=>e.value.trim()).map(e=>`- ${e.dataset.t.replace(/ : date et lieu$/,'')} : ${e.value.trim()}`);if(!R.length)return'';const n=$('cqn').value.trim();
+return`Arbre Passagne, fiche de ${full(p)} (${life(p)})\n\n${R.join('\n')}${n?'\n\nDe la part de '+n:''}\n\n${location.href.split(/[?#]/)[0]}#${slug(cur)}`}
+function envoi(k){const t=message(),s=x=>$('cqs').textContent=x;if(!t){s('Remplissez au moins une ligne.');return}s('');const ti='Arbre Passagne : '+full(P[cur]);
+if(k=='s')navigator.share({title:ti,text:t}).catch(e=>{if(e.name!='AbortError')s('Envoi impossible ici. Utilisez « Copier le message ».')});
+else if(k=='m')location.href='mailto:?subject='+encodeURIComponent(ti)+'&body='+encodeURIComponent(t.replace(/\n/g,'\r\n'));
+else{const ok=()=>s('Message copié. Collez-le dans WhatsApp, un SMS ou un mail, puis envoyez-le à Régis.'),non=()=>{let a=$('cqt');if(!a){$('cqs').insertAdjacentHTML('afterend','<textarea id="cqt" rows="7" readonly aria-label="Message"></textarea>');a=$('cqt')}a.value=t;a.select();s('Copie automatique impossible : copiez le texte ci-dessous.')};navigator.clipboard?navigator.clipboard.writeText(t).then(ok,non):non()}}
 
 route();
 }
