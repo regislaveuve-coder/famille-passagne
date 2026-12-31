@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Famille Passagne</title>
+<meta name="description" content="L'arbre de la famille Passagne, de Pondichéry à la France : 448 personnes, leurs liens et le texte du dossier.">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="Famille Passagne"><meta property="og:description" content="L'arbre de la famille Passagne, de Pondichéry à la France : 448 personnes, leurs liens et le texte du dossier."><meta property="og:url" content="https://regislaveuve-coder.github.io/famille-passagne/"><meta property="og:image" content="https://regislaveuve-coder.github.io/famille-passagne/apercu.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#18215f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318215f'/%3E%3Cpath d='M32 14v14M18 50V36h28v14' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='32' cy='14' r='7' fill='%23ffb488'/%3E%3Ccircle cx='18' cy='50' r='7' fill='%23fff'/%3E%3Ccircle cx='46' cy='50' r='7' fill='%23fff'/%3E%3C/svg%3E">
 <meta name="claude:search" content="Arbre généalogique interactif de la famille Passagne, de Pondichéry. On suit la ligne directe génération par génération, on touche une personne pour voir ses parents, conjoints et enfants, on déplie les branches, on cherche par nom, on calcule le lien de parenté entre deux personnes, on suit les naissances sur une carte animée et on lit des statistiques. Style sobre indigo et bougainvillier, avec un paquebot animé devant Pondichéry. Autres noms : généalogie, family tree.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap">
 <style>
@@ -277,7 +281,7 @@ if(p.p){const q=p.p.split('|').map(x=>x[0]=='='?`<button data-p="${E(x.slice(1))
 if(p.w)add('Devenir','inconnu');
 let h='';
 if(par.length)h+=`<p class="lab">${par.length>1?'Ses parents':'Son '+(par[0].s=='f'?'parent connu : sa mère':'parent connu : son père')}</p><div class="two">${par.map(kin).join('')}</div><div class="stem"></div>`;
-h+=`<article class="me"><header><h2>${E(full(p))}</h2><p>${E(life(p))}${isL(p)?' · ligne directe':''}</p></header><dl>${ln.join('')||'<dt>Dates</dt><dd>non indiquées dans le dossier</dd>'}</dl>${p.t?`<p class="note">${E(p.t)}</p>`:''}${p.q?`<div class="warn"><b>À vérifier</b>${E(p.q)}</div>`:''}<p class="src">${E([p.pg&&'Dossier, page '+p.pg,p.src].filter(Boolean).join(' · '))}</p>${dos(p)}<button class="lk" data-lk="${E(id)}">Lien avec une autre personne</button></article>`;
+h+=`<article class="me"><header><h2>${E(full(p))}</h2><p>${E(life(p))}${isL(p)?' · ligne directe':''}</p></header><dl>${ln.join('')||'<dt>Dates</dt><dd>non indiquées dans le dossier</dd>'}</dl>${p.t?`<p class="note">${E(p.t)}</p>`:''}${p.q?`<div class="warn"><b>À vérifier</b>${E(p.q)}</div>`:''}<p class="src">${E([p.pg&&'Dossier, page '+p.pg,p.src].filter(Boolean).join(' · '))}</p>${dos(p)}<button class="lk" data-lk="${E(id)}">Lien avec une autre personne</button><button class="lk" id="shr">Partager cette fiche</button></article>`;
 p.un.forEach((u,i)=>{const s=P[u.a==id?u.b:u.a],w=u.u&&u.u[0],hm=/hors|compagn/.test(w||'');
 h+=`<div class="stem"></div><div class="un"><h3>${hm?(w[0]=='h'?'Union hors mariage':'Compagne'):(s.s=='f'?'Épouse':'Époux')}${p.un.length>1?' '+(i+1)+' sur '+p.un.length:''}</h3>${w&&!hm?`<p>${E(when(w))+pl(u.u)}</p>`:''}${u.t?`<p>${E(u.t)}</p>`:''}<div class="two">${kin(s)}</div>`;
 const r=(u.c||0)-u.ch.length;
@@ -437,6 +441,7 @@ else if(d.lk){la=d.lk;lb='';ed='b';go('lien')}
 else if(d.v){if(d.v=='noms'){$('q').value='';lf=''}go(d.v=='arbre'?slug(cur):d.v)}
 else if(d.t){const li=b.closest('li'),ul=li.querySelector(':scope>ul');if(ul)ul.remove();else li.insertAdjacentHTML('beforeend',`<ul class="br">${[...P[d.t].ch].sort(byB).map(c=>node(c,0)).join('')}</ul>`);b.textContent=ul?'+':'−';b.setAttribute('aria-expanded',!ul)}
 else if(d.f){fi=+d.f;lf='';list()}
+else if(b.id=='shr'){const u=location.href.split('#')[0]+'#'+slug(cur),n=full(P[cur]),ok=t=>{b.textContent=t;setTimeout(()=>b.textContent='Partager cette fiche',2500)};if(navigator.share)navigator.share({title:n+' – famille Passagne',url:u}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>ok('Lien copié'),()=>prompt('Lien de la fiche',u));else prompt('Lien de la fiche',u)}
 else if(b.id=='back'){if(depth>0){depth--;history.back()}else go('lignee')}});
 $('q').addEventListener('input',()=>{fi=0;lf='';if(view!='noms'){show('noms');depth++;history.replaceState?.(null,'','#noms')}list()});
 $('voy').addEventListener('input',e=>{stop();at(+e.target.value)});
