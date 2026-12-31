@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="only light">
 <title>Famille Passagne</title>
 <meta name="description" content="L'arbre de la famille Passagne, de Pondichéry à la France : 450 personnes, leurs liens et le texte du dossier.">
@@ -243,6 +244,7 @@ summary{cursor:pointer;padding:12px 0;min-height:44px}
 nav [data-v=explorer]:not([aria-current]){color:var(--ink);font-weight:600}nav [data-v=explorer]:not([aria-current]) svg{stroke:var(--pink)}
 
 @media(max-width:560px){#map:has(~#vb .stx){aspect-ratio:5/4}.stx{min-height:0}.step:has(.stx) .stb{gap:8px}.step:has(.stx) .stb .act{min-width:116px;padding:0 14px}.step:has(.stx) .stb .lk{margin:0;padding-inline:2px}}
+#vp h3{font-size:21px;margin:36px 0 8px}
 .moi{background:var(--warn);border-radius:22px;padding:22px 24px;margin-bottom:16px}.moi h3{font-size:24px}.moi p{margin:6px 0 0;max-width:60ch}.moi .y{font:italic 20px/1.3 var(--serif);margin:0}.moi .find{margin-top:14px;box-shadow:0 0 0 1px var(--line)}.moi .row{border-color:#0001}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.acts button{min-height:44px;padding:0 18px;border-radius:22px;background:var(--blue);color:#fff;font-weight:600;font-size:15px}.acts button+button{background:#fff;color:var(--ink)}
 .me .acts{padding:4px 24px 24px;margin:0}.me .acts button{background:var(--pale);color:var(--ink);text-decoration:none;margin:0;width:auto}.me .acts button:first-child{background:var(--blue);color:#fff}
@@ -303,7 +305,7 @@ body:is([data-view=lignee],[data-view=explorer]) .top{min-height:clamp(380px,46v
 #sub4 .seg{max-width:640px}#haut{bottom:28px;right:28px}
 .az{top:64px;margin:0;padding-inline:0}.gt .az{top:54px}.let{scroll-margin-top:60px}
 /* voyage : carte à gauche, récit à droite */
-#voy{display:grid;grid-template-columns:minmax(0,1fr) 370px;grid-template-rows:auto 1fr;column-gap:36px}#voy .map{grid-area:1/1/3/2;position:sticky;top:84px;align-self:start}#voy .vm{grid-area:1/2;max-width:none;margin:0}#vb{grid-area:2/2}#vb .stb .lk{margin-left:0}#voy .map{aspect-ratio:auto;height:clamp(400px,calc(100vh - 388px),580px)}#vb .chips{flex-wrap:wrap;margin-inline:0;padding-inline:0}
+#voy{display:grid;grid-template-columns:minmax(0,1fr) 370px;grid-template-rows:52px auto 1fr;column-gap:36px}#voy .map{grid-area:1/1/3/2;align-self:start;margin-bottom:0}#vp{grid-area:3/1;display:grid;grid-template-columns:1fr 1fr;gap:0 36px;align-items:start;padding-top:24px}#vp:empty{display:none}#vp h3{margin-top:0}#voy .vm{grid-area:1/2;max-width:none;margin:0}#vb{grid-area:2/2/4/3}#vb .stb .lk{margin-left:0}#voy .map{aspect-ratio:auto;height:clamp(400px,calc(100vh - 388px),580px)}#vb .chips{flex-wrap:wrap;margin-inline:0;padding-inline:0}
 /* explorer */
 #explorer .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 16px}#explorer .in>:is(h2,.hint,.hub){grid-column:1/-1}#explorer article{margin:0}.hub{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:16px}.hub .big{grid-column:span 2;grid-row:span 2;min-height:330px}
 #his{display:grid;grid-template-columns:1fr 1fr;gap:12px 48px;align-items:start}
@@ -565,17 +567,16 @@ function village(i){const s=SP[i];if(!s)return;if(s.go){zoom(s.go);return}vsel=v
 function voyage(){stop();cancelAnimationFrame(raf);yc=YMAX;cam=null;vsel='';vue='Monde';const mh=Math.max(...H);
 const boat=k=>calm.matches?'':`<g class="boat" data-w="${k}"><g class="bs"><path fill="#fff" d="M-15 0h30l-5 9h-20zM-8-1v-6H7v6zM-2-8v-8h5v8z"/></g><animateMotion dur="${k=='cap'?26:16}s" repeatCount="indefinite" path="${WAY[k]}"/></g>`;
 $('voy').innerHTML=`<div class="seg vm" role="group" aria-label="Voyage"><button data-m="lig">Ligne directe</button><button data-m="fam">Toute la famille</button></div>
-<figure class="map" id="map"><svg id="mv" preserveAspectRatio="none" aria-hidden="true"><path class="land" d="${LAND}"/><path class="lake" d="${LAKE}"/>${Object.keys(WAY).map(k=>`<path class="way" data-w="${k}" d="${WAY[k]}"/>`).join('')}<path class="way dl" id="dl"/>${Object.keys(WAY).map(boat).join('')}<g id="tv"></g></svg><div id="pts"></div><p class="sea-t" id="sea"></p></figure><div id="vb"></div>`;mode(vm)}
+<figure class="map" id="map"><svg id="mv" preserveAspectRatio="none" aria-hidden="true"><path class="land" d="${LAND}"/><path class="lake" d="${LAKE}"/>${Object.keys(WAY).map(k=>`<path class="way" data-w="${k}" d="${WAY[k]}"/>`).join('')}<path class="way dl" id="dl"/>${Object.keys(WAY).map(boat).join('')}<g id="tv"></g></svg><div id="pts"></div><p class="sea-t" id="sea"></p></figure><div id="vb"></div><div id="vp"></div>`;mode(vm)}
 function mode(m){vm=m;stop();document.querySelectorAll('.vm button').forEach(b=>b.dataset.m==m?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
-if(m=='lig'){$('vb').innerHTML='<div id="stp" class="step" aria-live="polite"></div><p class="note2">Chaque étape reprend une date et un lieu du dossier. Les traits relient les étapes ; ils ne montrent pas le trajet réel.</p>';step(0,cam?1100:0);return}
+$('vp').innerHTML='';if(m=='lig'){$('vb').innerHTML='<div id="stp" class="step" aria-live="polite"></div><p class="note2">Chaque étape reprend une date et un lieu du dossier. Les traits relient les étapes ; ils ne montrent pas le trajet réel.</p>';step(0,cam?1100:0);return}
 const mh=Math.max(...H);$('dl').setAttribute('d','');
 $('vb').innerHTML=`<div class="chips" id="zo">${Object.keys(VUE).map(v=>`<button data-z="${v}">${v}</button>`).join('')}</div>
 <div class="ply"><button id="ply" aria-label="Lire l'animation"></button><div><p id="yl" aria-live="off"></p><p id="rl"></p></div></div><p id="new"></p>
 <div class="hist" aria-hidden="true">${H.map((n,i)=>`<span title="${YMIN+i*10}–${YMIN+i*10+9} : ${n} naissance${n>1?'s':''}" style="--h:${n/mh*100}%;--i:${i}"></span>`).join('')}</div>
 <input type="range" id="yr" min="${YMIN}" max="${YMAX}" value="${yc}" aria-label="Année"><div class="ends"><span>${YMIN}</span><span>${YMAX}</span></div><div id="vil"></div>
-<p class="note2">Naissances dont l'année et le lieu sont connus : ${geo.length} sur ${D.P.length} personnes. Chaque barre couvre dix ans. Côtes simplifiées, trajets des bateaux indicatifs.${lost.length?` Lieux non placés de près, faute de position sûre : ${[...new Set(lost.map(o=>o.l))].map(E).join(', ')}.`:''}</p>
-<h3>Lieux de naissance</h3><p class="hint">Touchez un lieu pour voir qui y est né.</p>${places()}
-<h3>Repères historiques</h3><p class="hint">Histoire générale, extérieure au dossier. Touchez une date pour placer la carte à cette année.</p><ol class="rep">${REP.map(([y,t])=>`<li><button data-y="${y}"><b>${y}</b><span>${E(t)}</span></button></li>`).join('')}</ol>`;reserve();zoom('Monde',cam?1100:0)}
+<p class="note2">Naissances dont l'année et le lieu sont connus : ${geo.length} sur ${D.P.length} personnes. Chaque barre couvre dix ans. Côtes simplifiées, trajets des bateaux indicatifs.${lost.length?` Lieux non placés de près, faute de position sûre : ${[...new Set(lost.map(o=>o.l))].map(E).join(', ')}.`:''}</p>`;
+$('vp').innerHTML=`<div><h3>Lieux de naissance</h3><p class="hint">Touchez un lieu pour voir qui y est né.</p>${places()}</div><div><h3>Repères historiques</h3><p class="hint">Histoire générale, extérieure au dossier. Touchez une date pour placer la carte à cette année.</p><ol class="rep">${REP.map(([y,t])=>`<li><button data-y="${y}"><b>${y}</b><span>${E(t)}</span></button></li>`).join('')}</ol></div>`;reserve();zoom('Monde',cam?1100:0)}
 /* --- voyage de la ligne directe : lecture automatique, bateau entre deux étapes --- */
 let au=0,boite=null;
 const NGEN={I0:1,III:2,'III.D':3,'III.D.3':4,'III.D.3.i':5,'III.D.3.i.1':6,'III.D.3.i.1.a':7},FR=['Nice','Mantes-la-Jolie'],gen=i=>NGEN[PAS[i][1]]||8;
